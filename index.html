@@ -67,21 +67,42 @@
         .invoice-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             border-bottom: 2px solid var(--primary-color);
             padding-bottom: 20px;
+            gap: 20px;
         }
         .company-brand {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 15px;
+            flex: 1.4;
         }
         .company-brand img {
-            width: 80px;
-            height: 80px;
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--primary-color);
+            flex-shrink: 0;
+        }
+        .company-info p {
+            margin: 3px 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #444;
+        }
+        .company-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .company-info a:hover {
+            text-decoration: underline;
+        }
+        .invoice-meta {
+            text-align: right;
+            flex: 0.8;
         }
         .form-row {
             display: flex;
@@ -220,15 +241,18 @@
             <div class="invoice-header">
                 <div class="company-brand">
                     <img src="logo.png" alt="CRC Logo" onerror="this.style.display='none'">
-                    <div>
-                        <h2 style="margin:0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
-                        <p style="margin:5px 0 0 0;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ងត៍ & ដែក)</p>
+                    <div class="company-info">
+                        <h2 style="margin:0 0 4px 0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
+                        <p style="font-weight:bold; color:#222;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ងត៍ & ដែក)</p>
+                        <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
+                        <p>📞 ទូរស័ព្ទ៖ <strong>016 888 443 / 081 498 797 / 067 888 443 / 068 888 443</strong></p>
+                        <p>✈️ Telegram៖ <a href="https://t.me/CRC_Construction1" target="_blank">https://t.me/CRC_Construction1</a></p>
                     </div>
                 </div>
-                <div style="text-align: right;">
+                <div class="invoice-meta">
                     <h3 style="margin:0; color:var(--primary-color);">វិក្កយបត្រ / INVOICE</h3>
-                    <p style="margin:5px 0;">លេខវិក្កយបត្រ: <strong id="inv-number">INV-2026-001</strong></p>
-                    <p style="margin:5px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold;"></p>
+                    <p style="margin:6px 0;">លេខវិក្កយបត្រ: <strong id="inv-number">INV-2026-001</strong></p>
+                    <p style="margin:6px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold; text-align:right;"></p>
                 </div>
             </div>
 
@@ -555,7 +579,6 @@
             });
         }
 
-        // មុខងាររបាយការណ៍អតិថិជន (CRM)
         function loadCRM() {
             const tbody = document.getElementById('crm-table-body');
             const keyword = document.getElementById('search-crm').value.toLowerCase();
@@ -630,7 +653,6 @@
             });
         }
 
-        // បំពេញឈ្មោះអតិថិជនចាស់ស្វ័យប្រវត្តិពេលបង្កើតវិក្កយបត្រថ្មី
         function populateCustomerDatalist() {
             const datalist = document.getElementById('saved-customers');
             if (!datalist) return;
