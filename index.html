@@ -21,7 +21,6 @@
             background-color: var(--secondary-color);
             color: var(--text-color);
         }
-        /* របារម៉ឺនុយសម្រាប់កុំព្យូទ័រ */
         .sidebar {
             width: 250px;
             background-color: var(--primary-color);
@@ -38,8 +37,18 @@
             padding-bottom: 15px;
             margin-bottom: 15px;
         }
+        .sidebar-brand img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold-color);
+            display: block;
+            margin: 0 auto 8px auto;
+            background: #000;
+        }
         .sidebar h2 {
-            margin: 8px 0 0 0;
+            margin: 0;
             font-size: 19px;
         }
         .sidebar ul {
@@ -88,23 +97,14 @@
             gap: 14px;
             flex: 1.5;
         }
-        .logo-wrapper {
-            width: 82px;
-            height: 82px;
-            flex-shrink: 0;
+        .company-logo {
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid var(--gold-color);
-            background: #111;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: auto;
-        }
-        .logo-wrapper img {
-            width: 100%;
-            height: 100%;
             object-fit: cover;
+            border: 2px solid var(--gold-color);
+            flex-shrink: 0;
+            background: #000;
         }
         .company-info p {
             margin: 2px 0;
@@ -264,7 +264,7 @@
                 padding-bottom: 10px;
                 margin-bottom: 10px;
             }
-            .sidebar-brand .logo-wrapper {
+            .sidebar-brand img {
                 width: 50px;
                 height: 50px;
                 margin: 0;
@@ -328,36 +328,7 @@
 
     <div class="sidebar">
         <div class="sidebar-brand">
-            <div class="logo-wrapper">
-                <!-- បង្ហាញរូប logo.jpg បើមាន បើអត់ទេបង្ហាញឡូហ្គោមាស SVG ស្វ័យប្រវត្តិ -->
-                <img src="logo.jpg" alt="CRC" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <svg style="display:none; width:100%; height:100%;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFF2A6"/>
-                            <stop offset="40%" stop-color="#D4AF37"/>
-                            <stop offset="80%" stop-color="#AA7C11"/>
-                            <stop offset="100%" stop-color="#F5D76E"/>
-                        </linearGradient>
-                        <linearGradient id="silverGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF"/>
-                            <stop offset="50%" stop-color="#C0C0C0"/>
-                            <stop offset="100%" stop-color="#7F8C8D"/>
-                        </linearGradient>
-                    </defs>
-                    <circle cx="100" cy="100" r="96" fill="#111111" stroke="url(#goldGrad1)" stroke-width="6"/>
-                    <circle cx="100" cy="100" r="84" fill="none" stroke="url(#goldGrad1)" stroke-width="2" stroke-dasharray="6,3"/>
-                    <!-- អគារកណ្តាល -->
-                    <polygon points="82,115 82,55 100,40 100,115" fill="url(#silverGrad1)"/>
-                    <polygon points="100,40 118,55 118,115 100,115" fill="url(#goldGrad1)"/>
-                    <polygon points="62,115 62,75 78,65 78,115" fill="url(#goldGrad1)"/>
-                    <polygon points="122,115 122,65 138,75 138,115" fill="url(#silverGrad1)"/>
-                    <!-- អក្សរ CRC CONSTRUCTION -->
-                    <text x="100" y="146" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="url(#goldGrad1)" text-anchor="middle" letter-spacing="2">CRC</text>
-                    <text x="100" y="164" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#F5D76E" text-anchor="middle" letter-spacing="1.5">CONSTRUCTION</text>
-                    <polygon points="100,173 105,179 100,185 95,179" fill="#FFFFFF"/>
-                </svg>
-            </div>
+            <img id="sidebar-logo" alt="CRC Logo">
             <h2>CRC Construction</h2>
         </div>
         <ul>
@@ -372,33 +343,7 @@
         <div id="new-invoice" class="invoice-box">
             <div class="invoice-header">
                 <div class="company-brand">
-                    <div class="logo-wrapper">
-                        <img src="logo.jpg" alt="CRC" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <svg style="display:none; width:100%; height:100%;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#FFF2A6"/>
-                                    <stop offset="40%" stop-color="#D4AF37"/>
-                                    <stop offset="80%" stop-color="#AA7C11"/>
-                                    <stop offset="100%" stop-color="#F5D76E"/>
-                                </linearGradient>
-                                <linearGradient id="silverGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#FFFFFF"/>
-                                    <stop offset="50%" stop-color="#C0C0C0"/>
-                                    <stop offset="100%" stop-color="#7F8C8D"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="100" cy="100" r="96" fill="#111111" stroke="url(#goldGrad2)" stroke-width="6"/>
-                            <circle cx="100" cy="100" r="84" fill="none" stroke="url(#goldGrad2)" stroke-width="2" stroke-dasharray="6,3"/>
-                            <polygon points="82,115 82,55 100,40 100,115" fill="url(#silverGrad2)"/>
-                            <polygon points="100,40 118,55 118,115 100,115" fill="url(#goldGrad2)"/>
-                            <polygon points="62,115 62,75 78,65 78,115" fill="url(#goldGrad2)"/>
-                            <polygon points="122,115 122,65 138,75 138,115" fill="url(#silverGrad2)"/>
-                            <text x="100" y="146" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="url(#goldGrad2)" text-anchor="middle" letter-spacing="2">CRC</text>
-                            <text x="100" y="164" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#F5D76E" text-anchor="middle" letter-spacing="1.5">CONSTRUCTION</text>
-                            <polygon points="100,173 105,179 100,185 95,179" fill="#FFFFFF"/>
-                        </svg>
-                    </div>
+                    <img id="header-logo" class="company-logo" alt="CRC Logo">
                     <div class="company-info">
                         <h2 style="margin:0 0 4px 0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
                         <p style="font-weight:bold; color:#222;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ងត៍ & ដែក)</p>
@@ -573,7 +518,151 @@
     <script>
         const STORAGE_KEY = 'crc_orders_v1';
 
+        // បង្កើតរូបភាពឡូហ្គោមាស CRC Construction ជា PNG ស្វ័យប្រវត្តិ (ដើម្បីឱ្យលេចចេញ 100% ទាំងក្នុង Web និង PDF)
+        function generateEmbeddedLogo() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 300;
+            canvas.height = 300;
+            const ctx = canvas.getContext('2d');
+
+            // ផ្ទៃខាងក្រោយខ្មៅរង្វង់មូល
+            ctx.fillStyle = '#0a0a0a';
+            ctx.beginPath();
+            ctx.arc(150, 150, 148, 0, Math.PI * 2);
+            ctx.fill();
+
+            // ពណ៌មាស Gradient
+            const goldGrad = ctx.createLinearGradient(30, 30, 270, 270);
+            goldGrad.addColorStop(0, '#FFF3B0');
+            goldGrad.addColorStop(0.35, '#D4AF37');
+            goldGrad.addColorStop(0.7, '#996515');
+            goldGrad.addColorStop(1, '#F5D76E');
+
+            // ពណ៌ប្រាក់ Gradient
+            const silverGrad = ctx.createLinearGradient(60, 40, 220, 200);
+            silverGrad.addColorStop(0, '#FFFFFF');
+            silverGrad.addColorStop(0.5, '#C0C0C0');
+            silverGrad.addColorStop(1, '#707070');
+
+            // ស៊ុមរង្វង់មាសខាងក្រៅ
+            ctx.strokeStyle = goldGrad;
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(150, 150, 140, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // ស៊ុមរង្វង់មាសខាងក្នុង
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(150, 150, 122, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // ត្បូងតូចៗជុំវិញស៊ុម
+            const gemAngles = [0, 45, 135, 180, 225, 315];
+            gemAngles.forEach(deg => {
+                const rad = deg * Math.PI / 180;
+                const gx = 150 + 131 * Math.cos(rad);
+                const gy = 150 + 131 * Math.sin(rad);
+                ctx.fillStyle = '#E65100';
+                ctx.beginPath();
+                ctx.arc(gx, gy, 5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // អគារកណ្តាល (ឆ្វេង - ប្រាក់)
+            ctx.fillStyle = silverGrad;
+            ctx.beginPath();
+            ctx.moveTo(122, 165);
+            ctx.lineTo(122, 72);
+            ctx.lineTo(150, 50);
+            ctx.lineTo(150, 165);
+            ctx.closePath();
+            ctx.fill();
+
+            // អគារកណ្តាល (ស្តាំ - មាស)
+            ctx.fillStyle = goldGrad;
+            ctx.beginPath();
+            ctx.moveTo(150, 50);
+            ctx.lineTo(178, 72);
+            ctx.lineTo(178, 165);
+            ctx.lineTo(150, 165);
+            ctx.closePath();
+            ctx.fill();
+
+            // អគារតូចឆ្វេង (មាស)
+            ctx.fillStyle = goldGrad;
+            ctx.beginPath();
+            ctx.moveTo(92, 165);
+            ctx.lineTo(92, 102);
+            ctx.lineTo(116, 86);
+            ctx.lineTo(116, 165);
+            ctx.closePath();
+            ctx.fill();
+
+            // អគារតូចស្តាំ (ប្រាក់)
+            ctx.fillStyle = silverGrad;
+            ctx.beginPath();
+            ctx.moveTo(184, 165);
+            ctx.lineTo(184, 86);
+            ctx.lineTo(208, 102);
+            ctx.lineTo(208, 165);
+            ctx.closePath();
+            ctx.fill();
+
+            // ស៊ុមឆកោនព័ទ្ធអគារ
+            ctx.strokeStyle = silverGrad;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(82, 110);
+            ctx.lineTo(82, 155);
+            ctx.lineTo(150, 182);
+            ctx.lineTo(218, 155);
+            ctx.lineTo(218, 110);
+            ctx.stroke();
+
+            // អក្សរ CRC
+            ctx.fillStyle = goldGrad;
+            ctx.font = '900 54px Arial Black, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('CRC', 150, 224);
+
+            // អក្សរ CONSTRUCTION
+            ctx.fillStyle = '#F5D76E';
+            ctx.font = 'bold 17px Arial, sans-serif';
+            ctx.fillText('CONSTRUCTION', 150, 248);
+
+            // ពេជ្រខាងក្រោម
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.moveTo(150, 260);
+            ctx.lineTo(158, 268);
+            ctx.lineTo(150, 276);
+            ctx.lineTo(142, 268);
+            ctx.closePath();
+            ctx.fill();
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function initLogos() {
+            const embeddedPng = generateEmbeddedLogo();
+            const sLogo = document.getElementById('sidebar-logo');
+            const hLogo = document.getElementById('header-logo');
+
+            // ប្រើឡូហ្គោដែលមានស្រាប់ក្នុងកូដជាគោល (តែបើមានឯកសារ crc-logo.jpg ក្នុង GitHub វានឹងប្តូរទៅរូបនោះ)
+            sLogo.src = embeddedPng;
+            hLogo.src = embeddedPng;
+
+            const testImg = new Image();
+            testImg.onload = function() {
+                sLogo.src = 'crc-logo.jpg';
+                hLogo.src = 'crc-logo.jpg';
+            };
+            testImg.src = 'crc-logo.jpg';
+        }
+
         window.onload = function() {
+            initLogos();
             document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
             generateNextInvoiceNumber();
             updateOrderCount();
