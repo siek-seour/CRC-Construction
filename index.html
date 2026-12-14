@@ -26,9 +26,25 @@
             height: 100vh;
             padding: 20px;
             position: fixed;
+            box-sizing: border-box;
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .logo-container img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            padding: 3px;
         }
         .sidebar h2 {
-            margin-top: 0;
+            margin: 10px 0 0 0;
+            font-size: 20px;
         }
         .sidebar nav ul {
             list-style: none;
@@ -43,9 +59,10 @@
             text-decoration: underline;
         }
         .main-content {
-            margin-left: 290px;
+            margin-left: 250px;
             padding: 20px;
-            width: calc(100% - 290px);
+            width: calc(100% - 250px);
+            box-sizing: border-box;
         }
         .card {
             background: white;
@@ -85,13 +102,16 @@
 <body>
 
     <div class="sidebar">
-        <h2>CRC</h2>
+        <div class="logo-container">
+            <img src="425(7).png" alt="CRC Construction Logo">
+            <h2>CRC Construction</h2>
+        </div>
         <nav>
             <ul>
-                <li class="active" onclick="showTab('dashboard')">Dashboard</li>
-                <li onclick="showTab('orders')">Orders</li>
-                <li onclick="showTab('create-invoice')">Create Invoice</li>
-                <li onclick="showTab('customers')">Customers</li>
+                <li class="active" onclick="showTab('dashboard', this)">Dashboard</li>
+                <li onclick="showTab('orders', this)">Orders</li>
+                <li onclick="showTab('create-invoice', this)">Create Invoice</li>
+                <li onclick="showTab('customers', this)">Customers</li>
             </ul>
         </nav>
     </div>
@@ -101,7 +121,7 @@
         <div id="dashboard" class="tab-content">
             <div class="card">
                 <h3>Dashboard</h3>
-                <div>Revenue: <span id="revenue-display">$0.00</span></div>
+                <div>Total Revenue: <strong id="revenue-display">$0.00</strong></div>
             </div>
         </div>
 
@@ -149,11 +169,11 @@
         let orders = JSON.parse(localStorage.getItem('crc_orders')) || [];
         let customers = JSON.parse(localStorage.getItem('crc_customers')) || [];
 
-        function showTab(tabId) {
+        function showTab(tabId, element) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
             document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
             document.getElementById(tabId).classList.remove('hidden');
-            event.currentTarget.classList.add('active');
+            element.classList.add('active');
             updateDashboard();
         }
 
@@ -163,7 +183,7 @@
             const amount = parseFloat(document.getElementById('invoice-amount').value);
             
             const newOrder = {
-                id: 'INV-' + Math.floor(Math.random()*1000),
+                id: 'INV-' + Math.floor(100 + Math.random() * 900),
                 customer: customer,
                 amount: amount,
                 date: new Date().toLocaleDateString()
@@ -181,6 +201,7 @@
             document.getElementById('invoice-form').reset();
             renderOrders();
             renderCustomers();
+            updateDashboard();
         }
 
         function renderOrders() {
@@ -192,7 +213,7 @@
                     <td>${o.customer}</td>
                     <td>$${o.amount.toFixed(2)}</td>
                     <td>${o.date}</td>
-                    <td><button onclick="deleteOrder('${o.id}')">Delete</button></td>
+                    <td><button onclick="deleteOrder('${o.id}')" style="background-color:#cc0000;">Delete</button></td>
                 </tr>`;
             });
         }
@@ -201,6 +222,7 @@
             orders = orders.filter(o => o.id !== id);
             localStorage.setItem('crc_orders', JSON.stringify(orders));
             renderOrders();
+            updateDashboard();
         }
 
         function renderCustomers() {
