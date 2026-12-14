@@ -71,35 +71,37 @@
         }
         .invoice-box {
             background: white;
-            padding: 30px;
+            padding: 25px 30px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            max-width: 950px;
+            max-width: 850px;
             margin: auto;
+            box-sizing: border-box;
         }
         .invoice-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 20px;
-            gap: 20px;
+            padding-bottom: 15px;
+            gap: 15px;
         }
         .company-brand {
             display: flex;
             align-items: flex-start;
-            gap: 15px;
+            gap: 12px;
             flex: 1.5;
         }
         .logo-group {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
+            align-items: center;
         }
         .company-brand img {
-            width: 78px;
-            height: 78px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--primary-color);
@@ -109,18 +111,15 @@
             background-color: #000;
         }
         .company-info p {
-            margin: 3px 0;
-            font-size: 13px;
-            line-height: 1.5;
+            margin: 2px 0;
+            font-size: 12.5px;
+            line-height: 1.45;
             color: #444;
         }
         .company-info a {
             color: var(--primary-color);
             text-decoration: none;
             font-weight: bold;
-        }
-        .company-info a:hover {
-            text-decoration: underline;
         }
         .invoice-meta {
             text-align: right;
@@ -129,21 +128,21 @@
         .form-row {
             display: flex;
             gap: 15px;
-            margin-top: 20px;
+            margin-top: 15px;
         }
         .form-group {
             flex: 1;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
         .form-group label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13.5px;
         }
         .form-group input, .form-group select {
             width: 100%;
-            padding: 9px;
+            padding: 8px;
             border: 1px solid var(--border-color);
             border-radius: 4px;
             box-sizing: border-box;
@@ -152,12 +151,13 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
+            margin-top: 15px;
         }
         th, td {
             border: 1px solid var(--border-color);
-            padding: 10px;
+            padding: 8px 10px;
             text-align: left;
+            font-size: 14px;
         }
         th {
             background-color: #f0f4f8;
@@ -165,20 +165,20 @@
         }
         td input {
             width: 100%;
-            padding: 6px;
+            padding: 5px;
             border: 1px solid #eee;
             border-radius: 3px;
             box-sizing: border-box;
             font-family: inherit;
         }
         .actions {
-            margin-top: 25px;
+            margin-top: 20px;
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
         button {
-            padding: 10px 18px;
+            padding: 10px 16px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
@@ -188,12 +188,10 @@
             font-family: inherit;
             transition: 0.2s;
         }
-        button:hover {
-            opacity: 0.9;
-        }
+        button:hover { opacity: 0.9; }
         .btn-success { background-color: #28a745; }
         .btn-warning { background-color: #ffc107; color: #000; }
-        .btn-danger { background-color: #dc3545; padding: 6px 10px; }
+        .btn-danger { background-color: #dc3545; padding: 5px 9px; }
         .btn-secondary { background-color: #6c757d; }
         .btn-info { background-color: #17a2b8; }
 
@@ -216,18 +214,24 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-top: 25px;
-            padding-top: 15px;
+            margin-top: 18px;
+            padding-top: 12px;
             border-top: 1px dashed #ccc;
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
         .qr-code {
             text-align: center;
         }
         .qr-code img {
-            width: 140px;
+            width: 125px;
+            height: auto;
+            max-height: 155px;
+            object-fit: contain;
             border: 1px solid #ddd;
             border-radius: 6px;
-            padding: 4px;
+            padding: 3px;
+            background: #fff;
         }
         .total-box {
             text-align: right;
@@ -235,13 +239,12 @@
             font-weight: bold;
             color: var(--primary-color);
         }
-        .hidden {
-            display: none;
-        }
+        .hidden { display: none; }
+
         @media print {
             .sidebar, .actions, .no-print { display: none !important; }
             .main-content { margin-left: 0; width: 100%; padding: 0; }
-            .invoice-box { box-shadow: none; padding: 0; }
+            .invoice-box { box-shadow: none; padding: 10px; max-width: 100%; }
             td input { border: none; }
         }
     </style>
@@ -250,7 +253,7 @@
 
     <div class="sidebar">
         <div class="sidebar-brand">
-            <img src="425(6).jpg" alt="CRC Gold Logo" onerror="this.style.display='none'">
+            <img id="sidebar-gold-logo" src="425(6).jpg" alt="CRC Gold Logo" onerror="this.src='logo.png'; this.onerror=function(){this.style.display='none';};">
             <h2>CRC Construction</h2>
         </div>
         <ul>
@@ -266,8 +269,8 @@
             <div class="invoice-header">
                 <div class="company-brand">
                     <div class="logo-group">
-                        <img src="logo.png" alt="CRC Logo" onerror="this.style.display='none'">
-                        <img src="425(6).jpg" class="gold-logo" alt="CRC Gold Logo" onerror="this.style.display='none'">
+                        <img id="header-logo-1" src="logo.png" alt="CRC Logo" onerror="this.style.display='none'">
+                        <img id="header-logo-2" src="425(6).jpg" class="gold-logo" alt="CRC Gold Logo" onerror="this.style.display='none'">
                     </div>
                     <div class="company-info">
                         <h2 style="margin:0 0 4px 0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
@@ -279,8 +282,8 @@
                 </div>
                 <div class="invoice-meta">
                     <h3 style="margin:0; color:var(--primary-color);">វិក្កយបត្រ / INVOICE</h3>
-                    <p style="margin:6px 0;">លេខវិក្កយបត្រ: <strong id="inv-number">INV-2026-001</strong></p>
-                    <p style="margin:6px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold; text-align:right;"></p>
+                    <p style="margin:5px 0;">លេខវិក្កយបត្រ: <strong id="inv-number">INV-2026-001</strong></p>
+                    <p style="margin:5px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold; text-align:right;"></p>
                 </div>
             </div>
 
@@ -327,47 +330,41 @@
 
             <!-- បញ្ជីមុខទំនិញស៊ីម៉ងត៍ទាំង ៥ ក្រុមហ៊ុន និងដែក -->
             <datalist id="cement-steel-list">
-                <!-- ក្រុមហ៊ុនជីបម៉ុង -->
                 <option value="ស៊ីម៉ងត៍អូដ្ឋរៀប 52.5 (ជីបម៉ុង)">
                 <option value="ស៊ីម៉ងត៍អូដ្ឋបូក 32.5 (ជីបម៉ុង)">
                 <option value="ស៊ីម៉ងត៍ វីចម្រុះ 42.5 (ជីបម៉ុង)">
-                <!-- ក្រុមហ៊ុនថៃប៊ុនរ៉ុង -->
                 <option value="ស៊ីម៉ងត៍តោក្រហម 52.5 (ថៃប៊ុនរ៉ុង)">
                 <option value="ស៊ីម៉ងត៍តោភ្នំល្អាង 42.5 (ថៃប៊ុនរ៉ុង)">
                 <option value="ស៊ីម៉ងត៍តោខៀវ L1 42.5 (ថៃប៊ុនរ៉ុង)">
                 <option value="ស៊ីម៉ងត៍តោបូក 32.5 (ថៃប៊ុនរ៉ុង)">
-                <!-- ក្រុមហ៊ុនខនស៍ស៊ីមែន -->
                 <option value="ស៊ីម៉ងត៍ខនស៍លឿន 52.5 (Conch)">
                 <option value="ស៊ីម៉ងត៍ខនស៍ឆ្នូត L1 42.5 (Conch)">
                 <option value="ស៊ីម៉ងត៍ខនស៍ឆ្នូត L2 42.5 (Conch)">
                 <option value="ស៊ីម៉ងត៍ខនស៍បៃតង 32.5 (Conch)">
-                <!-- ក្រុមហ៊ុនចក្រីទិង -->
                 <option value="ស៊ីម៉ងត៍ចក្រីរៀប 52.5 (ចក្រីទិង)">
                 <option value="ស៊ីម៉ងត៍ចក្រីបូក 32.5 (ចក្រីទិង)">
                 <option value="ស៊ីម៉ងត៍ឃីងដឹម L1 42.5 (ចក្រីទិង)">
                 <option value="ស៊ីម៉ងត៍ឃីងដឹម L2 42.5 (ចក្រីទិង)">
-                <!-- ក្រុមហ៊ុន SCG -->
                 <option value="ស៊ីម៉ងត៍ខេរៀប 52.5 (SCG)">
                 <option value="ស៊ីម៉ងត៍ខេបូក 32.5 (SCG)">
                 <option value="ស៊ីម៉ងត៍ផ្កាយប្រាំ 42.5 (SCG)">
-                <!-- ដែកសំណង់ -->
                 <option value="ដែកសំណង់ 10mm">
                 <option value="ដែកសំណង់ 12mm">
                 <option value="ដែកសំណង់ 14mm">
                 <option value="ដែកសំណង់ 16mm">
             </datalist>
 
-            <button class="no-print btn-info" onclick="addItem()" style="margin-top: 12px;">+ បន្ថែមមុខទំនិញ (Add Item)</button>
+            <button class="no-print btn-info" onclick="addItem()" style="margin-top: 10px;">+ បន្ថែមមុខទំនិញ (Add Item)</button>
 
             <div class="footer-section">
                 <div class="qr-code">
-                    <p style="margin:0 0 5px 0; font-size: 13px; font-weight:bold;">ស្កេនដើម្បីទូទាត់ប្រាក់ (KHQR)</p>
-                    <img src="photo_2026-10-13_11-09-38.jpg" alt="KHQR" onerror="this.style.display='none'">
-                    <p style="margin:5px 0 0 0; font-size: 12px; color:#555;">ទំនិញដល់ដៃទើបធ្វើការទូទាត់</p>
+                    <p style="margin:0 0 4px 0; font-size: 12.5px; font-weight:bold;">ស្កេនដើម្បីទូទាត់ប្រាក់ (KHQR)</p>
+                    <img id="khqr-img" src="photo_2026-10-13_11-09-38.jpg" alt="KHQR" onerror="this.style.display='none'">
+                    <p style="margin:4px 0 0 0; font-size: 11.5px; color:#555;">ទំនិញដល់ដៃទើបធ្វើការទូទាត់</p>
                 </div>
                 <div class="total-box">
-                    <p style="margin:0; font-size: 16px; color:#555;">ទឹកប្រាក់សរុបទាំងអស់ (Grand Total):</p>
-                    <span id="grand-total" style="font-size: 26px;">$0.00</span>
+                    <p style="margin:0; font-size: 15px; color:#555;">ទឹកប្រាក់សរុបទាំងអស់ (Grand Total):</p>
+                    <span id="grand-total" style="font-size: 25px;">$0.00</span>
                 </div>
             </div>
 
@@ -376,6 +373,11 @@
                 <button class="btn-secondary" onclick="resetForm()">📄 វិក្កយបត្រថ្មី (Clear)</button>
                 <button onclick="window.print()">🖨️ បោះពុម្ព (Print)</button>
                 <button class="btn-warning" onclick="downloadPDF()">📥 ទាញយក PDF</button>
+                <!-- ប៊ូតុងជ្រើសរើសរូបភាពឡូហ្គោ ឬ QR បើមិនទាន់លោតលើអេក្រង់ -->
+                <label style="background:#6f42c1; color:white; padding:10px 14px; border-radius:5px; cursor:pointer; font-weight:bold; font-size:13.5px;">
+                    🖼️ បញ្ចូលឡូហ្គោមាស
+                    <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomLogo(event, 'gold')">
+                </label>
             </div>
         </div>
 
@@ -448,7 +450,36 @@
             generateNextInvoiceNumber();
             updateOrderCount();
             populateCustomerDatalist();
+            loadSavedLogos();
         };
+
+        // រក្សាទុក និងទាញយកឡូហ្គោដែលបានបញ្ចូលផ្ទាល់
+        function uploadCustomLogo(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                localStorage.setItem('crc_gold_logo', base64);
+                applyGoldLogo(base64);
+                alert('✅ បានដាក់ឡូហ្គោជោគជ័យ!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyGoldLogo(src) {
+            const img1 = document.getElementById('sidebar-gold-logo');
+            const img2 = document.getElementById('header-logo-2');
+            if (img1) { img1.src = src; img1.style.display = 'inline-block'; }
+            if (img2) { img2.src = src; img2.style.display = 'inline-block'; }
+        }
+
+        function loadSavedLogos() {
+            const savedGold = localStorage.getItem('crc_gold_logo');
+            if (savedGold) {
+                applyGoldLogo(savedGold);
+            }
+        }
 
         function getOrders() {
             const data = localStorage.getItem(STORAGE_KEY);
@@ -456,7 +487,6 @@
             try {
                 return JSON.parse(data);
             } catch (e) {
-                console.error("Error reading localStorage:", e);
                 return [];
             }
         }
@@ -768,7 +798,15 @@
             const noPrints = document.querySelectorAll('.no-print');
             noPrints.forEach(el => el.style.display = 'none');
 
-            html2pdf().from(element).save(`${invNum}_${customer}.pdf`).then(() => {
+            const opt = {
+                margin:       [8, 8, 8, 8],
+                filename:     `${invNum}_${customer}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
                 noPrints.forEach(el => el.style.display = '');
             });
         }
