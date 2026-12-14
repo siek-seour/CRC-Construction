@@ -331,7 +331,7 @@
 
                     <div class="invoice-footer">
                         <div class="payment-qr-box">
-                            <img id="qr-image" src="qr.jpg" alt="ACLEDA KHQR" crossorigin="anonymous" onerror="tryNextQrFormat(this)">
+                            <img id="qr-image" src="photo_2026-10-13_11-09-38.jpg" alt="ACLEDA KHQR" crossorigin="anonymous">
                             <div class="payment-details">
                                 <strong>ស្កេនទូទាត់ប្រាក់ (KHQR Payment)</strong><br>
                                 ធនាគារ៖ <b>អេស៊ីលីដា (ACLEDA Bank)</b><br>
@@ -395,15 +395,6 @@
     <script>
         let orders = JSON.parse(localStorage.getItem('crc_orders_v2')) || [];
         let customers = JSON.parse(localStorage.getItem('crc_customers_v2')) || [];
-
-        // សាកល្បងទាញយករូបភាព QR តាមកន្ទុយផ្សេងៗដោយស្វ័យប្រវត្តិ (qr.jpg -> qr.png -> qr.jpeg -> QR.jpg)
-        let qrFallbackIndex = 0;
-        const qrFormats = ['qr.png', 'qr.jpeg', 'QR.jpg', 'QR.png'];
-        function tryNextQrFormat(img) {
-            if (qrFallbackIndex < qrFormats.length) {
-                img.src = qrFormats[qrFallbackIndex++];
-            }
-        }
 
         function initInvoiceForm() {
             document.getElementById('invoice-date-display').innerText = new Date().toLocaleDateString();
