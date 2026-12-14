@@ -29,11 +29,24 @@
             position: fixed;
             box-sizing: border-box;
         }
-        .sidebar h2 {
-            margin-top: 0;
-            font-size: 20px;
+        .sidebar-brand {
+            text-align: center;
             border-bottom: 1px solid rgba(255,255,255,0.2);
             padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .sidebar-brand img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+            background-color: #000;
+            margin-bottom: 8px;
+        }
+        .sidebar h2 {
+            margin: 0;
+            font-size: 19px;
         }
         .sidebar ul {
             list-style: none;
@@ -76,15 +89,24 @@
             display: flex;
             align-items: flex-start;
             gap: 15px;
-            flex: 1.4;
+            flex: 1.5;
+        }
+        .logo-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
         }
         .company-brand img {
-            width: 85px;
-            height: 85px;
+            width: 78px;
+            height: 78px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--primary-color);
-            flex-shrink: 0;
+        }
+        .company-brand img.gold-logo {
+            border-color: #d4af37;
+            background-color: #000;
         }
         .company-info p {
             margin: 3px 0;
@@ -227,7 +249,10 @@
 <body>
 
     <div class="sidebar">
-        <h2>CRC Construction</h2>
+        <div class="sidebar-brand">
+            <img src="425(6).jpg" alt="CRC Gold Logo" onerror="this.style.display='none'">
+            <h2>CRC Construction</h2>
+        </div>
         <ul>
             <li id="menu-new" class="active" onclick="showSection('new-invoice')">📝 បង្កើតវិក្កយបត្រថ្មី</li>
             <li id="menu-list" onclick="showSection('order-list')">📋 បញ្ជីវិក្កយបត្រ (<span id="order-count">0</span>)</li>
@@ -240,7 +265,10 @@
         <div id="new-invoice" class="invoice-box">
             <div class="invoice-header">
                 <div class="company-brand">
-                    <img src="logo.png" alt="CRC Logo" onerror="this.style.display='none'">
+                    <div class="logo-group">
+                        <img src="logo.png" alt="CRC Logo" onerror="this.style.display='none'">
+                        <img src="425(6).jpg" class="gold-logo" alt="CRC Gold Logo" onerror="this.style.display='none'">
+                    </div>
                     <div class="company-info">
                         <h2 style="margin:0 0 4px 0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
                         <p style="font-weight:bold; color:#222;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ងត៍ & ដែក)</p>
