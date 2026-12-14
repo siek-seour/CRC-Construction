@@ -3,14 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRC Construction - ប្រព័ន្ធគ្រប់គ្រងអតិថិជន និងវិក្កយបត្រ</title>
-    <!-- Google Fonts: Kantumruy Pro & Inter -->
+    <title>CRC Construction - ប្រព័ន្ធគ្រប់គ្រងអតិថិជន និងវិក្កយបត្រ v2.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script>
         tailwind.config = {
@@ -65,13 +62,10 @@
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-900 selection:text-white">
 
-    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Main App Layout -->
     <div class="min-h-screen flex flex-col lg:flex-row">
         
-        <!-- Mobile Header -->
         <header class="lg:hidden bg-crcBlue-900 text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-30">
             <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-lg bg-crcOrange-500 flex items-center justify-center font-bold text-lg shadow">
@@ -87,22 +81,18 @@
             </button>
         </header>
 
-        <!-- Sidebar Backdrop (Mobile) -->
         <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-xs"></div>
 
-        <!-- Sidebar Navigation -->
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-crcBlue-950 text-white transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-200 ease-in-out flex flex-col justify-between shadow-xl">
             <div>
-                <!-- Brand Logo -->
                 <div class="p-6 border-b border-blue-900/60 flex items-center gap-3.5">
-                    <img src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png" onerror="this.style.display='none'" alt="CRC Logo" class="w-12 h-12 object-contain shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-crcBlue-900 text-white flex items-center justify-center font-bold text-xl">CRC</div>
                     <div>
                         <h1 class="font-bold text-base leading-snug text-white">SSV Service</h1>
                         <span class="text-xs text-blue-300 font-medium tracking-wide">CRC CONSTRUCTION</span>
                     </div>
                 </div>
 
-                <!-- Navigation Menu -->
                 <nav class="p-4 space-y-1.5">
                     <p class="px-3 text-xs font-semibold text-blue-400 uppercase tracking-wider mb-2">ម៉ឺនុយគ្រប់គ្រង</p>
                     
@@ -131,12 +121,11 @@
                 </nav>
             </div>
 
-            <!-- Sidebar Footer / Reset Demo Data -->
             <div class="p-4 border-t border-blue-900/60 space-y-3">
                 <div class="bg-blue-900/40 rounded-xl p-3.5 text-xs text-blue-200 space-y-1">
                     <div class="flex items-center gap-2 font-semibold text-white">
                         <i class="fa-solid fa-circle-check text-emerald-400"></i>
-                        <span>ប្រព័ន្ធដំណើរការល្អ (v2.0)</span>
+                        <span>ប្រព័ន្ធដំណើរការល្អ (v2.1)</span>
                     </div>
                     <p class="text-blue-300/90 leading-relaxed">ទិន្នន័យត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិក្នុង Browser របស់អ្នក។</p>
                 </div>
@@ -147,23 +136,20 @@
             </div>
         </aside>
 
-        <!-- Main Content Area -->
         <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
 
-            <!-- ========================================== -->
-            <!-- TAB 1: DASHBOARD & MONTHLY SUMMARY         -->
-            <!-- ========================================== -->
+            <!-- TAB 1: DASHBOARD -->
             <section id="tab-dashboard" class="tab-content space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-xs border border-slate-200/80">
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold text-crcBlue-900">ផ្ទាំងគ្រប់គ្រង និងរបាយការណ៍ប្រចាំខែ</h2>
-                        <p class="text-sm text-slate-500 mt-0.5">សង្ខេបប្រតិបត្តិការលក់សម្ភារៈសំណង់ និងការទូទាត់ (Executive Summary)</p>
+                        <p class="text-sm text-slate-500">សង្ខេបប្រតិបត្តិការលក់សម្ភារៈសំណង់ និងការទូទាត់ (Executive Summary)</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <select id="dash-month-filter" class="bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-xl px-3.5 py-2.5 font-medium focus:ring-2 focus:ring-crcBlue-600 focus:border-crcBlue-600 outline-none">
-                            <option value="ALL">គ្រប់ខែទាំងអស់ (All Months)</option>
-                            <option value="2026-12" selected>ខែធ្នូ ឆ្នាំ ២០២៦ (Dec 2026)</option>
-                            <option value="2026-11">ខែវិច្ឆិកា ឆ្នាំ ២០២៦ (Nov 2026)</option>
+                            <option value="ALL">គ្រប់ខែទាំងអស់</option>
+                            <option value="2026-12" selected>ខែធ្នូ ២០២៦</option>
+                            <option value="2026-11">ខែវិច្ឆិកា ២០២៦</option>
                         </select>
                         <button type="button" data-goto="create-invoice" class="goto-btn bg-crcOrange-500 hover:bg-crcOrange-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-plus"></i>
@@ -172,79 +158,39 @@
                     </div>
                 </div>
 
-                <!-- 4 KPI Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
                     <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">ចំណូលសរុប (Total Revenue)</p>
-                                <h3 id="kpi-revenue" class="text-2xl sm:text-3xl font-bold text-crcBlue-900 mt-2">$0.00</h3>
-                            </div>
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-crcBlue-800 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-sack-dollar"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex items-center text-xs text-emerald-600 font-medium">
-                            <i class="fa-solid fa-arrow-trend-up mr-1.5"></i>
-                            <span>គិតជាប្រាក់ដុល្លារអាមេរិក (USD)</span>
-                        </div>
+                        <p class="text-sm font-medium text-slate-500">ចំណូលសរុប (Total Revenue)</p>
+                        <h3 id="kpi-revenue" class="text-2xl sm:text-3xl font-bold text-crcBlue-900 mt-2">$0.00</h3>
+                        <div class="mt-4 text-xs text-emerald-600 font-medium"><span>គិតជាដុល្លារអាមេរិក (USD)</span></div>
                     </div>
 
                     <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">ចំនួនការបញ្ជាទិញ (Orders)</p>
-                                <h3 id="kpi-orders" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">0</h3>
-                            </div>
-                            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-file-invoice"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex items-center text-xs text-slate-500 font-medium">
-                            <span>វិក្កយបត្រសរុបក្នុងប្រព័ន្ធ</span>
-                        </div>
+                        <p class="text-sm font-medium text-slate-500">ចំនួនការបញ្ជាទិញ (Orders)</p>
+                        <h3 id="kpi-orders" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">0</h3>
+                        <div class="mt-4 text-xs text-slate-500 font-medium"><span>វិក្កយបត្រសរុបក្នុងប្រព័ន្ធ</span></div>
                     </div>
 
                     <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">បរិមាណសរុប (Total Tonnage)</p>
-                                <h3 id="kpi-tonnage" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">0.00 <span class="text-base font-normal text-slate-500">តោន</span></h3>
-                            </div>
-                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-truck-loading"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex items-center text-xs text-slate-500 font-medium">
-                            <span>ស៊ីម៉ងត៍ ដែក និងស័ង្កសី</span>
-                        </div>
+                        <p class="text-sm font-medium text-slate-500">បរិមាណសរុប (Total Tonnage)</p>
+                        <h3 id="kpi-tonnage" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">0.00 <span class="text-base font-normal text-slate-500">តោន</span></h3>
+                        <div class="mt-4 text-xs text-slate-500 font-medium"><span>ស៊ីម៉ងត៍ ដែក និងស័ង្កសី</span></div>
                     </div>
 
                     <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">មិនទាន់ទូទាត់ (Unpaid Balance)</p>
-                                <h3 id="kpi-unpaid" class="text-2xl sm:text-3xl font-bold text-crcOrange-600 mt-2">$0.00</h3>
-                            </div>
-                            <div class="w-11 h-11 rounded-xl bg-orange-50 text-crcOrange-600 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-clock-rotate-left"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex items-center text-xs text-crcOrange-600 font-medium">
-                            <span id="kpi-unpaid-count">0 វិក្កយបត្ររង់ចាំការទូទាត់</span>
-                        </div>
+                        <p class="text-sm font-medium text-slate-500">មិនទាន់ទូទាត់ (Unpaid Balance)</p>
+                        <h3 id="kpi-unpaid" class="text-2xl sm:text-3xl font-bold text-crcOrange-600 mt-2">$0.00</h3>
+                        <div class="mt-4 text-xs text-crcOrange-600 font-medium"><span id="kpi-unpaid-count">0 វិក្កយបត្ររង់ចាំការទូទាត់</span></div>
                     </div>
                 </div>
 
-                <!-- Product Breakdown & Top Customers Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-2 bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden flex flex-col">
                         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
                             <div>
                                 <h3 class="font-bold text-lg text-crcBlue-900">របាយការណ៍លក់តាមប្រភេទមុខទំនិញ</h3>
-                                <p class="text-xs text-slate-500">បរិមាណ (តោន) និងចំណូលសរុបតាមមុខទំនិញនីមួយៗ</p>
+                                <p class="text-xs text-slate-500">បរិមាណ (តោន) និងចំណូលសរុបតាមមុខទំនិញ</p>
                             </div>
-                            <span class="px-3 py-1 bg-blue-50 text-crcBlue-800 rounded-lg text-xs font-semibold">សរុបតាមទំនិញ</span>
                         </div>
                         <div class="overflow-x-auto flex-1">
                             <table class="w-full text-left border-collapse">
@@ -266,27 +212,23 @@
                     <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden flex flex-col">
                         <div class="p-5 border-b border-slate-100">
                             <h3 class="font-bold text-lg text-crcBlue-900">អតិថិជនទិញច្រើនជាងគេ</h3>
-                            <p class="text-xs text-slate-500">ចំណាត់ថ្នាក់តាមទំហំទឹកប្រាក់បញ្ជាទិញ</p>
+                            <p class="text-xs text-slate-500">ចំណាត់ថ្នាក់តាមទឹកប្រាក់</p>
                         </div>
                         <div id="top-customers-list" class="p-5 space-y-4 flex-1"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- ========================================== -->
-            <!-- TAB 2: CREATE INVOICE / ORDER FORM         -->
-            <!-- ========================================== -->
+            <!-- TAB 2: CREATE INVOICE FORM (FREE TEXT INPUT) -->
             <section id="tab-create-invoice" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold text-crcBlue-900">បង្កើតវិក្កយបត្រ និងការបញ្ជាទិញថ្មី</h2>
-                        <p class="text-sm text-slate-500">បំពេញព័ត៌មានអតិថិជន និងមុខទំនិញដើម្បីចេញវិក្កយបត្រ</p>
+                        <p class="text-sm text-slate-500">វាយបញ្ចូលព័ត៌មានអតិថិជន និងមុខទំនិញដោយសេរី</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" id="btn-reset-invoice" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors">
-                            <i class="fa-solid fa-eraser mr-1.5"></i>សម្អាតទម្រង់
-                        </button>
-                    </div>
+                    <button type="button" id="btn-reset-invoice" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-eraser mr-1.5"></i>សម្អាតទម្រង់
+                    </button>
                 </div>
 
                 <form id="invoice-form" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
@@ -306,7 +248,7 @@
                             </div>
                             <div class="flex items-center justify-between text-sm">
                                 <span class="text-blue-300">លេខវិក្កយបត្រ / Inv #:</span>
-                                <input type="text" id="inv-number" readonly class="bg-transparent text-right font-bold text-white w-32 focus:outline-none">
+                                <input type="text" id="inv-number" required class="bg-blue-900 border border-blue-700 rounded-lg px-2 text-right font-bold text-white w-32 focus:outline-none py-1">
                             </div>
                             <div class="flex items-center justify-between text-sm">
                                 <span class="text-blue-300">កាលបរិច្ឆេទ / Date:</span>
@@ -322,32 +264,25 @@
                         </div>
                     </div>
 
-                    <!-- Bill To / Customer Section -->
-                    <div class="p-6 sm:p-8 bg-slate-50/70 border-b border-slate-200">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                            <h4 class="font-bold text-crcBlue-900 text-base flex items-center gap-2">
-                                <span class="w-2 h-6 bg-crcOrange-500 rounded-full inline-block"></span>
-                                ចេញជូនអតិថិជន / BILL TO
-                            </h4>
-                            <button type="button" id="btn-quick-add-cust" class="text-xs font-semibold text-crcBlue-600 hover:text-crcBlue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors self-start sm:self-auto">
-                                <i class="fa-solid fa-user-plus mr-1"></i> បន្ថែមអតិថិជនថ្មីរហ័ស
-                            </button>
-                        </div>
+                    <!-- BILL TO: FREE TEXT INPUTS -->
+                    <div class="p-6 sm:p-8 bg-slate-50/70 border-b border-slate-200 gap-4">
+                        <h4 class="font-bold text-crcBlue-900 text-base flex items-center gap-2 mb-4">
+                            <span class="w-2 h-6 bg-crcOrange-500 rounded-full inline-block"></span>
+                            ចេញជូនអតិថិជន / BILL TO (វាយបញ្ចូលដោយសេរី)
+                        </h4>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">ជ្រើសរើសអតិថិជន / Select Customer *</label>
-                                <select id="inv-customer-select" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-crcBlue-600 focus:border-crcBlue-600 outline-none">
-                                    <option value="">-- សូមជ្រើសរើសអតិថិជន --</option>
-                                </select>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">ឈ្មោះអតិថិជន / Customer Name *</label>
+                                <input type="text" id="inv-cust-name" required placeholder="ឧ. លោក សុខ សំណាង ឬ ដេប៉ូ..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-crcBlue-600 outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">កូដ និងប្រភេទអតិថិជន (Code / Type)</label>
-                                <input type="text" id="inv-cust-meta" readonly placeholder="ស្វ័យប្រវត្តិ..." class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-600">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">ប្រភេទអតិថិជន (Type)</label>
+                                <input type="text" id="inv-cust-type" placeholder="ឧ. ដេប៉ូ / អ្នកម៉ៅការ / ម្ចាស់ការដ្ឋាន" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-crcBlue-600 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">លេខទូរស័ព្ទ / Phone</label>
-                                <input type="text" id="inv-cust-phone" placeholder="លេខទូរស័ព្ទអតិថិជន" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-crcBlue-600 outline-none">
+                                <input type="text" id="inv-cust-phone" placeholder="លេខទូរស័ព្ទ" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-crcBlue-600 outline-none">
                             </div>
                             <div class="md:col-span-2 lg:col-span-3">
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">អាសយដ្ឋានដឹកជញ្ជូន / Delivery Address</label>
@@ -356,10 +291,10 @@
                         </div>
                     </div>
 
-                    <!-- Dynamic Line Items Table -->
+                    <!-- DYNAMIC LINE ITEMS TABLE (FREE TEXT DESCRIPTION) -->
                     <div class="p-6 sm:p-8 space-y-4">
                         <div class="flex items-center justify-between">
-                            <h4 class="font-bold text-crcBlue-900 text-base">បញ្ជីមុខទំនិញ (Order Items)</h4>
+                            <h4 class="font-bold text-crcBlue-900 text-base">បញ្ជីមុខទំនិញ (Order Items - វាយបញ្ចូលដោយសេរី)</h4>
                             <button type="button" id="btn-add-row" class="bg-crcBlue-50 hover:bg-crcBlue-100 text-crcBlue-800 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i> បន្ថែមជួរទំនិញ
                             </button>
@@ -370,7 +305,7 @@
                                 <thead>
                                     <tr class="bg-crcBlue-900 text-white text-xs sm:text-sm">
                                         <th class="py-3 px-3 text-center w-14">ល.រ</th>
-                                        <th class="py-3 px-3">មុខទំនិញ / Description</th>
+                                        <th class="py-3 px-3">ឈ្មោះទំនិញ / Description (វាយសេរី)</th>
                                         <th class="py-3 px-3 text-right w-32">បរិមាណ (តោន)</th>
                                         <th class="py-3 px-3 text-right w-36">តម្លៃឯកតា ($)</th>
                                         <th class="py-3 px-3 text-right w-40">តម្លៃសរុប ($)</th>
@@ -381,7 +316,7 @@
                             </table>
                         </div>
 
-                        <!-- Payment Terms & Totals Section -->
+                        <!-- Payment Terms & Totals -->
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 items-start">
                             <div class="lg:col-span-7 bg-blue-50/70 border border-blue-200/80 rounded-2xl p-5 space-y-3">
                                 <h5 class="font-bold text-crcBlue-900 text-sm flex items-center gap-2">
@@ -440,9 +375,7 @@
                 </form>
             </section>
 
-            <!-- ========================================== -->
-            <!-- TAB 3: ORDERS & INVOICE HISTORY            -->
-            <!-- ========================================== -->
+            <!-- TAB 3: ORDERS -->
             <section id="tab-orders" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-xs border border-slate-200/80">
                     <div>
@@ -461,9 +394,9 @@
                         <input type="text" id="order-search" placeholder="ស្វែងរកតាមលេខវិក្កយបត្រ ឈ្មោះអតិថិជន ឬមុខទំនិញ..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-crcBlue-600 outline-none">
                     </div>
                     <select id="order-status-filter" class="bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 focus:ring-2 focus:ring-crcBlue-600 outline-none">
-                        <option value="ALL">ស្ថានភាព៖ ទាំងអស់ (All)</option>
-                        <option value="បានទូទាត់រួច">បានទូទាត់រួច (Paid)</option>
-                        <option value="មិនទាន់ទូទាត់">មិនទាន់ទូទាត់ (Unpaid)</option>
+                        <option value="ALL">ស្ថានភាព៖ ទាំងអស់</option>
+                        <option value="បានទូទាត់រួច">បានទូទាត់រួច</option>
+                        <option value="មិនទាន់ទូទាត់">មិនទាន់ទូទាត់</option>
                     </select>
                 </div>
 
@@ -488,32 +421,20 @@
                 </div>
             </section>
 
-            <!-- ========================================== -->
-            <!-- TAB 4: CUSTOMER MANAGEMENT (CRM)           -->
-            <!-- ========================================== -->
+            <!-- TAB 4: CUSTOMERS CRM -->
             <section id="tab-customers" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-xs border border-slate-200/80">
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold text-crcBlue-900">បញ្ជីគ្រប់គ្រងអតិថិជន (CRM)</h2>
-                        <p class="text-sm text-slate-500">ព័ត៌មានដេប៉ូចែកចាយ អ្នកម៉ៅការសំណង់ និងម្ចាស់ការដ្ឋាន</p>
+                        <p class="text-sm text-slate-500">ព័ត៌មានអតិថិជនទាំងអស់ដែលធ្លាប់បានបញ្ចូល</p>
                     </div>
-                    <button type="button" id="btn-add-cust-tab" class="bg-crcBlue-900 hover:bg-crcBlue-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-2 self-start sm:self-auto cursor-pointer">
-                        <i class="fa-solid fa-user-plus"></i>
-                        <span>បន្ថែមអតិថិជនថ្មី</span>
-                    </button>
                 </div>
 
-                <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/80 flex flex-col sm:flex-row gap-3">
-                    <div class="relative flex-1">
+                <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/80">
+                    <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input type="text" id="cust-search" placeholder="ស្វែងរកតាមកូដ ឈ្មោះ លេខទូរស័ព្ទ ឬខេត្ត/ក្រុង..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-crcBlue-600 outline-none">
+                        <input type="text" id="cust-search" placeholder="ស្វែងរកឈ្មោះអតិថិជន..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-crcBlue-600 outline-none">
                     </div>
-                    <select id="cust-type-filter" class="bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 focus:ring-2 focus:ring-crcBlue-600 outline-none">
-                        <option value="ALL">ប្រភេទអតិថិជន៖ ទាំងអស់</option>
-                        <option value="ដេប៉ូ">ដេប៉ូចែកចាយ (Depot)</option>
-                        <option value="អ្នកម៉ៅការ">អ្នកម៉ៅការ (Contractor)</option>
-                        <option value="ម្ចាស់ការដ្ឋាន">ម្ចាស់ការដ្ឋាន (Site Owner)</option>
-                    </select>
                 </div>
 
                 <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden">
@@ -521,13 +442,12 @@
                         <table class="w-full text-left border-collapse min-w-[800px]">
                             <thead>
                                 <tr class="bg-crcBlue-900 text-white text-xs uppercase">
-                                    <th class="py-3.5 px-4 font-semibold">កូដអតិថិជន</th>
+                                    <th class="py-3.5 px-4 font-semibold">ល.រ</th>
                                     <th class="py-3.5 px-4 font-semibold">ឈ្មោះអតិថិជន</th>
+                                    <th class="py-3.5 px-4 font-semibold">ប្រភេទ</th>
                                     <th class="py-3.5 px-4 font-semibold">លេខទូរស័ព្ទ</th>
-                                    <th class="py-3.5 px-4 font-semibold">អាសយដ្ឋាន / ខេត្ត</th>
-                                    <th class="py-3.5 px-4 font-semibold">ប្រភេទអតិថិជន</th>
-                                    <th class="py-3.5 px-4 font-semibold text-right">បរិមាណទិញសរុប</th>
-                                    <th class="py-3.5 px-4 font-semibold text-center">សកម្មភាព</th>
+                                    <th class="py-3.5 px-4 font-semibold">អាសយដ្ឋាន</th>
+                                    <th class="py-3.5 px-4 font-semibold text-right">ចំនួនបញ្ជាទិញ</th>
                                 </tr>
                             </thead>
                             <tbody id="customers-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -535,60 +455,10 @@
                     </div>
                 </div>
             </section>
-
         </main>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL 1: ADD / EDIT CUSTOMER               -->
-    <!-- ========================================== -->
-    <div id="customer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
-            <div class="bg-crcBlue-900 text-white px-6 py-4 flex items-center justify-between">
-                <h3 id="cust-modal-title" class="font-bold text-lg">បន្ថែមអតិថិជនថ្មី</h3>
-                <button type="button" id="btn-close-cust-modal" class="text-blue-200 hover:text-white">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
-            </div>
-            <form id="customer-form" class="p-6 space-y-4">
-                <input type="hidden" id="cust-edit-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">កូដអតិថិជន</label>
-                        <input type="text" id="cust-code" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-crcBlue-900">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">ប្រភេទអតិថិជន *</label>
-                        <select id="cust-type" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-crcBlue-600 outline-none">
-                            <option value="ដេប៉ូ">ដេប៉ូ</option>
-                            <option value="អ្នកម៉ៅការ">អ្នកម៉ៅការ</option>
-                            <option value="ម្ចាស់ការដ្ឋាន">ម្ចាស់ការដ្ឋាន</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">ឈ្មោះអតិថិជន ឬឈ្មោះដេប៉ូ *</label>
-                    <input type="text" id="cust-name" required placeholder="ឧ. ដេប៉ូ ដាណា ២៨៩ ឬ លោក សុខ សំណាង" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-crcBlue-600 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">លេខទូរស័ព្ទ *</label>
-                    <input type="text" id="cust-phone" required placeholder="ឧ. 012 345 678" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-crcBlue-600 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">អាសយដ្ឋាន / ខេត្ត-ក្រុង *</label>
-                    <input type="text" id="cust-address" required placeholder="ឧ. ភ្នំពេញ, កណ្តាល, កំពង់ស្ពឺ..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-crcBlue-600 outline-none">
-                </div>
-                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
-                    <button type="button" id="btn-cancel-cust-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">បោះបង់</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-crcBlue-900 hover:bg-crcBlue-800 text-white text-sm font-bold shadow-sm">រក្សាទុក</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 2: PRINTABLE INVOICE VIEW            -->
-    <!-- ========================================== -->
+    <!-- PRINTABLE INVOICE MODAL -->
     <div id="invoice-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden my-auto">
             <div class="no-print bg-slate-100 px-6 py-3.5 border-b border-slate-200 flex items-center justify-between">
@@ -615,7 +485,7 @@
                         </div>
                         <div class="mt-3 text-xs text-slate-600 space-y-1">
                             <p>អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 រាជធានីភ្នំពេញ ព្រះរាជាណាចក្រកម្ពុជា</p>
-                            <p>លេខទូរស័ព្ទ៖ 016 888 443 / 067 888 443 / 068 888 443 / 011 884 443 | <br>Telegram: @CRCConstruction</p>
+                            <p>លេខទូរស័ព្ទ៖ 016 888 443 / 067 888 443 | Telegram: @CRCConstruction</p>
                         </div>
                     </div>
                     <div class="sm:text-right">
@@ -636,8 +506,7 @@
                         <p class="text-slate-600">អាសយដ្ឋាន៖ <span id="prev-cust-address" class="font-medium text-slate-800">-</span></p>
                     </div>
                     <div class="space-y-1 sm:text-right">
-                        <p class="text-xs font-bold text-crcBlue-900 uppercase">ព័ត៌មានបន្ថែម / DETAILS:</p>
-                        <p class="text-slate-600">កូដអតិថិជន៖ <span id="prev-cust-code" class="font-bold text-slate-800">-</span></p>
+                        <p class="text-xs font-bold text-crcBlue-900 uppercase">ព័ត៌មានបន្ថែម:</p>
                         <p class="text-slate-600">ប្រភេទអតិថិជន៖ <span id="prev-cust-type" class="font-medium text-slate-800">-</span></p>
                         <p class="text-slate-600">ការទូទាត់៖ <span id="prev-pay-term" class="font-medium text-slate-800">-</span></p>
                     </div>
@@ -659,7 +528,7 @@
                 <div class="flex flex-col sm:flex-row justify-between gap-6 pt-2">
                     <div class="text-xs text-slate-600 max-w-sm space-y-1.5">
                         <p class="font-bold text-slate-800">កំណត់សម្គាល់ (Notes):</p>
-                        <p id="prev-notes" class="italic">សូមពិនិត្យមើលបរិមាណ និងគុណភាពទំនិញឱ្យបានត្រឹមត្រូវមុនពេលចុះហត្ថលេខាទទួល។</p>
+                        <p id="prev-notes" class="italic">សូមពិនិត្យមើលបរិមាណ និងគុណភាពទំនិញឱ្យបានត្រឹមត្រូវមុនពេលចុះហត្ថលេខាទទួល。</p>
                     </div>
                     <div class="w-full sm:w-64 space-y-2 text-sm">
                         <div class="flex justify-between text-slate-600">
@@ -697,113 +566,40 @@
         </div>
     </div>
 
-    <!-- JavaScript Application Logic -->
+    <!-- JAVASCRIPT -->
     <script>
         (function() {
-            const PRODUCT_CATALOG = [
-                { name: 'ស៊ីម៉ងត៍ តោ (ក្រហម 52,5)', defaultPrice: 82.00 },
-                { name: 'ស៊ីម៉ងត៍ តោ (ភ្នំល្អាង 42,5)', defaultPrice: 82.00 },
-                { name: 'ស៊ីម៉ងត៍ តោ (ខៀវ L1 42.5)', defaultPrice: 82.00 },
-                { name: 'ស៊ីម៉ងត៍ តោ (បៃតង 32,5)', defaultPrice: 82.00 },
-                { name: 'ស៊ីម៉ងត៍ ខន (លឿង 52,5)', defaultPrice: 80.00 },
-                { name: 'ស៊ីម៉ងត៍ ខន (ឆ្នូតL2 42,5)', defaultPrice: 80.00 },
-                { name: 'ស៊ីម៉ងត៍ ខន (ឆ្នូតL1 42,5)', defaultPrice: 80.00 },
-                { name: 'ស៊ីម៉ងត៍ ខន (ខនបៃតង 32,5)', defaultPrice: 80.00 },
-                { name: 'ស៊ីម៉ងត៍ផ្កាយ៥ (5-Star 42.5)', defaultPrice: 78.00 },
-                { name: 'ស៊ីម៉ងត៍ ខេ (Kរៀប 52.5)', defaultPrice: 78.00 },
-                { name: 'ស៊ីម៉ងត៍ ខេ (Kបូក 32.5)', defaultPrice: 78.00 },
-                { name: 'ស៊ីម៉ងត៍ V (V-Cement)', defaultPrice: 79.00 },
-                { name: 'ដែកថ្នាំងអំពៅ (Deformed Steel Rebar)', defaultPrice: 610.00 },
-                { name: 'ស័ង្កសី (Roofing Sheets)', defaultPrice: 720.00 }
-            ];
-
-            const DEFAULT_CUSTOMERS = [
-                { id: 'C-001', name: 'លោក សុខ សំណាង', phone: '012 345 678', address: 'ភ្នំពេញ', type: 'អ្នកម៉ៅការ' },
-                { id: 'C-002', name: 'ដេប៉ូ ដាណា ២៨៩', phone: '098 765 432', address: 'កណ្តាល', type: 'ដេប៉ូ' },
-                { id: 'C-003', name: 'ដេប៉ូ ដាលីន ៧៨៨', phone: '077 888 999', address: 'កំពង់ស្ពឺ', type: 'ដេប៉ូ' },
-                { id: 'C-004', name: 'ក្រុមហ៊ុនម៉ៅការ ធីដា ១៨៨', phone: '089 111 222', address: 'សៀមរាប', type: 'អ្នកម៉ៅការ' },
-                { id: 'C-005', name: 'លោក ចាន់រ៉ា ០០៩', phone: '016 888 443', address: 'តាកែវ', type: 'ម្ចាស់ការដ្ឋាន' },
-                { id: 'C-006', name: 'ដេប៉ូ ដាវី', phone: '010 998 844', address: 'កំពត', type: 'ដេប៉ូ' }
-            ];
-
-            const DEFAULT_ORDERS = [
-                {
-                    id: 'INV-2026-001', date: '2026-12-01', customerId: 'C-001', customerName: 'លោក សុខ សំណាង',
-                    customerPhone: '012 345 678', customerAddress: 'ភ្នំពេញ', customerType: 'អ្នកម៉ៅការ',
-                    status: 'បានទូទាត់រួច', paymentTerm: 'PREPAID', notes: 'ដឹកដល់ការដ្ឋានទួលគោក',
-                    items: [{ description: 'ស៊ីម៉ងត៍ តោ (ក្រហម 52,5)', qty: 30, price: 82.00 }],
-                    totalTons: 30, subtotal: 2460.00, discount: 30.00, grandTotal: 2430.00
-                },
-                {
-                    id: 'INV-2026-002', date: '2026-12-04', customerId: 'C-002', customerName: 'ដេប៉ូ ដាណា ២៨៩',
-                    customerPhone: '098 765 432', customerAddress: 'កណ្តាល', customerType: 'ដេប៉ូ',
-                    status: 'បានទូទាត់រួច', paymentTerm: 'COD', notes: '',
-                    items: [
-                        { description: 'ដែកថ្នាំងអំពៅ (Deformed Steel Rebar)', qty: 15, price: 610.00 },
-                        { description: 'ស៊ីម៉ងត៍ ខន (លឿង 52,5)', qty: 20, price: 80.00 }
-                    ],
-                    totalTons: 35, subtotal: 10750.00, discount: 0, grandTotal: 10750.00
-                },
-                {
-                    id: 'INV-2026-003', date: '2026-12-07', customerId: 'C-003', customerName: 'ដេប៉ូ ដាលីន ៧៨៨',
-                    customerPhone: '077 888 999', customerAddress: 'កំពង់ស្ពឺ', customerType: 'ដេប៉ូ',
-                    status: 'មិនទាន់ទូទាត់', paymentTerm: 'COD', notes: 'ទូទាត់ចុងសប្តាហ៍',
-                    items: [{ description: 'ស៊ីម៉ងត៍ផ្កាយ៥ (5-Star 42.5)', qty: 40, price: 78.00 }],
-                    totalTons: 40, subtotal: 3120.00, discount: 0, grandTotal: 3120.00
-                },
-                {
-                    id: 'INV-2026-004', date: '2026-12-09', customerId: 'C-004', customerName: 'ក្រុមហ៊ុនម៉ៅការ ធីដា ១៨៨',
-                    customerPhone: '089 111 222', customerAddress: 'សៀមរាប', customerType: 'អ្នកម៉ៅការ',
-                    status: 'បានទូទាត់រួច', paymentTerm: 'PREPAID', notes: '',
-                    items: [{ description: 'ស័ង្កសី (Roofing Sheets)', qty: 10, price: 720.00 }],
-                    totalTons: 10, subtotal: 7200.00, discount: 10.00, grandTotal: 7190.00
-                },
-                {
-                    id: 'INV-2026-005', date: '2026-12-11', customerId: 'C-005', customerName: 'លោក ចាន់រ៉ា ០០៩',
-                    customerPhone: '016 888 443', customerAddress: 'តាកែវ', customerType: 'ម្ចាស់ការដ្ឋាន',
-                    status: 'មិនទាន់ទូទាត់', paymentTerm: 'COD', notes: '',
-                    items: [{ description: 'ស៊ីម៉ងត៍ V (V-Cement)', qty: 15, price: 79.00 }],
-                    totalTons: 15, subtotal: 1185.00, discount: 0, grandTotal: 1185.00
-                },
-                {
-                    id: 'INV-2026-006', date: '2026-11-25', customerId: 'C-006', customerName: 'ដេប៉ូ ដាវី',
-                    customerPhone: '010 998 844', customerAddress: 'កំពត', customerType: 'ដេប៉ូ',
-                    status: 'បានទូទាត់រួច', paymentTerm: 'PREPAID', notes: 'ទំនិញខែវិច្ឆិកា',
-                    items: [{ description: 'ស៊ីម៉ងត៍ តោ (ក្រហម 52,5)', qty: 25, price: 82.00 }],
-                    totalTons: 25, subtotal: 2050.00, discount: 25.00, grandTotal: 2025.00
-                }
-            ];
-
-            let customers = [];
             let orders = [];
 
             function loadAppData() {
                 try {
-                    const savedCustomers = localStorage.getItem('crc_customers_v2');
-                    const savedOrders = localStorage.getItem('crc_orders_v2');
-                    customers = savedCustomers ? JSON.parse(savedCustomers) : [...DEFAULT_CUSTOMERS];
-                    orders = savedOrders ? JSON.parse(savedOrders) : [...DEFAULT_ORDERS];
-                    if (!savedCustomers) saveAppData();
+                    const savedOrders = localStorage.getItem('crc_orders_v2_1');
+                    orders = savedOrders ? JSON.parse(savedOrders) : [
+                        {
+                            id: 'INV-2026-001', date: '2026-12-01', customerName: 'លោក សុខ សំណាង',
+                            customerType: 'អ្នកម៉ៅការ', customerPhone: '012 345 678', customerAddress: 'ភ្នំពេញ',
+                            status: 'បានទូទាត់រួច', paymentTerm: 'PREPAID', notes: '',
+                            items: [{ description: 'ស៊ីម៉ងត៍ តោ (ក្រហម 52,5)', qty: 30, price: 82.00 }],
+                            totalTons: 30, subtotal: 2460.00, discount: 30.00, grandTotal: 2430.00
+                        }
+                    ];
                 } catch (e) {
-                    customers = [...DEFAULT_CUSTOMERS];
-                    orders = [...DEFAULT_ORDERS];
+                    orders = [];
                 }
             }
 
             function saveAppData() {
                 try {
-                    localStorage.setItem('crc_customers_v2', JSON.stringify(customers));
-                    localStorage.setItem('crc_orders_v2', JSON.stringify(orders));
+                    localStorage.setItem('crc_orders_v2_1', JSON.stringify(orders));
                 } catch (e) {}
             }
 
             function showToast(message, type = 'success') {
                 const container = document.getElementById('toast-container');
                 const toast = document.createElement('div');
-                const bgColor = type === 'success' ? 'bg-emerald-600' : (type === 'warning' ? 'bg-crcOrange-600' : 'bg-crcBlue-900');
-                const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-info';
+                const bgColor = type === 'success' ? 'bg-emerald-600' : 'bg-crcBlue-900';
                 toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium pointer-events-auto`;
-                toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+                toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
                 container.appendChild(toast);
                 setTimeout(() => toast.remove(), 3000);
             }
@@ -844,7 +640,7 @@
 
                 const sidebar = document.getElementById('sidebar');
                 const backdrop = document.getElementById('sidebar-backdrop');
-                if (window.innerWidth < 1024 && !sidebar.classList.contains('-translate-x-full')) {
+                if (window.innerWidth < 1024) {
                     sidebar.classList.add('-translate-x-full');
                     backdrop.classList.add('hidden');
                 }
@@ -869,16 +665,22 @@
                         unpaidBalance += Number(order.grandTotal || 0);
                         unpaidCount++;
                     }
-                    if (!customerStats[order.customerName]) {
-                        customerStats[order.customerName] = { name: order.customerName, type: order.customerType || 'អតិថិជន', tons: 0, amount: 0 };
+
+                    if (order.customerName) {
+                        if (!customerStats[order.customerName]) {
+                            customerStats[order.customerName] = { name: order.customerName, type: order.customerType || '-', tons: 0, amount: 0, count: 0 };
+                        }
+                        customerStats[order.customerName].tons += Number(order.totalTons || 0);
+                        customerStats[order.customerName].amount += Number(order.grandTotal || 0);
+                        customerStats[order.customerName].count += 1;
                     }
-                    customerStats[order.customerName].tons += Number(order.totalTons || 0);
-                    customerStats[order.customerName].amount += Number(order.grandTotal || 0);
 
                     (order.items || []).forEach(item => {
-                        if (!productStats[item.description]) productStats[item.description] = { name: item.description, qty: 0, total: 0 };
-                        productStats[item.description].qty += Number(item.qty || 0);
-                        productStats[item.description].total += Number(item.qty || 0) * Number(item.price || 0);
+                        if (item.description) {
+                            if (!productStats[item.description]) productStats[item.description] = { name: item.description, qty: 0, total: 0 };
+                            productStats[item.description].qty += Number(item.qty || 0);
+                            productStats[item.description].total += Number(item.qty || 0) * Number(item.price || 0);
+                        }
                     });
                 });
 
@@ -895,7 +697,7 @@
                 const grossTotal = prodList.reduce((sum, p) => sum + p.total, 0);
 
                 if (prodList.length === 0) {
-                    prodTbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">មិនមានទិន្នន័យលក់សម្រាប់ខែនេះទេ</td></tr>`;
+                    prodTbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">មិនមានទិន្នន័យលក់ទេ</td></tr>`;
                     prodTfoot.innerHTML = '';
                 } else {
                     prodTbody.innerHTML = prodList.map((p, idx) => {
@@ -909,7 +711,7 @@
                         </tr>`;
                     }).join('');
                     prodTfoot.innerHTML = `<tr>
-                        <td colspan="2" class="py-3.5 px-4 text-right text-crcBlue-900">សរុបរួម (Total):</td>
+                        <td colspan="2" class="py-3.5 px-4 text-right text-crcBlue-900">សរុបរួម:</td>
                         <td class="py-3.5 px-4 text-right text-crcBlue-900">${formatNumber(totalTonnage)} តោន</td>
                         <td class="py-3.5 px-4 text-right text-crcOrange-600">${formatCurrency(grossTotal)}</td>
                         <td class="py-3.5 px-4 text-right">100%</td>
@@ -926,7 +728,7 @@
                                 <div class="w-8 h-8 rounded-lg ${i === 0 ? 'bg-crcOrange-500 text-white' : 'bg-crcBlue-900 text-white'} font-bold text-xs flex items-center justify-center shrink-0">#${i + 1}</div>
                                 <div class="truncate">
                                     <p class="font-bold text-sm text-slate-800 truncate">${c.name}</p>
-                                    <p class="text-xs text-slate-500">${c.type} • ${formatNumber(c.tons)} តោន</p>
+                                    <p class="text-xs text-slate-500">${c.type} • ${c.count} លើក</p>
                                 </div>
                             </div>
                             <span class="font-bold text-sm text-crcBlue-900 shrink-0 ml-2">${formatCurrency(c.amount)}</span>
@@ -943,45 +745,24 @@
                 return `INV-${year}-${String(maxNum + 1).padStart(3, '0')}`;
             }
 
-            function populateCustomerDropdown() {
-                const select = document.getElementById('inv-customer-select');
-                const currentVal = select.value;
-                select.innerHTML = `<option value="">-- សូមជ្រើសរើសអតិថិជន --</option>` +
-                    customers.map(c => `<option value="${c.id}">${c.id} - ${c.name} (${c.type})</option>`).join('');
-                if (currentVal) select.value = currentVal;
-            }
-
-            function handleCustomerSelect() {
-                const cust = customers.find(c => c.id === document.getElementById('inv-customer-select').value);
-                document.getElementById('inv-cust-meta').value = cust ? `${cust.id} | ${cust.type}` : '';
-                document.getElementById('inv-cust-phone').value = cust ? cust.phone : '';
-                document.getElementById('inv-cust-address').value = cust ? cust.address : '';
-            }
-
             function addInvoiceRow() {
                 const tbody = document.getElementById('invoice-items-tbody');
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50/60';
-                const optionsHtml = PRODUCT_CATALOG.map(p => `<option value="${p.name}" data-price="${p.defaultPrice}">${p.name}</option>`).join('');
 
                 tr.innerHTML = `
                     <td class="py-2.5 px-3 text-center font-semibold text-slate-500 row-num">${tbody.children.length + 1}</td>
-                    <td class="py-2.5 px-3"><select class="item-desc w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm text-slate-800">${optionsHtml}</select></td>
+                    <td class="py-2.5 px-3"><input type="text" required placeholder="ឧ. ស៊ីម៉ងត៍ ឬ ដែក..." class="item-desc w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm text-slate-800"></td>
                     <td class="py-2.5 px-3"><input type="number" step="0.01" min="0.1" value="10" required class="item-qty w-full text-right bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm font-medium"></td>
-                    <td class="py-2.5 px-3"><input type="number" step="0.01" min="0" value="${PRODUCT_CATALOG[0].defaultPrice}" required class="item-price w-full text-right bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm font-medium"></td>
+                    <td class="py-2.5 px-3"><input type="number" step="0.01" min="0" value="82.00" required class="item-price w-full text-right bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm font-medium"></td>
                     <td class="py-2.5 px-3 text-right font-bold text-crcBlue-900 item-line-total">$0.00</td>
                     <td class="py-2.5 px-3 text-center"><button type="button" class="btn-del-row text-rose-500 hover:text-rose-700 p-1.5 rounded-lg hover:bg-rose-50"><i class="fa-solid fa-trash-can"></i></button></td>
                 `;
 
-                tr.querySelector('.item-desc').addEventListener('change', function() {
-                    const price = this.options[this.selectedIndex].getAttribute('data-price');
-                    if (price) tr.querySelector('.item-price').value = price;
-                    recalculateInvoiceTotals();
-                });
                 tr.querySelector('.item-qty').addEventListener('input', recalculateInvoiceTotals);
                 tr.querySelector('.item-price').addEventListener('input', recalculateInvoiceTotals);
                 tr.querySelector('.btn-del-row').addEventListener('click', function() {
-                    if (tbody.children.length <= 1) return showToast('វិក្កយបត្រត្រូវមានមុខទំនិញយ៉ាងតិច ១ មុខ!', 'warning');
+                    if (tbody.children.length <= 1) return showToast('វិក្កយបត្រត្រូវមានមុខទំនិញយ៉ាងតិច ១ មុខ!', 'error');
                     tr.remove();
                     Array.from(tbody.children).forEach((r, idx) => r.querySelector('.row-num').textContent = idx + 1);
                     recalculateInvoiceTotals();
@@ -1020,14 +801,17 @@
                 if (!document.getElementById('inv-date').value) {
                     document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
                 }
-                populateCustomerDropdown();
                 const tbody = document.getElementById('invoice-items-tbody');
                 if (tbody.children.length === 0) addInvoiceRow();
                 recalculateInvoiceTotals();
             }
 
             function resetInvoiceForm() {
-                document.getElementById('invoice-form').reset();
+                document.getElementById('inv-cust-name').value = '';
+                document.getElementById('inv-cust-type').value = '';
+                document.getElementById('inv-cust-phone').value = '';
+                document.getElementById('inv-cust-address').value = '';
+                document.getElementById('inv-notes').value = '';
                 document.getElementById('invoice-items-tbody').innerHTML = '';
                 document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
                 initInvoiceForm();
@@ -1040,8 +824,9 @@
 
                 const filtered = orders.filter(o => {
                     const matchStatus = statusFilter === 'ALL' || o.status === statusFilter;
-                    const itemsText = (o.items || []).map(i => i.description).join(' ').toLowerCase();
-                    return matchStatus && (o.id.toLowerCase().includes(search) || o.customerName.toLowerCase().includes(search) || itemsText.includes(search));
+                    const itemsText = (o.items || []).map(i => i.description || '').join(' ').toLowerCase();
+                    const custName = (o.customerName || '').toLowerCase();
+                    return matchStatus && (o.id.toLowerCase().includes(search) || custName.includes(search) || itemsText.includes(search));
                 });
 
                 if (filtered.length === 0) {
@@ -1054,12 +839,12 @@
                     const statusBadge = isPaid
                         ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check-circle"></i> បានទូទាត់រួច</span>`
                         : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200"><i class="fa-solid fa-clock"></i> មិនទាន់ទូទាត់</span>`;
-                    const summaryItems = (order.items || []).map(i => `${i.description.split(' (')[0]} (${i.qty}t)`).join(', ');
+                    const summaryItems = (order.items || []).map(i => `${i.description || 'ទំនិញ'} (${i.qty}t)`).join(', ');
 
                     return `<tr class="hover:bg-slate-50/80">
                         <td class="py-3.5 px-4 font-bold text-crcBlue-900">${order.id}</td>
                         <td class="py-3.5 px-4 text-slate-600">${order.date}</td>
-                        <td class="py-3.5 px-4"><p class="font-semibold text-slate-800">${order.customerName}</p><p class="text-xs text-slate-500">${order.customerPhone}</p></td>
+                        <td class="py-3.5 px-4"><p class="font-semibold text-slate-800">${order.customerName || 'ទូទៅ'}</p></td>
                         <td class="py-3.5 px-4 text-xs text-slate-600 max-w-xs truncate">${summaryItems}</td>
                         <td class="py-3.5 px-4 text-right font-medium text-slate-700">${formatNumber(order.totalTons)}</td>
                         <td class="py-3.5 px-4 text-right font-bold text-slate-900">${formatCurrency(order.grandTotal)}</td>
@@ -1084,17 +869,16 @@
                 statusEl.textContent = order.status;
                 statusEl.className = order.status === 'បានទូទាត់រួច' ? 'font-bold text-emerald-600' : 'font-bold text-crcOrange-600';
 
-                document.getElementById('prev-cust-name').textContent = order.customerName;
-                document.getElementById('prev-cust-phone').textContent = order.customerPhone;
-                document.getElementById('prev-cust-address').textContent = order.customerAddress;
-                document.getElementById('prev-cust-code').textContent = order.customerId;
-                document.getElementById('prev-cust-type').textContent = order.customerType || 'អតិថិជន';
+                document.getElementById('prev-cust-name').textContent = order.customerName || 'ទូទៅ';
+                document.getElementById('prev-cust-phone').textContent = order.customerPhone || '-';
+                document.getElementById('prev-cust-address').textContent = order.customerAddress || '-';
+                document.getElementById('prev-cust-type').textContent = order.customerType || '-';
                 document.getElementById('prev-pay-term').textContent = order.paymentTerm === 'PREPAID' ? 'បង់ប្រាក់មុន (បញ្ចុះតម្លៃ $1/តោន)' : 'ទូទាត់ពេលដឹកដល់ការដ្ឋាន';
 
                 document.getElementById('prev-items-tbody').innerHTML = (order.items || []).map((item, idx) => `
                     <tr>
                         <td class="py-2.5 px-3 border border-slate-300 text-center">${idx + 1}</td>
-                        <td class="py-2.5 px-3 border border-slate-300 font-medium">${item.description}</td>
+                        <td class="py-2.5 px-3 border border-slate-300 font-medium">${item.description || ''}</td>
                         <td class="py-2.5 px-3 border border-slate-300 text-right">${formatNumber(item.qty)}</td>
                         <td class="py-2.5 px-3 border border-slate-300 text-right">${formatCurrency(item.price)}</td>
                         <td class="py-2.5 px-3 border border-slate-300 text-right font-bold">${formatCurrency(item.qty * item.price)}</td>
@@ -1104,7 +888,7 @@
                 document.getElementById('prev-subtotal').textContent = formatCurrency(order.subtotal);
                 document.getElementById('prev-discount').textContent = `-${formatCurrency(order.discount)}`;
                 document.getElementById('prev-grand-total').textContent = formatCurrency(order.grandTotal);
-                document.getElementById('prev-notes').textContent = order.notes || 'សូមពិនិត្យមើលបរិមាណ និងគុណភាពទំនិញឱ្យបានត្រឹមត្រូវមុនពេលចុះហត្ថលេខាទទួល។';
+                document.getElementById('prev-notes').textContent = order.notes || '';
 
                 const modal = document.getElementById('invoice-preview-modal');
                 modal.classList.remove('hidden');
@@ -1113,90 +897,46 @@
 
             function renderCustomersTable() {
                 const search = document.getElementById('cust-search').value.toLowerCase();
-                const typeFilter = document.getElementById('cust-type-filter').value;
                 const tbody = document.getElementById('customers-tbody');
 
-                const filtered = customers.filter(c => {
-                    const matchType = typeFilter === 'ALL' || c.type === typeFilter;
-                    return matchType && (c.id.toLowerCase().includes(search) || c.name.toLowerCase().includes(search) || c.phone.toLowerCase().includes(search) || c.address.toLowerCase().includes(search));
+                const customerMap = {};
+                orders.forEach(order => {
+                    const cName = order.customerName || 'ទូទៅ';
+                    if (!customerMap[cName]) {
+                        customerMap[cName] = { name: cName, type: order.customerType || '-', phone: order.customerPhone || '-', address: order.customerAddress || '-', count: 0 };
+                    }
+                    customerMap[cName].count += 1;
                 });
 
-                if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">រកមិនឃើញព័ត៌មានអតិថិជនទេ</td></tr>`;
+                const list = Object.values(customerMap).filter(c => c.name.toLowerCase().includes(search));
+
+                if (list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">មិនទាន់មានទិន្នន័យអតិថិជន</td></tr>`;
                     return;
                 }
 
-                tbody.innerHTML = filtered.map(c => {
-                    const totalTons = orders.filter(o => o.customerId === c.id).reduce((sum, o) => sum + Number(o.totalTons || 0), 0);
-                    return `<tr class="hover:bg-slate-50/80">
-                        <td class="py-3.5 px-4 font-bold text-crcBlue-900">${c.id}</td>
-                        <td class="py-3.5 px-4 font-semibold text-slate-800">${c.name}</td>
+                tbody.innerHTML = list.map((c, idx) => `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-3.5 px-4 font-semibold text-slate-500">${idx + 1}</td>
+                        <td class="py-3.5 px-4 font-bold text-slate-800">${c.name}</td>
+                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-crcBlue-800">${c.type}</span></td>
                         <td class="py-3.5 px-4 text-slate-600">${c.phone}</td>
                         <td class="py-3.5 px-4 text-slate-600">${c.address}</td>
-                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-crcBlue-800">${c.type}</span></td>
-                        <td class="py-3.5 px-4 text-right font-bold text-slate-800">${formatNumber(totalTons)} តោន</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <div class="inline-flex items-center gap-1.5">
-                                <button type="button" data-action="edit" data-id="${c.id}" class="cust-action p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button type="button" data-action="order" data-id="${c.id}" class="cust-action p-2 rounded-lg bg-orange-50 hover:bg-orange-100 text-crcOrange-600"><i class="fa-solid fa-file-circle-plus"></i></button>
-                            </div>
-                        </td>
-                    </tr>`;
-                }).join('');
+                        <td class="py-3.5 px-4 text-right font-bold text-crcBlue-900">${c.count} លើក</td>
+                    </tr>`).join('');
             }
 
-            function openCustomerModal(editId = null) {
-                const modal = document.getElementById('customer-modal');
-                const title = document.getElementById('cust-modal-title');
-                if (editId) {
-                    const cust = customers.find(c => c.id === editId);
-                    if (!cust) return;
-                    title.textContent = 'កែប្រែព័ត៌មានអតិថិជន';
-                    document.getElementById('cust-edit-id').value = cust.id;
-                    document.getElementById('cust-code').value = cust.id;
-                    document.getElementById('cust-name').value = cust.name;
-                    document.getElementById('cust-phone').value = cust.phone;
-                    document.getElementById('cust-address').value = cust.address;
-                    document.getElementById('cust-type').value = cust.type;
-                } else {
-                    let maxNum = 0;
-                    customers.forEach(c => {
-                        const match = c.id.match(/C-(\d+)/);
-                        if (match) maxNum = Math.max(maxNum, parseInt(match[1], 10));
-                    });
-                    title.textContent = 'បន្ថែមអតិថិជនថ្មី';
-                    document.getElementById('cust-edit-id').value = '';
-                    document.getElementById('cust-code').value = `C-${String(maxNum + 1).padStart(3, '0')}`;
-                    document.getElementById('cust-name').value = '';
-                    document.getElementById('cust-phone').value = '';
-                    document.getElementById('cust-address').value = '';
-                    document.getElementById('cust-type').value = 'ដេប៉ូ';
-                }
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            function closeCustomerModal() {
-                const modal = document.getElementById('customer-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-
-            // Initialize All Event Listeners Safely
             document.addEventListener('DOMContentLoaded', function() {
                 loadAppData();
 
-                // Sidebar Navigation Buttons
                 document.querySelectorAll('.nav-btn').forEach(btn => {
                     btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
                 });
 
-                // Quick Go-To Buttons (e.g., "+ ចេញវិក្កយបត្រថ្មី")
                 document.querySelectorAll('.goto-btn').forEach(btn => {
                     btn.addEventListener('click', () => switchTab(btn.getAttribute('data-goto')));
                 });
 
-                // Mobile Sidebar Toggle
                 document.getElementById('mobile-menu-btn').addEventListener('click', () => {
                     document.getElementById('sidebar').classList.toggle('-translate-x-full');
                     document.getElementById('sidebar-backdrop').classList.toggle('hidden');
@@ -1206,39 +946,38 @@
                     document.getElementById('sidebar-backdrop').classList.add('hidden');
                 });
 
-                // Reset Demo Data
                 document.getElementById('btn-reset-demo').addEventListener('click', () => {
-                    customers = [...DEFAULT_CUSTOMERS];
-                    orders = [...DEFAULT_ORDERS];
+                    orders = [
+                        {
+                            id: 'INV-2026-001', date: '2026-12-01', customerName: 'លោក សុខ សំណាង',
+                            customerType: 'អ្នកម៉ៅការ', customerPhone: '012 345 678', customerAddress: 'ភ្នំពេញ',
+                            status: 'បានទូទាត់រួច', paymentTerm: 'PREPAID', notes: '',
+                            items: [{ description: 'ស៊ីម៉ងត៍ តោ (ក្រហម 52,5)', qty: 30, price: 82.00 }],
+                            totalTons: 30, subtotal: 2460.00, discount: 30.00, grandTotal: 2430.00
+                        }
+                    ];
                     saveAppData();
                     renderDashboard();
                     initInvoiceForm();
                     renderOrdersTable();
                     renderCustomersTable();
-                    showToast('បានកំណត់ទិន្នន័យគំរូឡើងវិញដោយជោគជ័យ!', 'success');
+                    showToast('បានកំណត់ទិន្នន័យគំរូឡើងវិញ!');
                 });
 
-                // Dashboard & Filters
                 document.getElementById('dash-month-filter').addEventListener('change', renderDashboard);
                 document.getElementById('order-search').addEventListener('keyup', renderOrdersTable);
                 document.getElementById('order-status-filter').addEventListener('change', renderOrdersTable);
                 document.getElementById('cust-search').addEventListener('keyup', renderCustomersTable);
-                document.getElementById('cust-type-filter').addEventListener('change', renderCustomersTable);
 
-                // Invoice Form Controls
-                document.getElementById('inv-customer-select').addEventListener('change', handleCustomerSelect);
                 document.getElementById('btn-add-row').addEventListener('click', addInvoiceRow);
                 document.getElementById('btn-reset-invoice').addEventListener('click', resetInvoiceForm);
                 document.querySelectorAll('.pay-term-radio').forEach(r => r.addEventListener('change', recalculateInvoiceTotals));
 
                 document.getElementById('invoice-form').addEventListener('submit', function(e) {
                     e.preventDefault();
-                    const custId = document.getElementById('inv-customer-select').value;
-                    const cust = customers.find(c => c.id === custId);
-                    if (!cust) return showToast('សូមជ្រើសរើសអតិថិជនជាមុនសិន!', 'warning');
-
+                    
                     const items = Array.from(document.getElementById('invoice-items-tbody').children).map(tr => ({
-                        description: tr.querySelector('.item-desc').value,
+                        description: tr.querySelector('.item-desc').value.trim() || 'ទំនិញសំណង់',
                         qty: parseFloat(tr.querySelector('.item-qty').value) || 0,
                         price: parseFloat(tr.querySelector('.item-price').value) || 0
                     }));
@@ -1247,14 +986,13 @@
                     const newOrder = {
                         id: document.getElementById('inv-number').value,
                         date: document.getElementById('inv-date').value,
-                        customerId: cust.id,
-                        customerName: cust.name,
-                        customerPhone: document.getElementById('inv-cust-phone').value || cust.phone,
-                        customerAddress: document.getElementById('inv-cust-address').value || cust.address,
-                        customerType: cust.type,
+                        customerName: document.getElementById('inv-cust-name').value.trim() || 'ទូទៅ',
+                        customerType: document.getElementById('inv-cust-type').value.trim(),
+                        customerPhone: document.getElementById('inv-cust-phone').value.trim(),
+                        customerAddress: document.getElementById('inv-cust-address').value.trim(),
                         status: document.getElementById('inv-status').value,
                         paymentTerm: totals.paymentTerm,
-                        notes: document.getElementById('inv-notes').value,
+                        notes: document.getElementById('inv-notes').value.trim(),
                         items: items,
                         totalTons: totals.totalTons,
                         subtotal: totals.subtotal,
@@ -1264,13 +1002,12 @@
 
                     orders.unshift(newOrder);
                     saveAppData();
-                    showToast(`បានរក្សាទុកវិក្កយបត្រ ${newOrder.id} ដោយជោគជ័យ!`, 'success');
+                    showToast('បានរក្សាទុកវិក្កយបត្រ ' + newOrder.id);
                     resetInvoiceForm();
                     renderDashboard();
                     openInvoicePreview(newOrder.id);
                 });
 
-                // Orders Table Actions (Event Delegation)
                 document.getElementById('orders-tbody').addEventListener('click', function(e) {
                     const btn = e.target.closest('.order-action');
                     if (!btn) return;
@@ -1284,7 +1021,7 @@
                             saveAppData();
                             renderOrdersTable();
                             renderDashboard();
-                            showToast(`បានធ្វើបច្ចុប្បន្នភាពស្ថានភាព ${order.id}`, 'success');
+                            showToast('បានធ្វើបច្ចុប្បន្នភាពស្ថានភាព ' + id);
                         }
                     }
                     if (action === 'delete') {
@@ -1292,57 +1029,10 @@
                         saveAppData();
                         renderOrdersTable();
                         renderDashboard();
-                        showToast(`បានលុបវិក្កយបត្រ ${id}`, 'warning');
+                        showToast('បានលុបវិក្កយបត្រ ' + id);
                     }
                 });
 
-                // Customer Modal & Table Actions
-                document.getElementById('btn-quick-add-cust').addEventListener('click', () => openCustomerModal());
-                document.getElementById('btn-add-cust-tab').addEventListener('click', () => openCustomerModal());
-                document.getElementById('btn-close-cust-modal').addEventListener('click', closeCustomerModal);
-                document.getElementById('btn-cancel-cust-modal').addEventListener('click', closeCustomerModal);
-
-                document.getElementById('customer-form').addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const editId = document.getElementById('cust-edit-id').value;
-                    const code = document.getElementById('cust-code').value;
-                    const name = document.getElementById('cust-name').value.trim();
-                    const phone = document.getElementById('cust-phone').value.trim();
-                    const address = document.getElementById('cust-address').value.trim();
-                    const type = document.getElementById('cust-type').value;
-
-                    if (editId) {
-                        const idx = customers.findIndex(c => c.id === editId);
-                        if (idx !== -1) customers[idx] = { id: editId, name, phone, address, type };
-                        showToast(`បានកែប្រែព័ត៌មាន "${name}" ដោយជោគជ័យ!`, 'success');
-                    } else {
-                        customers.push({ id: code, name, phone, address, type });
-                        showToast(`បានបន្ថែមអតិថិជនថ្មី "${name}" (${code})!`, 'success');
-                        populateCustomerDropdown();
-                        document.getElementById('inv-customer-select').value = code;
-                        handleCustomerSelect();
-                    }
-
-                    saveAppData();
-                    closeCustomerModal();
-                    renderCustomersTable();
-                    populateCustomerDropdown();
-                });
-
-                document.getElementById('customers-tbody').addEventListener('click', function(e) {
-                    const btn = e.target.closest('.cust-action');
-                    if (!btn) return;
-                    const action = btn.getAttribute('data-action');
-                    const id = btn.getAttribute('data-id');
-                    if (action === 'edit') openCustomerModal(id);
-                    if (action === 'order') {
-                        switchTab('create-invoice');
-                        document.getElementById('inv-customer-select').value = id;
-                        handleCustomerSelect();
-                    }
-                });
-
-                // Invoice Preview Modal Controls
                 document.getElementById('btn-print-invoice').addEventListener('click', () => window.print());
                 document.getElementById('btn-close-preview').addEventListener('click', () => {
                     const modal = document.getElementById('invoice-preview-modal');
@@ -1350,7 +1040,6 @@
                     modal.classList.remove('flex');
                 });
 
-                // Initial Render
                 renderDashboard();
                 initInvoiceForm();
                 renderOrdersTable();
