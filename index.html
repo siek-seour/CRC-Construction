@@ -393,8 +393,21 @@
     </div>
 
     <script>
-        let orders = JSON.parse(localStorage.getItem('crc_orders_v2')) || [];
-        let customers = JSON.parse(localStorage.getItem('crc_customers_v2')) || [];
+        // ការពារកំហុសនៅពេល Data ខូចខាត
+        let orders = [];
+        let customers = [];
+        try {
+            orders = JSON.parse(localStorage.getItem('crc_orders_v2')) || [];
+        } catch (e) {
+            console.error('Error loading orders:', e);
+            localStorage.setItem('crc_orders_v2', JSON.stringify([]));
+        }
+        try {
+            customers = JSON.parse(localStorage.getItem('crc_customers_v2')) || [];
+        } catch (e) {
+            console.error('Error loading customers:', e);
+            localStorage.setItem('crc_customers_v2', JSON.stringify([]));
+        }
 
         function initInvoiceForm() {
             document.getElementById('invoice-date-display').innerText = new Date().toLocaleDateString();
@@ -531,8 +544,12 @@
                 customers.push(customer);
             }
 
-            localStorage.setItem('crc_orders_v2', JSON.stringify(orders));
-            localStorage.setItem('crc_customers_v2', JSON.stringify(customers));
+            try {
+                localStorage.setItem('crc_orders_v2', JSON.stringify(orders));
+                localStorage.setItem('crc_customers_v2', JSON.stringify(customers));
+            } catch (e) {
+                console.error('Error saving data:', e);
+            }
 
             alert('បានរក្សាទុកវិក្កយបត្រ ' + invNum + ' ដោយជោគជ័យ!');
             document.getElementById('invoice-form').reset();
@@ -562,7 +579,9 @@
         function deleteOrder(id) {
             if(confirm('តើអ្នកពិតជាចង់លុបវិក្កយបត្រនេះមែនទេ?')) {
                 orders = orders.filter(o => o.id !== id);
-                localStorage.setItem('crc_orders_v2', JSON.stringify(orders));
+                try {
+                    localStorage.setItem('crc_orders_v2', JSON.stringify(orders));
+                } catch(e) {}
                 renderOrders();
                 updateDashboard();
             }
