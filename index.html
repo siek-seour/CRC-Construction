@@ -278,24 +278,32 @@
                     </div>
 
                     <datalist id="cement-products">
+                        <!-- ក្រុមហ៊ុនជីបម៉ុង -->
                         <option value="ស៊ីម៉ង់អូដ្ឋរៀប 52.5 (ជីបម៉ុង)">
                         <option value="ស៊ីម៉ង់អូដ្ឋបូក 32.5 (ជីបម៉ុង)">
                         <option value="ស៊ីម៉ងត៍ វីចម្រុះ 42.5 (ជីបម៉ុង)">
+                        <!-- ក្រុមហ៊ុនថៃប៊ុនរ៉ុង -->
                         <option value="ស៊ីម៉ង់តោក្រហម 52.5 (ថៃប៊ុនរ៉ុង)">
                         <option value="ស៊ីម៉ងត៍តោភ្នំល្អាង 42.5 (ថៃប៊ុនរ៉ុង)">
                         <option value="ស៊ីម៉ងត៍តោខៀវL1 42.5 (ថៃប៊ុនរ៉ុង)">
                         <option value="ស៊ីម៉ងត៍តោបូក 32.5 (ថៃប៊ុនរ៉ុង)">
+                        <!-- ក្រុមហ៊ុនខនស៍ស៊ីមែន -->
                         <option value="ស៊ីម៉ង់ខនស៍លឿន 52.5 (ខនស៍ស៊ីមែន)">
                         <option value="ស៊ីម៉ង់ខនស៍ឆ្នូតL1 42.5 (ខនស៍ស៊ីមែន)">
                         <option value="ស៊ីម៉ង់ខនស៍ឆ្នូតL2 42.5 (ខនស៍ស៊ីមែន)">
                         <option value="ស៊ីម៉ងត៍ខនស៍បៃតង 32.5 (ខនស៍ស៊ីមែន)">
+                        <!-- ក្រុមហ៊ុនចក្រីទិង -->
                         <option value="ស៊ីម៉ងត៍ចក្រីរៀប 52.5 (ចក្រីទិង)">
                         <option value="ស៊ីម៉ងត៍ចក្រីបូក 32.5 (ចក្រីទិង)">
                         <option value="ស៊ីម៉ងត៍ឃីងដឹមL1 42.5 (ចក្រីទិង)">
                         <option value="ស៊ីម៉ងត៍ឃីងដឹមL2 42.5 (ចក្រីទិង)">
+                        <!-- ក្រុមហ៊ុន SCG -->
                         <option value="ស៊ីម៉ងត៍ខេរៀប 52.5 (SCG)">
                         <option value="ស៊ីម៉ងត៍ខេបូក 32.5 (SCG)">
                         <option value="ស៊ីម៉ងត៍ផ្កាយប្រាំ 42.5 (SCG)">
+                        <!-- ដែកសំណង់ -->
+                        <option value="ដែកសំណង់ 10mm (SD390)">
+                        <option value="ដែកសំណង់ 12mm (SD390)">
                     </datalist>
 
                     <table>
@@ -323,7 +331,7 @@
 
                     <div class="invoice-footer">
                         <div class="payment-qr-box">
-                            <img src="qr.jpg" alt="ACLEDA KHQR" crossorigin="anonymous">
+                            <img id="qr-image" src="qr.jpg" alt="ACLEDA KHQR" crossorigin="anonymous" onerror="tryNextQrFormat(this)">
                             <div class="payment-details">
                                 <strong>ស្កេនទូទាត់ប្រាក់ (KHQR Payment)</strong><br>
                                 ធនាគារ៖ <b>អេស៊ីលីដា (ACLEDA Bank)</b><br>
@@ -388,6 +396,15 @@
         let orders = JSON.parse(localStorage.getItem('crc_orders_v2')) || [];
         let customers = JSON.parse(localStorage.getItem('crc_customers_v2')) || [];
 
+        // សាកល្បងទាញយករូបភាព QR តាមកន្ទុយផ្សេងៗដោយស្វ័យប្រវត្តិ (qr.jpg -> qr.png -> qr.jpeg -> QR.jpg)
+        let qrFallbackIndex = 0;
+        const qrFormats = ['qr.png', 'qr.jpeg', 'QR.jpg', 'QR.png'];
+        function tryNextQrFormat(img) {
+            if (qrFallbackIndex < qrFormats.length) {
+                img.src = qrFormats[qrFallbackIndex++];
+            }
+        }
+
         function initInvoiceForm() {
             document.getElementById('invoice-date-display').innerText = new Date().toLocaleDateString();
             document.getElementById('invoice-number-display').innerText = 'INV-' + String(orders.length + 1).padStart(4, '0');
@@ -404,7 +421,7 @@
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td class="row-num">${rowCount}</td>
-                <td><input type="text" list="cement-products" class="item-name" placeholder="ចុចជ្រើសរើស ឬវាយឈ្មោះស៊ីម៉ងត៍..."></td>
+                <td><input type="text" list="cement-products" class="item-name" placeholder="ចុចជ្រើសរើស ឬវាយឈ្មោះទំនិញ..."></td>
                 <td>
                     <select class="item-unit">
                         <option value="តោន">តោន (Ton)</option>
