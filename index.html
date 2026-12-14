@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRC Construction - Invoice Management</title>
+    <title>CRC Construction - Invoice & CRM Management</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -61,7 +61,7 @@
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            max-width: 900px;
+            max-width: 950px;
             margin: auto;
         }
         .invoice-header {
@@ -152,7 +152,23 @@
         .btn-warning { background-color: #ffc107; color: #000; }
         .btn-danger { background-color: #dc3545; padding: 6px 10px; }
         .btn-secondary { background-color: #6c757d; }
-        
+        .btn-info { background-color: #17a2b8; }
+
+        .crm-summary {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            flex: 1;
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .stat-card h4 { margin: 0 0 5px 0; color: #555; font-size: 14px; }
+        .stat-card p { margin: 0; font-size: 22px; font-weight: bold; color: var(--primary-color); }
+
         .footer-section {
             display: flex;
             justify-content: space-between;
@@ -194,6 +210,7 @@
         <ul>
             <li id="menu-new" class="active" onclick="showSection('new-invoice')">📝 បង្កើតវិក្កយបត្រថ្មី</li>
             <li id="menu-list" onclick="showSection('order-list')">📋 បញ្ជីវិក្កយបត្រ (<span id="order-count">0</span>)</li>
+            <li id="menu-crm" onclick="showSection('crm-report')">👥 របាយការណ៍អតិថិជន (CRM)</li>
         </ul>
     </div>
 
@@ -218,7 +235,8 @@
             <div class="form-row">
                 <div class="form-group">
                     <label>ឈ្មោះអតិថិជន (Customer):</label>
-                    <input type="text" id="customer-name" placeholder="បញ្ចូលឈ្មោះអតិថិជន">
+                    <input type="text" list="saved-customers" id="customer-name" onchange="autoFillCustomer()" placeholder="បញ្ចូល ឬជ្រើសរើសឈ្មោះអតិថិជន">
+                    <datalist id="saved-customers"></datalist>
                 </div>
                 <div class="form-group">
                     <label>លេខទូរស័ព្ទ (Phone Number):</label>
@@ -233,11 +251,11 @@
             <table>
                 <thead>
                     <tr>
-                        <th style="width: 35%;">បរិយាយមុខទំនិញ (Item Description)</th>
-                        <th style="width: 15%;">ឯកតា (Unit)</th>
+                        <th style="width: 38%;">បរិយាយមុខទំនិញ (Item Description)</th>
+                        <th style="width: 14%;">ឯកតា (Unit)</th>
                         <th style="width: 12%;">ចំនួន (Qty)</th>
-                        <th style="width: 15%;">តម្លៃ ($)</th>
-                        <th style="width: 15%;">សរុប ($)</th>
+                        <th style="width: 14%;">តម្លៃ ($)</th>
+                        <th style="width: 14%;">សរុប ($)</th>
                         <th class="no-print" style="width: 8%; text-align:center;">លុប</th>
                     </tr>
                 </thead>
@@ -255,20 +273,39 @@
                 </tbody>
             </table>
 
-            <!-- បញ្ជីឈ្មោះទំនិញសម្រាប់ជ្រើសរើសរហ័ស -->
+            <!-- បញ្ជីមុខទំនិញស៊ីម៉ងត៍ទាំង ៥ ក្រុមហ៊ុន និងដែក -->
             <datalist id="cement-steel-list">
-                <option value="ស៊ីម៉ងត៍ តោ (Lion)">
-                <option value="ស៊ីម៉ងត៍ ខន (Conch)">
-                <option value="ស៊ីម៉ងត៍ V by Chip Mong">
-                <option value="ស៊ីម៉ងត៍ ផ្កាយ៥ (5 Stars)">
-                <option value="ស៊ីម៉ងត៍ Camel">
+                <!-- ក្រុមហ៊ុនជីបម៉ុង -->
+                <option value="ស៊ីម៉ងត៍អូដ្ឋរៀប 52.5 (ជីបម៉ុង)">
+                <option value="ស៊ីម៉ងត៍អូដ្ឋបូក 32.5 (ជីបម៉ុង)">
+                <option value="ស៊ីម៉ងត៍ វីចម្រុះ 42.5 (ជីបម៉ុង)">
+                <!-- ក្រុមហ៊ុនថៃប៊ុនរ៉ុង -->
+                <option value="ស៊ីម៉ងត៍តោក្រហម 52.5 (ថៃប៊ុនរ៉ុង)">
+                <option value="ស៊ីម៉ងត៍តោភ្នំល្អាង 42.5 (ថៃប៊ុនរ៉ុង)">
+                <option value="ស៊ីម៉ងត៍តោខៀវ L1 42.5 (ថៃប៊ុនរ៉ុង)">
+                <option value="ស៊ីម៉ងត៍តោបូក 32.5 (ថៃប៊ុនរ៉ុង)">
+                <!-- ក្រុមហ៊ុនខនស៍ស៊ីមែន -->
+                <option value="ស៊ីម៉ងត៍ខនស៍លឿន 52.5 (Conch)">
+                <option value="ស៊ីម៉ងត៍ខនស៍ឆ្នូត L1 42.5 (Conch)">
+                <option value="ស៊ីម៉ងត៍ខនស៍ឆ្នូត L2 42.5 (Conch)">
+                <option value="ស៊ីម៉ងត៍ខនស៍បៃតង 32.5 (Conch)">
+                <!-- ក្រុមហ៊ុនចក្រីទិង -->
+                <option value="ស៊ីម៉ងត៍ចក្រីរៀប 52.5 (ចក្រីទិង)">
+                <option value="ស៊ីម៉ងត៍ចក្រីបូក 32.5 (ចក្រីទិង)">
+                <option value="ស៊ីម៉ងត៍ឃីងដឹម L1 42.5 (ចក្រីទិង)">
+                <option value="ស៊ីម៉ងត៍ឃីងដឹម L2 42.5 (ចក្រីទិង)">
+                <!-- ក្រុមហ៊ុន SCG -->
+                <option value="ស៊ីម៉ងត៍ខេរៀប 52.5 (SCG)">
+                <option value="ស៊ីម៉ងត៍ខេបូក 32.5 (SCG)">
+                <option value="ស៊ីម៉ងត៍ផ្កាយប្រាំ 42.5 (SCG)">
+                <!-- ដែកសំណង់ -->
                 <option value="ដែកសំណង់ 10mm">
                 <option value="ដែកសំណង់ 12mm">
                 <option value="ដែកសំណង់ 14mm">
                 <option value="ដែកសំណង់ 16mm">
             </datalist>
 
-            <button class="no-print" onclick="addItem()" style="margin-top: 12px; background-color: #17a2b8;">+ បន្ថែមមុខទំនិញ (Add Item)</button>
+            <button class="no-print btn-info" onclick="addItem()" style="margin-top: 12px;">+ បន្ថែមមុខទំនិញ (Add Item)</button>
 
             <div class="footer-section">
                 <div class="qr-code">
@@ -307,9 +344,46 @@
                         <th>សកម្មភាព</th>
                     </tr>
                 </thead>
-                <tbody id="order-table-body">
-                    <!-- ទិន្នន័យនឹងលោតចូលទីនេះ -->
-                </tbody>
+                <tbody id="order-table-body"></tbody>
+            </table>
+        </div>
+
+        <!-- ផ្នែករបាយការណ៍អតិថិជន (CRM) -->
+        <div id="crm-report" class="invoice-box hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; color:var(--primary-color);">👥 របាយការណ៍អតិថិជន (CRM)</h2>
+                <input type="text" id="search-crm" onkeyup="loadCRM()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទអតិថិជន..." style="padding:8px; width:260px; border:1px solid #ccc; border-radius:4px;">
+            </div>
+
+            <div class="crm-summary">
+                <div class="stat-card">
+                    <h4>ចំនួនអតិថិជនសរុប</h4>
+                    <p id="crm-total-customers">0 នាក់</p>
+                </div>
+                <div class="stat-card" style="border-left-color: #28a745;">
+                    <h4>ចំនួនការបញ្ជាទិញសរុប</h4>
+                    <p id="crm-total-orders" style="color: #28a745;">0 លើក</p>
+                </div>
+                <div class="stat-card" style="border-left-color: #ff9800;">
+                    <h4>ចំណូលលក់សរុប</h4>
+                    <p id="crm-total-revenue" style="color: #e68900;">$0.00</p>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ល.រ</th>
+                        <th>ឈ្មោះអតិថិជន</th>
+                        <th>លេខទូរស័ព្ទ</th>
+                        <th>ទីតាំងដឹកជញ្ជូន</th>
+                        <th>ចំនួនដងទិញ</th>
+                        <th>ទិញចុងក្រោយ</th>
+                        <th>ទឹកប្រាក់សរុប ($)</th>
+                        <th>សកម្មភាព</th>
+                    </tr>
+                </thead>
+                <tbody id="crm-table-body"></tbody>
             </table>
         </div>
     </div>
@@ -317,11 +391,11 @@
     <script>
         const STORAGE_KEY = 'crc_orders_v1';
 
-        // កំណត់កាលបរិច្ឆេទ និងលេខវិក្កយបត្រស្វ័យប្រវត្តិពេលបើកដំបូង
         window.onload = function() {
             document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
             generateNextInvoiceNumber();
             updateOrderCount();
+            populateCustomerDatalist();
         };
 
         function getOrders() {
@@ -349,15 +423,22 @@
         function showSection(sectionId) {
             document.getElementById('new-invoice').classList.add('hidden');
             document.getElementById('order-list').classList.add('hidden');
+            document.getElementById('crm-report').classList.add('hidden');
+
             document.getElementById('menu-new').classList.remove('active');
             document.getElementById('menu-list').classList.remove('active');
+            document.getElementById('menu-crm').classList.remove('active');
 
             document.getElementById(sectionId).classList.remove('hidden');
             if (sectionId === 'new-invoice') {
                 document.getElementById('menu-new').classList.add('active');
-            } else {
+                populateCustomerDatalist();
+            } else if (sectionId === 'order-list') {
                 document.getElementById('menu-list').classList.add('active');
                 loadOrders();
+            } else if (sectionId === 'crm-report') {
+                document.getElementById('menu-crm').classList.add('active');
+                loadCRM();
             }
         }
 
@@ -426,7 +507,6 @@
             const orderData = { id, customer, phone, address, date, grandTotal, items };
             let orders = getOrders();
 
-            // ពិនិត្យមើលថាតើជាការកែប្រែវិក្កយបត្រចាស់ ឬបង្កើតថ្មី
             const existingIndex = orders.findIndex(o => o.id === id);
             if (existingIndex > -1) {
                 orders[existingIndex] = orderData;
@@ -436,6 +516,7 @@
 
             localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
             updateOrderCount();
+            populateCustomerDatalist();
             alert('✅ រក្សាទុកវិក្កយបត្រ ' + id + ' ជោគជ័យ!');
         }
 
@@ -452,7 +533,6 @@
                 return;
             }
 
-            // បង្ហាញវិក្កយបត្រថ្មីបំផុតនៅខាងលើគេ
             orders.slice().reverse().forEach((order) => {
                 const customerName = order.customer || order.name || '';
                 const totalAmount = order.grandTotal || order.total || '$0.00';
@@ -473,6 +553,118 @@
                     tbody.appendChild(row);
                 }
             });
+        }
+
+        // មុខងាររបាយការណ៍អតិថិជន (CRM)
+        function loadCRM() {
+            const tbody = document.getElementById('crm-table-body');
+            const keyword = document.getElementById('search-crm').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            const orders = getOrders();
+            const customerMap = {};
+            let totalRevenue = 0;
+
+            orders.forEach(order => {
+                const name = (order.customer || order.name || 'អតិថិជនទូទៅ').trim();
+                const phone = (order.phone || '').trim();
+                const address = (order.address || '').trim();
+                const key = name.toLowerCase() + '|' + phone;
+
+                const rawAmount = String(order.grandTotal || order.total || '0').replace(/[^0-9.-]+/g, '');
+                const amount = parseFloat(rawAmount) || 0;
+                totalRevenue += amount;
+
+                if (!customerMap[key]) {
+                    customerMap[key] = {
+                        name: name,
+                        phone: phone,
+                        address: address,
+                        count: 0,
+                        totalSpent: 0,
+                        lastDate: order.date || ''
+                    };
+                }
+
+                customerMap[key].count += 1;
+                customerMap[key].totalSpent += amount;
+                if (phone && !customerMap[key].phone) customerMap[key].phone = phone;
+                if (address) customerMap[key].address = address;
+                if (order.date && order.date > customerMap[key].lastDate) {
+                    customerMap[key].lastDate = order.date;
+                }
+            });
+
+            const customers = Object.values(customerMap).sort((a, b) => b.totalSpent - a.totalSpent);
+
+            document.getElementById('crm-total-customers').innerText = customers.length + ' នាក់';
+            document.getElementById('crm-total-orders').innerText = orders.length + ' លើក';
+            document.getElementById('crm-total-revenue').innerText = '$' + totalRevenue.toFixed(2);
+
+            const filtered = customers.filter(c => 
+                c.name.toLowerCase().includes(keyword) || 
+                c.phone.toLowerCase().includes(keyword) ||
+                c.address.toLowerCase().includes(keyword)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យអតិថិជននៅឡើយទេ</td></tr>';
+                return;
+            }
+
+            filtered.forEach((c, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${c.name}</strong></td>
+                    <td>${c.phone || '-'}</td>
+                    <td>${c.address || '-'}</td>
+                    <td style="text-align:center;">${c.count} ដង</td>
+                    <td>${c.lastDate || '-'}</td>
+                    <td style="color:#28a745; font-weight:bold;">$${c.totalSpent.toFixed(2)}</td>
+                    <td>
+                        <button class="btn-success" onclick="createOrderForCustomer('${c.name.replace(/'/g, "\\'")}', '${c.phone.replace(/'/g, "\\'")}', '${c.address.replace(/'/g, "\\'")}')" style="padding:5px 10px; font-size:12px;">+ បង្កើតវិក្កយបត្រ</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // បំពេញឈ្មោះអតិថិជនចាស់ស្វ័យប្រវត្តិពេលបង្កើតវិក្កយបត្រថ្មី
+        function populateCustomerDatalist() {
+            const datalist = document.getElementById('saved-customers');
+            if (!datalist) return;
+            datalist.innerHTML = '';
+            const orders = getOrders();
+            const seen = new Set();
+            orders.forEach(o => {
+                const name = (o.customer || o.name || '').trim();
+                if (name && !seen.has(name)) {
+                    seen.add(name);
+                    const opt = document.createElement('option');
+                    opt.value = name;
+                    datalist.appendChild(opt);
+                }
+            });
+        }
+
+        function autoFillCustomer() {
+            const name = document.getElementById('customer-name').value.trim();
+            if (!name) return;
+            const orders = getOrders();
+            const match = orders.slice().reverse().find(o => (o.customer || o.name || '').trim() === name);
+            if (match) {
+                if (match.phone) document.getElementById('phone').value = match.phone;
+                if (match.address) document.getElementById('address').value = match.address;
+            }
+        }
+
+        function createOrderForCustomer(name, phone, address) {
+            resetForm();
+            document.getElementById('customer-name').value = name;
+            document.getElementById('phone').value = phone;
+            document.getElementById('address').value = address;
+            showSection('new-invoice');
         }
 
         function viewOrder(id) {
@@ -523,7 +715,6 @@
             const invNum = document.getElementById('inv-number').innerText;
             const customer = document.getElementById('customer-name').value || 'Customer';
             
-            // លាក់ប៊ូតុងបណ្តោះអាសន្នពេលទាញយក PDF
             const noPrints = document.querySelectorAll('.no-print');
             noPrints.forEach(el => el.style.display = 'none');
 
