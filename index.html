@@ -1,187 +1,225 @@
 <!DOCTYPE html>
-<html lang="km">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>CRC Construction</title>
-<style>
-  :root {
-    --primary: #0066b4;
-    --secondary: #f0f8ff;
-    --bg: #fdfdfd;
-    --text: #00172a;
-  }
-  body { font-family: sans-serif; margin: 0; display: flex; height: 100vh; background-color: var(--bg); color: var(--text); }
-  aside { width: 200px; background: var(--primary); color: white; display: flex; flex-direction: column; padding: 20px; }
-  .logo-container { height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-  .logo-container img { height: 40px !important; width: auto; object-fit: contain; }
-  nav a { color: #8bd8ff; text-decoration: none; padding: 0.75rem 0; font-weight: bold; }
-  nav a:hover, nav a.active { color: white; background: rgba(255,255,255,0.1); padding-left: 10px; border-radius: 4px; }
-  main { flex: 1; padding: 2rem; overflow-y: auto; }
-  .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-  .stat-value { font-size: 2rem; font-weight: bold; }
-  form { display: flex; flex-direction: column; gap: 1rem; }
-  input, select { padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; }
-  button { padding: 0.8rem; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-  button:hover { opacity: 0.9; }
-  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-  th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #eee; }
-  .view { display: none; }
-  .view.active { display: block; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRC Construction - Invoice Management</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #f4f6f9;
+            --text-color: #333;
+            --border-color: #ddd;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        .sidebar {
+            width: 250px;
+            background-color: var(--primary-color);
+            color: white;
+            height: 100vh;
+            padding: 20px;
+            position: fixed;
+        }
+        .sidebar h2 {
+            margin-top: 0;
+        }
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar nav li {
+            padding: 15px 0;
+            cursor: pointer;
+        }
+        .sidebar nav li.active {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .main-content {
+            margin-left: 290px;
+            padding: 20px;
+            width: calc(100% - 290px);
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+    </style>
 </head>
 <body>
 
-<aside>
-  <div class="logo-container">
-    <img src="logo.jpg" alt="Logo" onerror="this.onerror=null; this.style.display='none';">
-  </div>
-  <nav>
-    <a href="#" onclick="switchTab('dashboard')" id="nav-dashboard" class="active">Dashboard</a>
-    <a href="#" onclick="switchTab('orders')" id="nav-orders">Orders</a>
-    <a href="#" onclick="switchTab('customers')" id="nav-customers">Customers</a>
-    <a href="#" onclick="switchTab('create')" id="nav-create">Create Invoice</a>
-  </nav>
-</aside>
-
-<main>
-  <!-- DASHBOARD -->
-  <section id="view-dashboard" class="view active">
-    <h1>Dashboard</h1>
-    <div class="grid">
-      <div class="card">
-        <h3>Total Revenue</h3>
-        <div class="stat-value" id="stat-revenue">$0.00</div>
-      </div>
-      <div class="card">
-        <h3>Total Orders</h3>
-        <div class="stat-value" id="stat-orders">0</div>
-      </div>
+    <div class="sidebar">
+        <h2>CRC</h2>
+        <nav>
+            <ul>
+                <li class="active" onclick="showTab('dashboard')">Dashboard</li>
+                <li onclick="showTab('orders')">Orders</li>
+                <li onclick="showTab('create-invoice')">Create Invoice</li>
+                <li onclick="showTab('customers')">Customers</li>
+            </ul>
+        </nav>
     </div>
-  </section>
 
-  <!-- ORDERS -->
-  <section id="view-orders" class="view">
-    <h1>Orders</h1>
-    <div class="card">
-      <table id="orders-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Customer</th>
-            <th>Total</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+    <div class="main-content">
+        <!-- Dashboard -->
+        <div id="dashboard" class="tab-content">
+            <div class="card">
+                <h3>Dashboard</h3>
+                <div>Revenue: <span id="revenue-display">$0.00</span></div>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div id="orders" class="tab-content hidden">
+            <div class="card">
+                <h3>Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Create Invoice -->
+        <div id="create-invoice" class="tab-content hidden">
+            <div class="card">
+                <h3>Create Invoice</h3>
+                <form id="invoice-form" onsubmit="saveInvoice(event)">
+                    <input type="text" id="customer-name" placeholder="Customer Name" required>
+                    <input type="number" id="invoice-amount" placeholder="Amount ($)" required step="0.01">
+                    <button type="submit">Save Invoice</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Customers -->
+        <div id="customers" class="tab-content hidden">
+            <div class="card">
+                <h3>Customers</h3>
+                <ul id="customers-list"></ul>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <!-- CUSTOMERS -->
-  <section id="view-customers" class="view">
-    <h1>Customers</h1>
-    <div class="card">
-      <table id="customers-table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Orders</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
+    <script>
+        let orders = JSON.parse(localStorage.getItem('crc_orders')) || [];
+        let customers = JSON.parse(localStorage.getItem('crc_customers')) || [];
 
-  <!-- CREATE INVOICE -->
-  <section id="view-create" class="view">
-    <h1>Create Invoice</h1>
-    <div class="card">
-      <form id="invoice-form" onsubmit="handleInvoiceSubmit(event)">
-        <input type="text" id="customer-input" placeholder="Customer Name (Free Text)" required>
-        <input type="text" id="product-input" placeholder="Product/Service (Free Text)" required>
-        <input type="number" id="price-input" placeholder="Price" step="0.01" required>
-        <button type="submit">Save Invoice</button>
-      </form>
-    </div>
-  </section>
-</main>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
+            document.getElementById(tabId).classList.remove('hidden');
+            event.currentTarget.classList.add('active');
+            updateDashboard();
+        }
 
-<script>
-  let db = {
-    orders: JSON.parse(localStorage.getItem('crc_orders')) || [],
-    customers: JSON.parse(localStorage.getItem('crc_customers')) || []
-  };
+        function saveInvoice(event) {
+            event.preventDefault();
+            const customer = document.getElementById('customer-name').value;
+            const amount = parseFloat(document.getElementById('invoice-amount').value);
+            
+            const newOrder = {
+                id: 'INV-' + Math.floor(Math.random()*1000),
+                customer: customer,
+                amount: amount,
+                date: new Date().toLocaleDateString()
+            };
+            
+            orders.push(newOrder);
+            if (!customers.includes(customer)) {
+                customers.push(customer);
+            }
+            
+            localStorage.setItem('crc_orders', JSON.stringify(orders));
+            localStorage.setItem('crc_customers', JSON.stringify(customers));
+            
+            alert('Invoice saved!');
+            document.getElementById('invoice-form').reset();
+            renderOrders();
+            renderCustomers();
+        }
 
-  function switchTab(tabId) {
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-    document.getElementById(`view-${tabId}`).classList.add('active');
-    document.getElementById(`nav-${tabId}`).classList.add('active');
-    
-    if(tabId === 'dashboard') updateDashboard();
-    if(tabId === 'orders') renderOrders();
-    if(tabId === 'customers') renderCustomers();
-  }
+        function renderOrders() {
+            const tbody = document.getElementById('orders-body');
+            tbody.innerHTML = '';
+            orders.forEach(o => {
+                tbody.innerHTML += `<tr>
+                    <td>${o.id}</td>
+                    <td>${o.customer}</td>
+                    <td>$${o.amount.toFixed(2)}</td>
+                    <td>${o.date}</td>
+                    <td><button onclick="deleteOrder('${o.id}')">Delete</button></td>
+                </tr>`;
+            });
+        }
 
-  function handleInvoiceSubmit(e) {
-    e.preventDefault();
-    const customerName = document.getElementById('customer-input').value.trim();
-    const product = document.getElementById('product-input').value.trim();
-    const price = parseFloat(document.getElementById('price-input').value);
+        function deleteOrder(id) {
+            orders = orders.filter(o => o.id !== id);
+            localStorage.setItem('crc_orders', JSON.stringify(orders));
+            renderOrders();
+        }
 
-    const newOrder = {
-      id: 'ORD-' + Date.now(),
-      customer: customerName,
-      product: product,
-      total: price,
-      date: new Date().toLocaleDateString()
-    };
+        function renderCustomers() {
+            const list = document.getElementById('customers-list');
+            list.innerHTML = '';
+            customers.forEach(c => {
+                list.innerHTML += `<li>${c}</li>`;
+            });
+        }
 
-    db.orders.push(newOrder);
-    
-    if(!db.customers.includes(customerName)) {
-      db.customers.push(customerName);
-    }
+        function updateDashboard() {
+            const total = orders.reduce((sum, o) => sum + o.amount, 0);
+            document.getElementById('revenue-display').innerText = '$' + total.toFixed(2);
+        }
 
-    localStorage.setItem('crc_orders', JSON.stringify(db.orders));
-    localStorage.setItem('crc_customers', JSON.stringify(db.customers));
-
-    document.getElementById('invoice-form').reset();
-    alert('Invoice saved successfully!');
-    switchTab('orders');
-  }
-
-  function updateDashboard() {
-    const totalRev = db.orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
-    document.getElementById('stat-revenue').innerText = '$' + totalRev.toFixed(2);
-    document.getElementById('stat-orders').innerText = db.orders.length;
-  }
-
-  function renderOrders() {
-    const tbody = document.querySelector('#orders-table tbody');
-    tbody.innerHTML = db.orders.map(o => `
-      <tr>
-        <td>${o.id}</td>
-        <td>${o.customer}</td>
-        <td>$${Number(o.total).toFixed(2)}</td>
-        <td>${o.date}</td>
-      </tr>
-    `).join('');
-  }
-
-  function renderCustomers() {
-    const tbody = document.querySelector('#customers-table tbody');
-    tbody.innerHTML = db.customers.map(c => `
-      <tr>
-        <td>${c}</td>
-        <td>${db.orders.filter(o => o.customer === c).length}</td>
-      </tr>
-    `).join('');
-  }
-
-  updateDashboard();
-</script>
+        // Initial render
+        renderOrders();
+        renderCustomers();
+        updateDashboard();
+    </script>
 </body>
 </html>
