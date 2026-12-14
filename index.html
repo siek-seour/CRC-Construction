@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRC Construction - Invoice Management</title>
-    <!-- ភ្ជាប់បណ្ណាល័យ html2pdf សម្រាប់ទាញយកជាឯកសារ PDF ផ្ទាល់ -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -56,4 +55,529 @@
             padding: 15px 10px;
             cursor: pointer;
             border-radius: 5px;
-            margin-bottom:
+            margin-bottom: 5px;
+        }
+        .sidebar nav li:hover, .sidebar nav li.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            width: calc(100% - 250px);
+            box-sizing: border-box;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .company-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .company-brand img {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #0066cc;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            flex: 1;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+        }
+        th {
+            background-color: #f8f9fa;
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .btn-success { background-color: #28a745; }
+        .btn-danger { background-color: #dc3545; padding: 6px 10px; }
+        .btn-secondary { background-color: #6c757d; }
+        .btn-pdf { background-color: #d9534f; }
+        .total-section {
+            text-align: right;
+            font-size: 18px;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px solid var(--border-color);
+        }
+        .invoice-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 25px;
+            padding-top: 15px;
+            gap: 20px;
+        }
+        .payment-qr-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #cce0ff;
+            background-color: #f8fbff;
+            padding: 12px 15px;
+            border-radius: 8px;
+        }
+        .payment-qr-box img {
+            width: 115px;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+        .payment-details {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .payment-details strong {
+            color: #0066cc;
+            font-size: 14px;
+        }
+        .signature-group {
+            display: flex;
+            gap: 35px;
+            text-align: center;
+            padding-bottom: 10px;
+        }
+        .signature-box {
+            width: 165px;
+            border-top: 1px solid #333;
+            padding-top: 8px;
+            font-size: 13px;
+        }
+        .hidden { display: none; }
+        .pdf-mode {
+            border: none !important;
+            box-shadow: none !important;
+            padding: 10px !important;
+        }
+        .pdf-mode .no-print {
+            display: none !important;
+        }
+        .pdf-mode input, .pdf-mode select {
+            border: none !important;
+            background: transparent !important;
+            padding: 2px 0 !important;
+            appearance: none;
+            -webkit-appearance: none;
+            color: #000 !important;
+            font-weight: bold;
+        }
+        @media print {
+            .sidebar, .no-print { display: none !important; }
+            .main-content { margin-left: 0; width: 100%; padding: 0; }
+            .card { border: none; box-shadow: none; }
+            input, select { border: none; background: transparent; padding: 2px; appearance: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-container">
+            <img src="425(7).png" alt="CRC Construction Logo">
+            <h2>CRC Construction</h2>
+        </div>
+        <nav>
+            <ul>
+                <li class="active" onclick="showTab('create-invoice', this)">+ បង្កើតវិក្កយបត្រ (Create Invoice)</li>
+                <li onclick="showTab('orders', this)">បញ្ជីវិក្កយបត្រ (Orders)</li>
+                <li onclick="showTab('dashboard', this)">របាយការណ៍ (Dashboard)</li>
+                <li onclick="showTab('customers', this)">អតិថិជន (Customers)</li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div id="create-invoice" class="tab-content">
+            <div class="card" id="invoice-printable-area">
+                <div class="invoice-header">
+                    <div class="company-brand">
+                        <img src="425(7).png" alt="Logo" crossorigin="anonymous">
+                        <div>
+                            <h2 style="margin: 0; color: #0066cc;">CRC CONSTRUCTION</h2>
+                            <small style="color: #555;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ ដឹកជញ្ជូនដល់ការដ្ឋាន</small>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <h3 style="margin: 0 0 5px 0; color: #0066cc;">វិក្កយបត្រ / INVOICE</h3>
+                        <strong>លេខវិក្កយបត្រ៖</strong> <span id="invoice-number-display">INV-0001</span><br>
+                        <strong>កាលបរិច្ឆេទ៖</strong> <span id="invoice-date-display"></span>
+                    </div>
+                </div>
+
+                <form id="invoice-form" onsubmit="saveInvoice(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ឈ្មោះអតិថិជន (Customer Name) *</label>
+                            <input type="text" id="customer-name" placeholder="បញ្ចូលឈ្មោះអតិថិជន ឬការដ្ឋាន..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>លេខទូរស័ព្ទ (Phone Number)</label>
+                            <input type="text" id="customer-phone" placeholder="ឧ. 012 345 678">
+                        </div>
+                        <div class="form-group">
+                            <label>ទីតាំងដឹកជញ្ជូន (Delivery Address)</label>
+                            <input type="text" id="customer-address" placeholder="ខេត្ត/ក្រុង ឬទីតាំងការដ្ឋាន...">
+                        </div>
+                    </div>
+
+                    <datalist id="cement-products">
+                        <option value="ស៊ីម៉ង់អូដ្ឋរៀប 52.5 (ជីបម៉ុង)">
+                        <option value="ស៊ីម៉ង់អូដ្ឋបូក 32.5 (ជីបម៉ុង)">
+                        <option value="ស៊ីម៉ងត៍ វីចម្រុះ 42.5 (ជីបម៉ុង)">
+                        <option value="ស៊ីម៉ង់តោក្រហម 52.5 (ថៃប៊ុនរ៉ុង)">
+                        <option value="ស៊ីម៉ងត៍តោភ្នំល្អាង 42.5 (ថៃប៊ុនរ៉ុង)">
+                        <option value="ស៊ីម៉ងត៍តោខៀវL1 42.5 (ថៃប៊ុនរ៉ុង)">
+                        <option value="ស៊ីម៉ងត៍តោបូក 32.5 (ថៃប៊ុនរ៉ុង)">
+                        <option value="ស៊ីម៉ង់ខនស៍លឿន 52.5 (ខនស៍ស៊ីមែន)">
+                        <option value="ស៊ីម៉ង់ខនស៍ឆ្នូតL1 42.5 (ខនស៍ស៊ីមែន)">
+                        <option value="ស៊ីម៉ង់ខនស៍ឆ្នូតL2 42.5 (ខនស៍ស៊ីមែន)">
+                        <option value="ស៊ីម៉ងត៍ខនស៍បៃតង 32.5 (ខនស៍ស៊ីមែន)">
+                        <option value="ស៊ីម៉ងត៍ចក្រីរៀប 52.5 (ចក្រីទិង)">
+                        <option value="ស៊ីម៉ងត៍ចក្រីបូក 32.5 (ចក្រីទិង)">
+                        <option value="ស៊ីម៉ងត៍ឃីងដឹមL1 42.5 (ចក្រីទិង)">
+                        <option value="ស៊ីម៉ងត៍ឃីងដឹមL2 42.5 (ចក្រីទិង)">
+                        <option value="ស៊ីម៉ងត៍ខេរៀប 52.5 (SCG)">
+                        <option value="ស៊ីម៉ងត៍ខេបូក 32.5 (SCG)">
+                        <option value="ស៊ីម៉ងត៍ផ្កាយប្រាំ 42.5 (SCG)">
+                    </datalist>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">#</th>
+                                <th style="width: 42%;">បរិយាយមុខទំនិញ (Item Description)</th>
+                                <th style="width: 13%;">ឯកតា (Unit)</th>
+                                <th style="width: 12%;">ចំនួន (Qty)</th>
+                                <th style="width: 13%;">តម្លៃរាយ ($)</th>
+                                <th style="width: 15%;">សរុប ($)</th>
+                                <th class="no-print" style="width: 5%;">លុប</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoice-items-body"></tbody>
+                    </table>
+
+                    <div class="no-print" style="margin-bottom: 15px;">
+                        <button type="button" class="btn-secondary" onclick="addItemRow()">+ បន្ថែមមុខទំនិញ (Add Row)</button>
+                    </div>
+
+                    <div class="total-section">
+                        សរុបទឹកប្រាក់ត្រូវទូទាត់ (Grand Total): <strong style="color: #0066cc; font-size: 22px;" id="grand-total">$0.00</strong>
+                    </div>
+
+                    <div class="invoice-footer">
+                        <div class="payment-qr-box">
+                            <img src="qr.jpg" alt="ACLEDA KHQR" crossorigin="anonymous">
+                            <div class="payment-details">
+                                <strong>ស្កេនទូទាត់ប្រាក់ (KHQR Payment)</strong><br>
+                                ធនាគារ៖ <b>អេស៊ីលីដា (ACLEDA Bank)</b><br>
+                                ឈ្មោះគណនី៖ <b>CRC-construction</b><br>
+                                Merchant ID: <b>14762745</b><br>
+                                <span style="color: #666; font-size: 12px;">ទំនិញដល់ដៃទើបធ្វើការទូទាត់</span>
+                            </div>
+                        </div>
+
+                        <div class="signature-group">
+                            <div class="signature-box">ហត្ថលេខាអ្នកទិញ<br><small>(Customer)</small></div>
+                            <div class="signature-box">ហត្ថលេខាអ្នកលក់<br><small>(CRC Construction)</small></div>
+                        </div>
+                    </div>
+
+                    <div class="no-print" style="margin-top: 25px; display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" class="btn-secondary" onclick="window.print()">បោះពុម្ព (Print)</button>
+                        <button type="button" class="btn-pdf" onclick="downloadPDF()">រក្សាទុកជា PDF (Save PDF)</button>
+                        <button type="submit" class="btn-success">រក្សាទុកវិក្កយបត្រ (Save Invoice)</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="orders" class="tab-content hidden">
+            <div class="card">
+                <h3>បញ្ជីវិក្កយបត្រទាំងអស់ (Saved Invoices)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>លេខវិក្កយបត្រ</th>
+                            <th>កាលបរិច្ឆេទ</th>
+                            <th>អតិថិជន</th>
+                            <th>លេខទូរស័ព្ទ</th>
+                            <th>ចំនួនមុខទំនិញ</th>
+                            <th>សរុបទឹកប្រាក់ ($)</th>
+                            <th>សកម្មភាព</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="dashboard" class="tab-content hidden">
+            <div class="card">
+                <h3>របាយការណ៍សង្ខេប (Dashboard)</h3>
+                <p style="font-size: 18px;">ចំណូលសរុបទាំងអស់ (Total Revenue): <strong id="revenue-display" style="color: #28a745;">$0.00</strong></p>
+                <p style="font-size: 18px;">ចំនួនវិក្កយបត្រសរុប (Total Invoices): <strong id="total-invoices-display">0</strong></p>
+            </div>
+        </div>
+
+        <div id="customers" class="tab-content hidden">
+            <div class="card">
+                <h3>បញ្ជីឈ្មោះអតិថិជន (Customers)</h3>
+                <ul id="customers-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let orders = JSON.parse(localStorage.getItem('crc_orders_v2')) || [];
+        let customers = JSON.parse(localStorage.getItem('crc_customers_v2')) || [];
+
+        function initInvoiceForm() {
+            document.getElementById('invoice-date-display').innerText = new Date().toLocaleDateString();
+            document.getElementById('invoice-number-display').innerText = 'INV-' + String(orders.length + 1).padStart(4, '0');
+            const tbody = document.getElementById('invoice-items-body');
+            tbody.innerHTML = '';
+            addItemRow();
+            addItemRow();
+            addItemRow();
+        }
+
+        function addItemRow() {
+            const tbody = document.getElementById('invoice-items-body');
+            const rowCount = tbody.rows.length + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="row-num">${rowCount}</td>
+                <td><input type="text" list="cement-products" class="item-name" placeholder="ចុចជ្រើសរើស ឬវាយឈ្មោះស៊ីម៉ងត៍..."></td>
+                <td>
+                    <select class="item-unit">
+                        <option value="តោន">តោន (Ton)</option>
+                        <option value="បាវ">បាវ (Bag)</option>
+                        <option value="ដើម">ដើម (Bar)</option>
+                        <option value="គីឡូ">គីឡូ (Kg)</option>
+                        <option value="កញ្ចប់">កញ្ចប់ (Set)</option>
+                    </select>
+                </td>
+                <td><input type="number" class="item-qty" value="1" min="0" step="any" oninput="calculateTotals()"></td>
+                <td><input type="number" class="item-price" value="0" min="0" step="any" oninput="calculateTotals()"></td>
+                <td><strong class="row-total">$0.00</strong></td>
+                <td class="no-print"><button type="button" class="btn-danger" onclick="removeRow(this)">X</button></td>
+            `;
+            tbody.appendChild(tr);
+            updateRowNumbers();
+        }
+
+        function removeRow(btn) {
+            const tbody = document.getElementById('invoice-items-body');
+            if (tbody.rows.length > 1) {
+                btn.closest('tr').remove();
+                updateRowNumbers();
+                calculateTotals();
+            }
+        }
+
+        function updateRowNumbers() {
+            const rows = document.querySelectorAll('#invoice-items-body tr');
+            rows.forEach((row, index) => {
+                row.querySelector('.row-num').innerText = index + 1;
+            });
+        }
+
+        function calculateTotals() {
+            let grandTotal = 0;
+            const rows = document.querySelectorAll('#invoice-items-body tr');
+            rows.forEach(row => {
+                const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(row.querySelector('.item-price').value) || 0;
+                const total = qty * price;
+                row.querySelector('.row-total').innerText = '$' + total.toFixed(2);
+                grandTotal += total;
+            });
+            document.getElementById('grand-total').innerText = '$' + grandTotal.toFixed(2);
+            return grandTotal;
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('invoice-printable-area');
+            const invNum = document.getElementById('invoice-number-display').innerText;
+            const custName = document.getElementById('customer-name').value.trim() || 'Customer';
+            const filename = `${invNum}_${custName}.pdf`;
+
+            element.classList.add('pdf-mode');
+
+            const opt = {
+                margin:       0.4,
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.classList.remove('pdf-mode');
+            });
+        }
+
+        function showTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
+            document.getElementById(tabId).classList.remove('hidden');
+            element.classList.add('active');
+            updateDashboard();
+        }
+
+        function saveInvoice(event) {
+            event.preventDefault();
+            const customer = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            const address = document.getElementById('customer-address').value;
+            const invNum = document.getElementById('invoice-number-display').innerText;
+            const date = document.getElementById('invoice-date-display').innerText;
+
+            const items = [];
+            document.querySelectorAll('#invoice-items-body tr').forEach(row => {
+                const name = row.querySelector('.item-name').value.trim();
+                const unit = row.querySelector('.item-unit').value;
+                const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(row.querySelector('.item-price').value) || 0;
+                if (name !== '' && qty > 0) {
+                    items.push({ name, unit, qty, price, total: qty * price });
+                }
+            });
+
+            if (items.length === 0) {
+                alert('សូមបញ្ចូលមុខទំនិញយ៉ាងតិច ១ មុខ!');
+                return;
+            }
+
+            const totalAmount = calculateTotals();
+
+            const newOrder = {
+                id: invNum,
+                date: date,
+                customer: customer,
+                phone: phone,
+                address: address,
+                items: items,
+                amount: totalAmount
+            };
+
+            orders.push(newOrder);
+            if (!customers.includes(customer)) {
+                customers.push(customer);
+            }
+
+            localStorage.setItem('crc_orders_v2', JSON.stringify(orders));
+            localStorage.setItem('crc_customers_v2', JSON.stringify(customers));
+
+            alert('បានរក្សាទុកវិក្កយបត្រ ' + invNum + ' ដោយជោគជ័យ!');
+            document.getElementById('invoice-form').reset();
+            initInvoiceForm();
+            calculateTotals();
+            renderOrders();
+            renderCustomers();
+            updateDashboard();
+        }
+
+        function renderOrders() {
+            const tbody = document.getElementById('orders-body');
+            tbody.innerHTML = '';
+            orders.forEach(o => {
+                tbody.innerHTML += `<tr>
+                    <td><strong>${o.id}</strong></td>
+                    <td>${o.date}</td>
+                    <td>${o.customer}</td>
+                    <td>${o.phone || '-'}</td>
+                    <td>${o.items.length} មុខ</td>
+                    <td><strong>$${o.amount.toFixed(2)}</strong></td>
+                    <td><button class="btn-danger" onclick="deleteOrder('${o.id}')">លុប</button></td>
+                </tr>`;
+            });
+        }
+
+        function deleteOrder(id) {
+            if(confirm('តើអ្នកពិតជាចង់លុបវិក្កយបត្រនេះមែនទេ?')) {
+                orders = orders.filter(o => o.id !== id);
+                localStorage.setItem('crc_orders_v2', JSON.stringify(orders));
+                renderOrders();
+                updateDashboard();
+            }
+        }
+
+        function renderCustomers() {
+            const list = document.getElementById('customers-list');
+            list.innerHTML = '';
+            customers.forEach(c => {
+                list.innerHTML += `<li style="padding: 8px 0; border-bottom: 1px solid #eee;">${c}</li>`;
+            });
+        }
+
+        function updateDashboard() {
+            const total = orders.reduce((sum, o) => sum + o.amount, 0);
+            document.getElementById('revenue-display').innerText = '$' + total.toFixed(2);
+            document.getElementById('total-invoices-display').innerText = orders.length;
+        }
+
+        initInvoiceForm();
+        renderOrders();
+        renderCustomers();
+        updateDashboard();
+    </script>
+</body>
+</html>
