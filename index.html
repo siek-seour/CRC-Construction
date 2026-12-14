@@ -1,90 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRC Construction</title>
-    <style>.logo-container img {
-    height: 40px !important;
-    max-height: 40px !important;
-    width: auto !important;
-    display: block;
-}
+    <style>
         :root {
-            --primary: #1e3a8a;
-            --secondary: #3b82f6;
-            --bg: #f8fafc;
-            --text: #0f172a;
+            --primary: #0056b4;
+            --secondary: #1d90ff;
+            --bg: #fdfdfd;
+            --text: #00172a;
         }
+
         body { font-family: sans-serif; margin: 0; display: flex; height: 100vh; background: var(--bg); color: var(--text); }
-        aside { width: 240px; background: var(--primary); color: white; display: flex; flex-direction: column; padding: 1rem; }
-        .logo-container { height: 50px; display: flex; align-items: center; margin-bottom: 2rem; }
+        aside { width: 260px; background: var(--primary); color: white; display: flex; flex-direction: column; padding: 20px; }
+        .logo-container { height: 50px; display: flex; align-items: center; margin-bottom: 30px; }
         .logo-container img { height: 40px; width: auto; object-fit: contain; }
-        nav a { color: #93c5fd; text-decoration: none; padding: 0.75rem 0; display: block; font-weight: bold; }
-        nav a:hover, nav a.active { color: white; }
+        nav a { color: #8bd3ff; text-decoration: none; padding: 0.75rem 1rem; border-radius: 4px; }
+        nav a:hover, nav a.active { color: white; background: rgba(255,255,255,0.1); }
         main { flex: 1; padding: 2rem; overflow-y: auto; }
-        .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+        .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-        .stat { font-size: 1.5rem; font-weight: bold; }
-        .form-group { margin-bottom: 1rem; }
-        label { display: block; margin-bottom: 0.25rem; }
-        input { width: 100%; padding: 0.5rem; box-sizing: border-box; }
-        button { background: var(--primary); color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; }
+        .stat-value { font-size: 2rem; font-weight: bold; }
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        input, select { padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <aside>
-        <div class="logo-container">
-            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='65%' font-size='20' text-anchor='middle' fill='%231e3a8a' font-family='sans-serif' font-weight='bold'>CRC</text></svg>" alt="Logo" style="height: 40px;">
-        </div>
-        <nav>
-            <a href="#" class="active" onclick="showSection('dashboard')">Dashboard</a>
-            <a href="#" onclick="showSection('create')">Create Invoice</a>
-            <a href="#" onclick="showSection('orders')">Orders</a>
-            <a href="#" onclick="showSection('customers')">Customers</a>
-        </nav>
-        <div style="margin-top: auto; font-size: 0.8rem; opacity: 0.7;">CRC Construction v2.4</div>
-    </aside>
+<aside>
+    <div class="logo-container">
+        <!-- SVG Logo -->
+        <svg viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="30" font-family="Arial, sans-serif" font-weight="bold" font-size="28" fill="white">CRC</text>
+        </svg>
+    </div>
+    <nav>
+        <a href="#" onclick="switchTab('dashboard')" id="nav-dashboard">Dashboard</a>
+        <a href="#" onclick="switchTab('create')" id="nav-create">Create Invoice</a>
+        <a href="#" onclick="switchTab('orders')" id="nav-orders">Orders</a>
+        <a href="#" onclick="switchTab('customers')" id="nav-customers">Customers</a>
+    </nav>
+</aside>
 
-    <main>
-        <div id="dashboard" class="content-section">
-            <h1>Dashboard</h1>
-            <div class="grid">
-                <div class="card">
-                    <div>Revenue</div>
-                    <div class="stat">$0</div>
-                </div>
-            </div>
-        </div>
-
-        <div id="create" class="content-section" style="display:none;">
-            <h1>Create Invoice</h1>
+<main id="content">
+    <!-- Dashboard -->
+    <section id="tab-dashboard" class="tab-content">
+        <h1>Dashboard</h1>
+        <div class="grid">
             <div class="card">
-                <div class="form-group">
-                    <label>Customer Name</label>
-                    <input type="text" placeholder="Enter customer name">
-                </div>
-                <button>Save Invoice</button>
+                <div>Revenue</div>
+                <div class="stat-value" id="stat-revenue">$0</div>
             </div>
         </div>
+    </section>
 
-        <div id="orders" class="content-section" style="display:none;">
-            <h1>Orders</h1>
-        </div>
+    <!-- Create Invoice -->
+    <section id="tab-create" class="tab-content" style="display:none;">
+        <h1>Create Invoice</h1>
+        <form id="invoice-form" class="card">
+            <label>Customer Name</label>
+            <input type="text" id="customer-name" placeholder="Enter customer name" required>
+            <button type="submit">Save Invoice</button>
+        </form>
+    </section>
 
-        <div id="customers" class="content-section" style="display:none;">
-            <h1>Customers</h1>
-        </div>
-    </main>
+    <!-- Orders -->
+    <section id="tab-orders" class="tab-content" style="display:none;">
+        <h1>Orders</h1>
+        <div class="card" id="orders-list">No orders found.</div>
+    </section>
 
-    <script>
-        function showSection(id) {
-            document.querySelectorAll('.content-section').forEach(sec => sec.style.display = 'none');
-            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-            document.getElementById(id).style.display = 'block';
-            event.target.classList.add('active');
+    <!-- Customers -->
+    <section id="tab-customers" class="tab-content" style="display:none;">
+        <h1>Customers</h1>
+        <div class="card" id="customers-list">No customers found.</div>
+    </section>
+</main>
+
+<script>
+    // State management
+    let db = {
+        orders: JSON.parse(localStorage.getItem('crc_orders')) || [],
+        customers: JSON.parse(localStorage.getItem('crc_customers')) || []
+    };
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById(`tab-${tabId}`).style.display = 'block';
+        document.getElementById(`nav-${tabId}`).classList.add('active');
+        updateDashboard();
+        renderOrders();
+        renderCustomers();
+    }
+
+    document.getElementById('invoice-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const customerName = document.getElementById('customer-name').value.trim();
+        if (customerName) {
+            const order = { id: Date.now(), customer: customerName, amount: 0 };
+            db.orders.push(order);
+            if (!db.customers.includes(customerName)) {
+                db.customers.push(customerName);
+            }
+            saveDB();
+            this.reset();
+            alert('Invoice saved!');
+            switchTab('orders');
         }
-    </script>
+    });
+
+    function saveDB() {
+        localStorage.setItem('crc_orders', JSON.stringify(db.orders));
+        localStorage.setItem('crc_customers', JSON.stringify(db.customers));
+    }
+
+    function updateDashboard() {
+        const total = db.orders.reduce((sum, o) => sum + (o.amount || 0), 0);
+        document.getElementById('stat-revenue').innerText = `$${total.toFixed(2)}`;
+    }
+
+    function renderOrders() {
+        const list = document.getElementById('orders-list');
+        if (db.orders.length === 0) {
+            list.innerHTML = 'No orders found.';
+            return;
+        }
+        list.innerHTML = db.orders.map(o => `<div>Order #:${o.id} - Customer: ${o.customer}</div>`).join('');
+    }
+
+    function renderCustomers() {
+        const list = document.getElementById('customers-list');
+        if (db.customers.length === 0) {
+            list.innerHTML = 'No customers found.';
+            return;
+        }
+        list.innerHTML = db.customers.map(c => `<div>${c}</div>`).join('');
+    }
+
+    // Initialize
+    updateDashboard();
+</script>
+
 </body>
 </html>
