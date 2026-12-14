@@ -45,7 +45,7 @@
             border: 2px solid var(--gold-color);
             display: block;
             margin: 0 auto 8px auto;
-            background: #000;
+            background: #fff;
         }
         .sidebar h2 {
             margin: 0;
@@ -104,7 +104,7 @@
             object-fit: cover;
             border: 2px solid var(--gold-color);
             flex-shrink: 0;
-            background: #000;
+            background: #fff;
         }
         .company-info p {
             margin: 2px 0;
@@ -328,7 +328,7 @@
 
     <div class="sidebar">
         <div class="sidebar-brand">
-            <img id="sidebar-logo" alt="CRC Logo">
+            <img src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png" crossorigin="anonymous" alt="CRC Logo">
             <h2>CRC Construction</h2>
         </div>
         <ul>
@@ -343,7 +343,7 @@
         <div id="new-invoice" class="invoice-box">
             <div class="invoice-header">
                 <div class="company-brand">
-                    <img id="header-logo" class="company-logo" alt="CRC Logo">
+                    <img src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png" crossorigin="anonymous" class="company-logo" alt="CRC Logo">
                     <div class="company-info">
                         <h2 style="margin:0 0 4px 0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
                         <p style="font-weight:bold; color:#222;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ងត៍ & ដែក)</p>
@@ -518,151 +518,7 @@
     <script>
         const STORAGE_KEY = 'crc_orders_v1';
 
-        // បង្កើតរូបភាពឡូហ្គោមាស CRC Construction ជា PNG ស្វ័យប្រវត្តិ (ដើម្បីឱ្យលេចចេញ 100% ទាំងក្នុង Web និង PDF)
-        function generateEmbeddedLogo() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 300;
-            canvas.height = 300;
-            const ctx = canvas.getContext('2d');
-
-            // ផ្ទៃខាងក្រោយខ្មៅរង្វង់មូល
-            ctx.fillStyle = '#0a0a0a';
-            ctx.beginPath();
-            ctx.arc(150, 150, 148, 0, Math.PI * 2);
-            ctx.fill();
-
-            // ពណ៌មាស Gradient
-            const goldGrad = ctx.createLinearGradient(30, 30, 270, 270);
-            goldGrad.addColorStop(0, '#FFF3B0');
-            goldGrad.addColorStop(0.35, '#D4AF37');
-            goldGrad.addColorStop(0.7, '#996515');
-            goldGrad.addColorStop(1, '#F5D76E');
-
-            // ពណ៌ប្រាក់ Gradient
-            const silverGrad = ctx.createLinearGradient(60, 40, 220, 200);
-            silverGrad.addColorStop(0, '#FFFFFF');
-            silverGrad.addColorStop(0.5, '#C0C0C0');
-            silverGrad.addColorStop(1, '#707070');
-
-            // ស៊ុមរង្វង់មាសខាងក្រៅ
-            ctx.strokeStyle = goldGrad;
-            ctx.lineWidth = 10;
-            ctx.beginPath();
-            ctx.arc(150, 150, 140, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // ស៊ុមរង្វង់មាសខាងក្នុង
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(150, 150, 122, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // ត្បូងតូចៗជុំវិញស៊ុម
-            const gemAngles = [0, 45, 135, 180, 225, 315];
-            gemAngles.forEach(deg => {
-                const rad = deg * Math.PI / 180;
-                const gx = 150 + 131 * Math.cos(rad);
-                const gy = 150 + 131 * Math.sin(rad);
-                ctx.fillStyle = '#E65100';
-                ctx.beginPath();
-                ctx.arc(gx, gy, 5, 0, Math.PI * 2);
-                ctx.fill();
-            });
-
-            // អគារកណ្តាល (ឆ្វេង - ប្រាក់)
-            ctx.fillStyle = silverGrad;
-            ctx.beginPath();
-            ctx.moveTo(122, 165);
-            ctx.lineTo(122, 72);
-            ctx.lineTo(150, 50);
-            ctx.lineTo(150, 165);
-            ctx.closePath();
-            ctx.fill();
-
-            // អគារកណ្តាល (ស្តាំ - មាស)
-            ctx.fillStyle = goldGrad;
-            ctx.beginPath();
-            ctx.moveTo(150, 50);
-            ctx.lineTo(178, 72);
-            ctx.lineTo(178, 165);
-            ctx.lineTo(150, 165);
-            ctx.closePath();
-            ctx.fill();
-
-            // អគារតូចឆ្វេង (មាស)
-            ctx.fillStyle = goldGrad;
-            ctx.beginPath();
-            ctx.moveTo(92, 165);
-            ctx.lineTo(92, 102);
-            ctx.lineTo(116, 86);
-            ctx.lineTo(116, 165);
-            ctx.closePath();
-            ctx.fill();
-
-            // អគារតូចស្តាំ (ប្រាក់)
-            ctx.fillStyle = silverGrad;
-            ctx.beginPath();
-            ctx.moveTo(184, 165);
-            ctx.lineTo(184, 86);
-            ctx.lineTo(208, 102);
-            ctx.lineTo(208, 165);
-            ctx.closePath();
-            ctx.fill();
-
-            // ស៊ុមឆកោនព័ទ្ធអគារ
-            ctx.strokeStyle = silverGrad;
-            ctx.lineWidth = 5;
-            ctx.beginPath();
-            ctx.moveTo(82, 110);
-            ctx.lineTo(82, 155);
-            ctx.lineTo(150, 182);
-            ctx.lineTo(218, 155);
-            ctx.lineTo(218, 110);
-            ctx.stroke();
-
-            // អក្សរ CRC
-            ctx.fillStyle = goldGrad;
-            ctx.font = '900 54px Arial Black, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('CRC', 150, 224);
-
-            // អក្សរ CONSTRUCTION
-            ctx.fillStyle = '#F5D76E';
-            ctx.font = 'bold 17px Arial, sans-serif';
-            ctx.fillText('CONSTRUCTION', 150, 248);
-
-            // ពេជ្រខាងក្រោម
-            ctx.fillStyle = '#FFFFFF';
-            ctx.beginPath();
-            ctx.moveTo(150, 260);
-            ctx.lineTo(158, 268);
-            ctx.lineTo(150, 276);
-            ctx.lineTo(142, 268);
-            ctx.closePath();
-            ctx.fill();
-
-            return canvas.toDataURL('image/png');
-        }
-
-        function initLogos() {
-            const embeddedPng = generateEmbeddedLogo();
-            const sLogo = document.getElementById('sidebar-logo');
-            const hLogo = document.getElementById('header-logo');
-
-            // ប្រើឡូហ្គោដែលមានស្រាប់ក្នុងកូដជាគោល (តែបើមានឯកសារ crc-logo.jpg ក្នុង GitHub វានឹងប្តូរទៅរូបនោះ)
-            sLogo.src = embeddedPng;
-            hLogo.src = embeddedPng;
-
-            const testImg = new Image();
-            testImg.onload = function() {
-                sLogo.src = 'crc-logo.jpg';
-                hLogo.src = 'crc-logo.jpg';
-            };
-            testImg.src = 'crc-logo.jpg';
-        }
-
         window.onload = function() {
-            initLogos();
             document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
             generateNextInvoiceNumber();
             updateOrderCount();
@@ -990,7 +846,7 @@
                 margin:       [8, 8, 8, 8],
                 filename:     `${invNum}_${customer}.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                html2canvas:  { scale: 2, useCORS: true, allowTaint: true, scrollY: 0 },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
