@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRC Construction - Invoice Management</title>
+    <!-- ភ្ជាប់បណ្ណាល័យ html2pdf សម្រាប់ទាញយកជាឯកសារ PDF ផ្ទាល់ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
             --primary-color: #0066cc;
@@ -74,6 +76,26 @@
             margin-bottom: 20px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .company-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .company-brand img {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #0066cc;
+        }
         .form-row {
             display: flex;
             gap: 15px;
@@ -127,6 +149,7 @@
         .btn-success { background-color: #28a745; }
         .btn-danger { background-color: #dc3545; padding: 6px 10px; }
         .btn-secondary { background-color: #6c757d; }
+        .btn-pdf { background-color: #d9534f; }
         .total-section {
             text-align: right;
             font-size: 18px;
@@ -134,14 +157,45 @@
             padding-top: 10px;
             border-top: 2px solid var(--border-color);
         }
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+        }
+        .signature-box {
+            width: 200px;
+            border-top: 1px solid #333;
+            padding-top: 8px;
+            font-size: 14px;
+        }
         .hidden { display: none; }
 
-        /* Print Styles */
+        /* ការកំណត់សម្រាប់ពេល Export PDF ឬ Print */
+        .pdf-mode {
+            border: none !important;
+            box-shadow: none !important;
+            padding: 10px !important;
+        }
+        .pdf-mode .no-print {
+            display: none !important;
+        }
+        .pdf-mode input, .pdf-mode select {
+            border: none !important;
+            background: transparent !important;
+            padding: 2px 0 !important;
+            appearance: none;
+            -webkit-appearance: none;
+            color: #000 !important;
+            font-weight: bold;
+        }
+
         @media print {
             .sidebar, .no-print { display: none !important; }
             .main-content { margin-left: 0; width: 100%; padding: 0; }
             .card { border: none; box-shadow: none; }
-            input, select { border: none; background: transparent; padding: 2px; }
+            input, select { border: none; background: transparent; padding: 2px; appearance: none; }
         }
     </style>
 </head>
@@ -165,11 +219,18 @@
     <div class="main-content">
         <!-- Create Invoice (Default Tab) -->
         <div id="create-invoice" class="tab-content">
-            <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0066cc; padding-bottom: 10px; margin-bottom: 20px;">
-                    <h2 style="margin: 0; color: #0066cc;">វិក្កយបត្រ / INVOICE</h2>
-                    <div>
-                        <strong>លេខវិក្កយបត្រ៖</strong> <span id="invoice-number-display">INV-001</span><br>
+            <div class="card" id="invoice-printable-area">
+                <div class="invoice-header">
+                    <div class="company-brand">
+                        <img src="425(7).png" alt="Logo" crossorigin="anonymous">
+                        <div>
+                            <h2 style="margin: 0; color: #0066cc;">CRC CONSTRUCTION</h2>
+                            <small style="color: #555;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ ដឹកជញ្ជូនដល់ការដ្ឋាន</small>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <h3 style="margin: 0 0 5px 0; color: #0066cc;">វិក្កយបត្រ / INVOICE</h3>
+                        <strong>លេខវិក្កយបត្រ៖</strong> <span id="invoice-number-display">INV-0001</span><br>
                         <strong>កាលបរិច្ឆេទ៖</strong> <span id="invoice-date-display"></span>
                     </div>
                 </div>
@@ -226,7 +287,7 @@
                         <thead>
                             <tr>
                                 <th style="width: 5%;">#</th>
-                                <th style="width: 42%;">បរិយាយមុខទំនិញ (ចុចជ្រើសរើស ឬវាយឈ្មោះស៊ីម៉ងត៍)</th>
+                                <th style="width: 42%;">បរិយាយមុខទំនិញ (Item Description)</th>
                                 <th style="width: 13%;">ឯកតា (Unit)</th>
                                 <th style="width: 12%;">ចំនួន (Qty)</th>
                                 <th style="width: 13%;">តម្លៃរាយ ($)</th>
@@ -247,8 +308,14 @@
                         សរុបទឹកប្រាក់ត្រូវទូទាត់ (Grand Total): <strong style="color: #0066cc; font-size: 22px;" id="grand-total">$0.00</strong>
                     </div>
 
-                    <div class="no-print" style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+                    <div class="signature-section">
+                        <div class="signature-box">ហត្ថលេខាអ្នកទិញ (Customer)</div>
+                        <div class="signature-box">ហត្ថលេខាអ្នកលក់ (CRC Construction)</div>
+                    </div>
+
+                    <div class="no-print" style="margin-top: 25px; display: flex; gap: 10px; justify-content: flex-end;">
                         <button type="button" class="btn-secondary" onclick="window.print()">បោះពុម្ព (Print)</button>
+                        <button type="button" class="btn-pdf" onclick="downloadPDF()">រក្សាទុកជា PDF (Save PDF)</button>
                         <button type="submit" class="btn-success">រក្សាទុកវិក្កយបត្រ (Save Invoice)</button>
                     </div>
                 </form>
@@ -361,6 +428,29 @@
             });
             document.getElementById('grand-total').innerText = '$' + grandTotal.toFixed(2);
             return grandTotal;
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('invoice-printable-area');
+            const invNum = document.getElementById('invoice-number-display').innerText;
+            const custName = document.getElementById('customer-name').value.trim() || 'Customer';
+            const filename = `${invNum}_${custName}.pdf`;
+
+            // បើកទម្រង់ PDF ស្អាត (លាក់ប៊ូតុង និងស៊ុមប្រអប់បញ្ចូលទិន្នន័យ)
+            element.classList.add('pdf-mode');
+
+            const opt = {
+                margin:       0.4,
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // ត្រឡប់មកទម្រង់ធម្មតាវិញក្រោយទាញយកចប់
+                element.classList.remove('pdf-mode');
+            });
         }
 
         function showTab(tabId, element) {
