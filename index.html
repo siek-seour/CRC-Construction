@@ -2,12 +2,13 @@
 <html lang="km">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CRC Construction - Invoice & CRM Management</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
             --primary-color: #0066cc;
+            --gold-color: #d4af37;
             --secondary-color: #f4f6f9;
             --text-color: #333;
             --border-color: #ddd;
@@ -20,6 +21,7 @@
             background-color: var(--secondary-color);
             color: var(--text-color);
         }
+        /* របារម៉ឺនុយសម្រាប់កុំព្យូទ័រ */
         .sidebar {
             width: 250px;
             background-color: var(--primary-color);
@@ -28,6 +30,7 @@
             padding: 20px;
             position: fixed;
             box-sizing: border-box;
+            z-index: 100;
         }
         .sidebar-brand {
             text-align: center;
@@ -35,22 +38,14 @@
             padding-bottom: 15px;
             margin-bottom: 15px;
         }
-        .sidebar-brand img {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #ffd700;
-            background-color: #000;
-            margin-bottom: 8px;
-        }
         .sidebar h2 {
-            margin: 0;
+            margin: 8px 0 0 0;
             font-size: 19px;
         }
         .sidebar ul {
             list-style: none;
             padding: 0;
+            margin: 0;
         }
         .sidebar li {
             padding: 12px 15px;
@@ -58,9 +53,10 @@
             border-radius: 5px;
             margin-bottom: 8px;
             transition: 0.2s;
+            font-size: 14px;
         }
         .sidebar li:hover, .sidebar li.active {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.25);
             font-weight: bold;
         }
         .main-content {
@@ -89,26 +85,26 @@
         .company-brand {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 14px;
             flex: 1.5;
         }
-        .logo-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .logo-wrapper {
+            width: 82px;
+            height: 82px;
             flex-shrink: 0;
-            align-items: center;
-        }
-        .company-brand img {
-            width: 72px;
-            height: 72px;
             border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary-color);
+            overflow: hidden;
+            border: 2px solid var(--gold-color);
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
         }
-        .company-brand img.gold-logo {
-            border-color: #d4af37;
-            background-color: #000;
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .company-info p {
             margin: 2px 0;
@@ -142,16 +138,22 @@
         }
         .form-group input, .form-group select {
             width: 100%;
-            padding: 8px;
+            padding: 9px;
             border: 1px solid var(--border-color);
             border-radius: 4px;
             box-sizing: border-box;
             font-family: inherit;
+            font-size: 14px;
+        }
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
         }
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
+            min-width: 600px;
         }
         th, td {
             border: 1px solid var(--border-color);
@@ -165,11 +167,12 @@
         }
         td input {
             width: 100%;
-            padding: 5px;
+            padding: 6px;
             border: 1px solid #eee;
             border-radius: 3px;
             box-sizing: border-box;
             font-family: inherit;
+            font-size: 14px;
         }
         .actions {
             margin-top: 20px;
@@ -186,12 +189,13 @@
             color: white;
             font-weight: bold;
             font-family: inherit;
+            font-size: 14px;
             transition: 0.2s;
         }
         button:hover { opacity: 0.9; }
         .btn-success { background-color: #28a745; }
         .btn-warning { background-color: #ffc107; color: #000; }
-        .btn-danger { background-color: #dc3545; padding: 5px 9px; }
+        .btn-danger { background-color: #dc3545; padding: 6px 10px; }
         .btn-secondary { background-color: #6c757d; }
         .btn-info { background-color: #17a2b8; }
 
@@ -207,8 +211,8 @@
             padding: 15px;
             border-radius: 6px;
         }
-        .stat-card h4 { margin: 0 0 5px 0; color: #555; font-size: 14px; }
-        .stat-card p { margin: 0; font-size: 22px; font-weight: bold; color: var(--primary-color); }
+        .stat-card h4 { margin: 0 0 5px 0; color: #555; font-size: 13.5px; }
+        .stat-card p { margin: 0; font-size: 20px; font-weight: bold; color: var(--primary-color); }
 
         .footer-section {
             display: flex;
@@ -224,9 +228,9 @@
             text-align: center;
         }
         .qr-code img {
-            width: 125px;
+            width: 120px;
             height: auto;
-            max-height: 155px;
+            max-height: 150px;
             object-fit: contain;
             border: 1px solid #ddd;
             border-radius: 6px;
@@ -241,11 +245,82 @@
         }
         .hidden { display: none; }
 
+        /* កែសម្រួលសម្រាប់អេក្រង់ទូរស័ព្ទដៃ (Mobile View) */
+        @media screen and (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 12px;
+            }
+            .sidebar-brand {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                padding-bottom: 10px;
+                margin-bottom: 10px;
+            }
+            .sidebar-brand .logo-wrapper {
+                width: 50px;
+                height: 50px;
+                margin: 0;
+            }
+            .sidebar h2 {
+                margin: 0;
+                font-size: 18px;
+            }
+            .sidebar ul {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+            }
+            .sidebar li {
+                flex: 1;
+                text-align: center;
+                padding: 8px 6px;
+                margin-bottom: 0;
+                font-size: 12.5px;
+                white-space: nowrap;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 10px;
+            }
+            .invoice-box {
+                padding: 15px;
+            }
+            .invoice-header {
+                flex-direction: column;
+            }
+            .invoice-meta {
+                text-align: left;
+                width: 100%;
+                border-top: 1px dashed #ddd;
+                padding-top: 10px;
+            }
+            .form-row, .crm-summary {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .actions button {
+                flex: 1 1 45%;
+                text-align: center;
+            }
+        }
+
+        /* ទម្រង់ពេល Print ឬទាញយក PDF */
         @media print {
             .sidebar, .actions, .no-print { display: none !important; }
             .main-content { margin-left: 0; width: 100%; padding: 0; }
             .invoice-box { box-shadow: none; padding: 10px; max-width: 100%; }
             td input { border: none; }
+            .table-responsive { overflow: visible; }
+            table { min-width: 100%; }
         }
     </style>
 </head>
@@ -253,13 +328,42 @@
 
     <div class="sidebar">
         <div class="sidebar-brand">
-            <img id="sidebar-gold-logo" src="425(6).jpg" alt="CRC Gold Logo" onerror="this.src='logo.png'; this.onerror=function(){this.style.display='none';};">
+            <div class="logo-wrapper">
+                <!-- បង្ហាញរូប logo.jpg បើមាន បើអត់ទេបង្ហាញឡូហ្គោមាស SVG ស្វ័យប្រវត្តិ -->
+                <img src="logo.jpg" alt="CRC" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <svg style="display:none; width:100%; height:100%;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF2A6"/>
+                            <stop offset="40%" stop-color="#D4AF37"/>
+                            <stop offset="80%" stop-color="#AA7C11"/>
+                            <stop offset="100%" stop-color="#F5D76E"/>
+                        </linearGradient>
+                        <linearGradient id="silverGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="50%" stop-color="#C0C0C0"/>
+                            <stop offset="100%" stop-color="#7F8C8D"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="96" fill="#111111" stroke="url(#goldGrad1)" stroke-width="6"/>
+                    <circle cx="100" cy="100" r="84" fill="none" stroke="url(#goldGrad1)" stroke-width="2" stroke-dasharray="6,3"/>
+                    <!-- អគារកណ្តាល -->
+                    <polygon points="82,115 82,55 100,40 100,115" fill="url(#silverGrad1)"/>
+                    <polygon points="100,40 118,55 118,115 100,115" fill="url(#goldGrad1)"/>
+                    <polygon points="62,115 62,75 78,65 78,115" fill="url(#goldGrad1)"/>
+                    <polygon points="122,115 122,65 138,75 138,115" fill="url(#silverGrad1)"/>
+                    <!-- អក្សរ CRC CONSTRUCTION -->
+                    <text x="100" y="146" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="url(#goldGrad1)" text-anchor="middle" letter-spacing="2">CRC</text>
+                    <text x="100" y="164" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#F5D76E" text-anchor="middle" letter-spacing="1.5">CONSTRUCTION</text>
+                    <polygon points="100,173 105,179 100,185 95,179" fill="#FFFFFF"/>
+                </svg>
+            </div>
             <h2>CRC Construction</h2>
         </div>
         <ul>
-            <li id="menu-new" class="active" onclick="showSection('new-invoice')">📝 បង្កើតវិក្កយបត្រថ្មី</li>
+            <li id="menu-new" class="active" onclick="showSection('new-invoice')">📝 បង្កើតវិក្កយបត្រ</li>
             <li id="menu-list" onclick="showSection('order-list')">📋 បញ្ជីវិក្កយបត្រ (<span id="order-count">0</span>)</li>
-            <li id="menu-crm" onclick="showSection('crm-report')">👥 របាយការណ៍អតិថិជន (CRM)</li>
+            <li id="menu-crm" onclick="showSection('crm-report')">👥 អតិថិជន (CRM)</li>
         </ul>
     </div>
 
@@ -268,9 +372,32 @@
         <div id="new-invoice" class="invoice-box">
             <div class="invoice-header">
                 <div class="company-brand">
-                    <div class="logo-group">
-                        <img id="header-logo-1" src="logo.png" alt="CRC Logo" onerror="this.style.display='none'">
-                        <img id="header-logo-2" src="425(6).jpg" class="gold-logo" alt="CRC Gold Logo" onerror="this.style.display='none'">
+                    <div class="logo-wrapper">
+                        <img src="logo.jpg" alt="CRC" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg style="display:none; width:100%; height:100%;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF2A6"/>
+                                    <stop offset="40%" stop-color="#D4AF37"/>
+                                    <stop offset="80%" stop-color="#AA7C11"/>
+                                    <stop offset="100%" stop-color="#F5D76E"/>
+                                </linearGradient>
+                                <linearGradient id="silverGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="50%" stop-color="#C0C0C0"/>
+                                    <stop offset="100%" stop-color="#7F8C8D"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="96" fill="#111111" stroke="url(#goldGrad2)" stroke-width="6"/>
+                            <circle cx="100" cy="100" r="84" fill="none" stroke="url(#goldGrad2)" stroke-width="2" stroke-dasharray="6,3"/>
+                            <polygon points="82,115 82,55 100,40 100,115" fill="url(#silverGrad2)"/>
+                            <polygon points="100,40 118,55 118,115 100,115" fill="url(#goldGrad2)"/>
+                            <polygon points="62,115 62,75 78,65 78,115" fill="url(#goldGrad2)"/>
+                            <polygon points="122,115 122,65 138,75 138,115" fill="url(#silverGrad2)"/>
+                            <text x="100" y="146" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="url(#goldGrad2)" text-anchor="middle" letter-spacing="2">CRC</text>
+                            <text x="100" y="164" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#F5D76E" text-anchor="middle" letter-spacing="1.5">CONSTRUCTION</text>
+                            <polygon points="100,173 105,179 100,185 95,179" fill="#FFFFFF"/>
+                        </svg>
                     </div>
                     <div class="company-info">
                         <h2 style="margin:0 0 4px 0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
@@ -283,7 +410,7 @@
                 <div class="invoice-meta">
                     <h3 style="margin:0; color:var(--primary-color);">វិក្កយបត្រ / INVOICE</h3>
                     <p style="margin:5px 0;">លេខវិក្កយបត្រ: <strong id="inv-number">INV-2026-001</strong></p>
-                    <p style="margin:5px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold; text-align:right;"></p>
+                    <p style="margin:5px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold;"></p>
                 </div>
             </div>
 
@@ -295,7 +422,7 @@
                 </div>
                 <div class="form-group">
                     <label>លេខទូរស័ព្ទ (Phone Number):</label>
-                    <input type="text" id="phone" placeholder="012 345 678">
+                    <input type="tel" id="phone" placeholder="012 345 678">
                 </div>
             </div>
             <div class="form-group" style="margin-top: -5px;">
@@ -303,30 +430,32 @@
                 <input type="text" id="address" placeholder="បញ្ចូលអាសយដ្ឋានការដ្ឋាន ឬដេប៉ូ">
             </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 38%;">បរិយាយមុខទំនិញ (Item Description)</th>
-                        <th style="width: 14%;">ឯកតា (Unit)</th>
-                        <th style="width: 12%;">ចំនួន (Qty)</th>
-                        <th style="width: 14%;">តម្លៃ ($)</th>
-                        <th style="width: 14%;">សរុប ($)</th>
-                        <th class="no-print" style="width: 8%; text-align:center;">លុប</th>
-                    </tr>
-                </thead>
-                <tbody id="invoice-items">
-                    <tr>
-                        <td>
-                            <input type="text" list="cement-steel-list" class="item-desc" placeholder="ជ្រើសរើស ឬវាយឈ្មោះទំនិញ...">
-                        </td>
-                        <td><input type="text" class="item-unit" value="តោន / ដើម"></td>
-                        <td><input type="number" class="item-qty" value="1" min="0" step="any" oninput="calculateTotal()"></td>
-                        <td><input type="number" class="item-price" value="0" min="0" step="any" oninput="calculateTotal()"></td>
-                        <td class="item-total" style="font-weight:bold;">$0.00</td>
-                        <td class="no-print" style="text-align:center;"><button class="btn-danger" onclick="removeItem(this)">X</button></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 38%;">បរិយាយមុខទំនិញ (Item Description)</th>
+                            <th style="width: 14%;">ឯកតា (Unit)</th>
+                            <th style="width: 12%;">ចំនួន (Qty)</th>
+                            <th style="width: 14%;">តម្លៃ ($)</th>
+                            <th style="width: 14%;">សរុប ($)</th>
+                            <th class="no-print" style="width: 8%; text-align:center;">លុប</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items">
+                        <tr>
+                            <td>
+                                <input type="text" list="cement-steel-list" class="item-desc" placeholder="ជ្រើសរើស ឬវាយឈ្មោះទំនិញ...">
+                            </td>
+                            <td><input type="text" class="item-unit" value="តោន / ដើម"></td>
+                            <td><input type="number" class="item-qty" value="1" min="0" step="any" oninput="calculateTotal()"></td>
+                            <td><input type="number" class="item-price" value="0" min="0" step="any" oninput="calculateTotal()"></td>
+                            <td class="item-total" style="font-weight:bold;">$0.00</td>
+                            <td class="no-print" style="text-align:center;"><button class="btn-danger" onclick="removeItem(this)">X</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <!-- បញ្ជីមុខទំនិញស៊ីម៉ងត៍ទាំង ៥ ក្រុមហ៊ុន និងដែក -->
             <datalist id="cement-steel-list">
@@ -373,40 +502,37 @@
                 <button class="btn-secondary" onclick="resetForm()">📄 វិក្កយបត្រថ្មី (Clear)</button>
                 <button onclick="window.print()">🖨️ បោះពុម្ព (Print)</button>
                 <button class="btn-warning" onclick="downloadPDF()">📥 ទាញយក PDF</button>
-                <!-- ប៊ូតុងជ្រើសរើសរូបភាពឡូហ្គោ ឬ QR បើមិនទាន់លោតលើអេក្រង់ -->
-                <label style="background:#6f42c1; color:white; padding:10px 14px; border-radius:5px; cursor:pointer; font-weight:bold; font-size:13.5px;">
-                    🖼️ បញ្ចូលឡូហ្គោមាស
-                    <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomLogo(event, 'gold')">
-                </label>
             </div>
         </div>
 
         <!-- ផ្នែកបញ្ជីវិក្កយបត្រទាំងអស់ -->
         <div id="order-list" class="invoice-box hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                 <h2 style="margin:0; color:var(--primary-color);">📋 បញ្ជីវិក្កយបត្រទាំងអស់</h2>
                 <input type="text" id="search-order" onkeyup="loadOrders()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខវិក្កយបត្រ..." style="padding:8px; width:250px; border:1px solid #ccc; border-radius:4px;">
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>លេខវិក្កយបត្រ</th>
-                        <th>កាលបរិច្ឆេទ</th>
-                        <th>អតិថិជន</th>
-                        <th>លេខទូរស័ព្ទ</th>
-                        <th>សរុបទឹកប្រាក់</th>
-                        <th>សកម្មភាព</th>
-                    </tr>
-                </thead>
-                <tbody id="order-table-body"></tbody>
-            </table>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>លេខវិក្កយបត្រ</th>
+                            <th>កាលបរិច្ឆេទ</th>
+                            <th>អតិថិជន</th>
+                            <th>លេខទូរស័ព្ទ</th>
+                            <th>សរុបទឹកប្រាក់</th>
+                            <th>សកម្មភាព</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-table-body"></tbody>
+                </table>
+            </div>
         </div>
 
         <!-- ផ្នែករបាយការណ៍អតិថិជន (CRM) -->
         <div id="crm-report" class="invoice-box hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                 <h2 style="margin:0; color:var(--primary-color);">👥 របាយការណ៍អតិថិជន (CRM)</h2>
-                <input type="text" id="search-crm" onkeyup="loadCRM()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទអតិថិជន..." style="padding:8px; width:260px; border:1px solid #ccc; border-radius:4px;">
+                <input type="text" id="search-crm" onkeyup="loadCRM()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទអតិថិជន..." style="padding:8px; width:250px; border:1px solid #ccc; border-radius:4px;">
             </div>
 
             <div class="crm-summary">
@@ -424,21 +550,23 @@
                 </div>
             </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>ល.រ</th>
-                        <th>ឈ្មោះអតិថិជន</th>
-                        <th>លេខទូរស័ព្ទ</th>
-                        <th>ទីតាំងដឹកជញ្ជូន</th>
-                        <th>ចំនួនដងទិញ</th>
-                        <th>ទិញចុងក្រោយ</th>
-                        <th>ទឹកប្រាក់សរុប ($)</th>
-                        <th>សកម្មភាព</th>
-                    </tr>
-                </thead>
-                <tbody id="crm-table-body"></tbody>
-            </table>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ល.រ</th>
+                            <th>ឈ្មោះអតិថិជន</th>
+                            <th>លេខទូរស័ព្ទ</th>
+                            <th>ទីតាំងដឹកជញ្ជូន</th>
+                            <th>ចំនួនដងទិញ</th>
+                            <th>ទិញចុងក្រោយ</th>
+                            <th>ទឹកប្រាក់សរុប ($)</th>
+                            <th>សកម្មភាព</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crm-table-body"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
@@ -450,36 +578,7 @@
             generateNextInvoiceNumber();
             updateOrderCount();
             populateCustomerDatalist();
-            loadSavedLogos();
         };
-
-        // រក្សាទុក និងទាញយកឡូហ្គោដែលបានបញ្ចូលផ្ទាល់
-        function uploadCustomLogo(event, type) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const base64 = e.target.result;
-                localStorage.setItem('crc_gold_logo', base64);
-                applyGoldLogo(base64);
-                alert('✅ បានដាក់ឡូហ្គោជោគជ័យ!');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function applyGoldLogo(src) {
-            const img1 = document.getElementById('sidebar-gold-logo');
-            const img2 = document.getElementById('header-logo-2');
-            if (img1) { img1.src = src; img1.style.display = 'inline-block'; }
-            if (img2) { img2.src = src; img2.style.display = 'inline-block'; }
-        }
-
-        function loadSavedLogos() {
-            const savedGold = localStorage.getItem('crc_gold_logo');
-            if (savedGold) {
-                applyGoldLogo(savedGold);
-            }
-        }
 
         function getOrders() {
             const data = localStorage.getItem(STORAGE_KEY);
