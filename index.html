@@ -68,12 +68,8 @@
         
         <header class="lg:hidden bg-crcBlue-900 text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-30">
             <div class="flex items-center gap-3">
-                <!-- EMBEDDED SVG LOGO -->
                 <div class="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shadow">
-                    <svg viewBox="0 0 100 100" class="w-full h-full">
-                        <rect width="100" height="100" rx="15" fill="#f97316"/>
-                        <text x="50" y="68" font-family="Arial, sans-serif" font-weight="bold" font-size="46" fill="#1e3a8a" text-anchor="middle">C</text>
-                    </svg>
+                    <img src="logo.png" alt="CRC Logo" class="w-full h-full object-contain">
                 </div>
                 <div>
                     <h1 class="font-bold text-base leading-tight">ស៊ីអរស៊ី ផ្គត់ផ្គង់សម្ភារៈសំណង់</h1>
@@ -90,12 +86,8 @@
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-crcBlue-950 text-white transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-200 ease-in-out flex flex-col justify-between shadow-xl">
             <div>
                 <div class="p-6 border-b border-blue-900/60 flex items-center gap-3.5">
-                    <!-- EMBEDDED SVG LOGO -->
                     <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shadow shrink-0">
-                        <svg viewBox="0 0 100 100" class="w-full h-full">
-                            <rect width="100" height="100" rx="20" fill="#f97316"/>
-                            <text x="50" y="68" font-family="Arial, sans-serif" font-weight="bold" font-size="46" fill="#1e3a8a" text-anchor="middle">C</text>
-                        </svg>
+                        <img src="logo.png" alt="CRC Logo" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <h1 class="font-bold text-base leading-snug text-white">SSV Service</h1>
@@ -148,7 +140,6 @@
 
         <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
 
-            <!-- TAB 1: DASHBOARD -->
             <section id="tab-dashboard" class="tab-content space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-xs border border-slate-200/80">
                     <div>
@@ -229,7 +220,6 @@
                 </div>
             </section>
 
-            <!-- TAB 2: CREATE INVOICE FORM (FREE TEXT INPUT) -->
             <section id="tab-create-invoice" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
@@ -274,7 +264,6 @@
                         </div>
                     </div>
 
-                    <!-- BILL TO: FREE TEXT INPUTS -->
                     <div class="p-6 sm:p-8 bg-slate-50/70 border-b border-slate-200 space-y-4">
                         <h4 class="font-bold text-crcBlue-900 text-base flex items-center gap-2">
                             <span class="w-2 h-6 bg-crcOrange-500 rounded-full inline-block"></span>
@@ -301,7 +290,6 @@
                         </div>
                     </div>
 
-                    <!-- DYNAMIC LINE ITEMS TABLE (FREE TEXT DESCRIPTION) -->
                     <div class="p-6 sm:p-8 space-y-4">
                         <div class="flex items-center justify-between">
                             <h4 class="font-bold text-crcBlue-900 text-base">បញ្ជីមុខទំនិញ (Order Items - វាយបញ្ចូលដោយសេរី)</h4>
@@ -326,7 +314,6 @@
                             </table>
                         </div>
 
-                        <!-- Payment Terms & Totals -->
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 items-start">
                             <div class="lg:col-span-7 bg-blue-50/70 border border-blue-200/80 rounded-2xl p-5 space-y-3">
                                 <h5 class="font-bold text-crcBlue-900 text-sm flex items-center gap-2">
@@ -385,7 +372,6 @@
                 </form>
             </section>
 
-            <!-- TAB 3: ORDERS -->
             <section id="tab-orders" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-xs border border-slate-200/80">
                     <div>
@@ -431,7 +417,6 @@
                 </div>
             </section>
 
-            <!-- TAB 4: CUSTOMERS CRM -->
             <section id="tab-customers" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-xs border border-slate-200/80">
                     <div>
@@ -468,7 +453,6 @@
         </main>
     </div>
 
-    <!-- PRINTABLE INVOICE MODAL -->
     <div id="invoice-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden my-auto">
             <div class="no-print bg-slate-100 px-6 py-3.5 border-b border-slate-200 flex items-center justify-between">
@@ -487,12 +471,8 @@
                 <div class="flex flex-col sm:flex-row justify-between items-start border-b-2 border-crcBlue-900 pb-6 gap-4">
                     <div>
                         <div class="flex items-center gap-3">
-                            <!-- EMBEDDED SVG LOGO -->
                             <div class="w-14 h-14 rounded-xl bg-white p-1.5 flex items-center justify-center shadow">
-                                <svg viewBox="0 0 100 100" class="w-full h-full">
-                                    <rect width="100" height="100" rx="20" fill="#f97316"/>
-                                    <text x="50" y="68" font-family="Arial, sans-serif" font-weight="bold" font-size="46" fill="#1e3a8a" text-anchor="middle">C</text>
-                                </svg>
+                                <img src="logo.png" alt="CRC Logo" class="w-full h-full object-contain">
                             </div>
                             <div>
                                 <h2 class="text-xl font-bold text-crcBlue-900">ស៊ីអរស៊ី ផ្គត់ផ្គង់សម្ភារៈសំណង់</h2>
@@ -582,7 +562,6 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT -->
     <script>
         (function() {
             let orders = [];
