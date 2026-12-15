@@ -165,7 +165,7 @@
             padding: 32px;
             border-radius: 12px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-            max-width: 1140px;
+            max-width: 1160px;
             margin: 0 auto 25px auto;
             border: 1px solid #e2e8f0;
         }
@@ -288,7 +288,7 @@
 
         .form-group {
             flex: 1;
-            min-width: 185px;
+            min-width: 175px;
         }
 
         .form-group label {
@@ -323,6 +323,21 @@
             border-color: var(--gold-accent) !important;
             font-weight: 700;
             color: #78350f;
+        }
+
+        .purchase-count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 9px 12px;
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            color: #0369a1;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 14px;
+            height: 41px;
         }
 
         /* ================= INVOICE TABLE ================= */
@@ -697,6 +712,28 @@
             display: inline-block;
         }
 
+        .type-badge {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .count-pill {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
         .search-bar {
             display: flex;
             justify-content: space-between;
@@ -849,13 +886,15 @@
                 background: #fff !important;
                 border: 1px solid #cbd5e1 !important;
             }
-            input, select, textarea, .salesperson-input {
+            input, select, textarea, .salesperson-input, .purchase-count-badge {
                 border: none !important;
                 background: transparent !important;
                 appearance: none;
                 -webkit-appearance: none;
                 padding: 0 !important;
                 color: #000 !important;
+                justify-content: flex-start;
+                height: auto;
             }
         }
 
@@ -1017,18 +1056,31 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label>👤 បុគ្គលិកអ្នកលក់ (Sales Rep)៖ *</label>
-                        <input type="text" id="salesperson-name" class="salesperson-input" list="staff-datalist" placeholder="ជ្រើសរើស ឬវាយឈ្មោះបុគ្គលិកលក់..." oninput="syncSellerSignature()">
+                        <input type="text" id="salesperson-name" class="salesperson-input" list="staff-datalist" placeholder="ជ្រើសរើស ឬវាយឈ្មោះបុគ្គលិក..." oninput="syncSellerSignature()">
                     </div>
                     <div class="form-group">
                         <label>🏢 ឈ្មោះអតិថិជន / ដេប៉ូ៖ *</label>
-                        <input type="text" id="cust-name" list="customer-history-list" placeholder="បញ្ចូលឈ្មោះអតិថិជន..." onchange="autoFillCustomer()">
+                        <input type="text" id="cust-name" list="customer-history-list" placeholder="បញ្ចូលឈ្មោះអតិថិជន..." oninput="updatePurchaseCountBadge()" onchange="autoFillCustomer()">
                     </div>
+                    <div class="form-group">
+                        <label>🏷️ ប្រភេទអតិថិជន៖</label>
+                        <select id="cust-type">
+                            <option value="ដេប៉ូលក់សម្ភារៈសំណង់">🏪 ដេប៉ូលក់សម្ភារៈសំណង់</option>
+                            <option value="អ្នកម៉ៅការសំណង់">👷 អ្នកម៉ៅការសំណង់</option>
+                            <option value="អ្នកសាងសង់ / ម្ចាស់ការដ្ឋាន">🏗️ អ្នកសាងសង់ / ម្ចាស់ការដ្ឋាន</option>
+                            <option value="អតិថិជនទូទៅ">🏠 អតិថិជនទូទៅ</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="max-width: 155px;">
+                        <label>🔄 ចំនួនទិញលើកទី៖</label>
+                        <div class="purchase-count-badge" id="purchase-count-display">លើកទី ១</div>
+                    </div>
+                </div>
+                <div class="form-row">
                     <div class="form-group">
                         <label>📞 លេខទូរស័ព្ទអតិថិជន៖</label>
                         <input type="text" id="cust-phone" placeholder="012 xxx xxx">
                     </div>
-                </div>
-                <div class="form-row">
                     <div class="form-group" style="flex: 2;">
                         <label>📍 ទីតាំងដឹកជញ្ជូន / ខេត្ត៖</label>
                         <input type="text" id="cust-address" placeholder="ខេត្ត/ក្រុង ឬ ទីតាំងការដ្ឋាន...">
@@ -1129,7 +1181,7 @@
                 <button class="btn btn-gold" onclick="window.print()">🖨️ បោះពុម្ព (Print)</button>
                 <button class="btn btn-green" onclick="downloadPDF()">📄 ទាញយក PDF</button>
                 <button class="btn btn-telegram" onclick="copyTelegramText()">📋 ចម្លងសារ Telegram</button>
-                <button class="btn btn-blue" id="btn-save" onclick="saveInv()">💾 រក្សាទុក & ផ្ញើ Telegram</button>
+                <button class="btn btn-blue" id="btn-save" onclick="saveInv()">💾 រក្សាទុក & ផ្ញើ Google Sheets</button>
             </div>
         </div>
     </div>
@@ -1140,6 +1192,13 @@
             <h2 style="margin: 0; color: var(--primary-blue);">📋 បញ្ជីវិក្កយបត្រទាំងអស់</h2>
             <div class="search-controls">
                 <input type="text" id="search-order" placeholder="🔍 ស្វែងរកអតិថិជន, លេខវិក្កយបត្រ, អ្នកលក់..." oninput="renderOrders()">
+                <select id="filter-type" onchange="renderOrders()">
+                    <option value="ALL">🏷️ ប្រភេទអតិថិជនទាំងអស់</option>
+                    <option value="ដេប៉ូលក់សម្ភារៈសំណង់">ដេប៉ូលក់សម្ភារៈសំណង់</option>
+                    <option value="អ្នកម៉ៅការសំណង់">អ្នកម៉ៅការសំណង់</option>
+                    <option value="អ្នកសាងសង់ / ម្ចាស់ការដ្ឋាន">អ្នកសាងសង់ / ម្ចាស់ការដ្ឋាន</option>
+                    <option value="អតិថិជនទូទៅ">អតិថិជនទូទៅ</option>
+                </select>
                 <select id="filter-staff" onchange="renderOrders()">
                     <option value="ALL">👤 បុគ្គលិកលក់ទាំងអស់</option>
                 </select>
@@ -1159,7 +1218,8 @@
                         <th>កាលបរិច្ឆេទ</th>
                         <th>លេខវិក្កយបត្រ</th>
                         <th>បុគ្គលិកលក់</th>
-                        <th>អតិថិជន</th>
+                        <th>អតិថិជន & ប្រភេទ</th>
+                        <th class="text-center">ទិញលើកទី</th>
                         <th>មុខទំនិញ</th>
                         <th class="text-center">ស្ថានភាព</th>
                         <th class="text-right">នៅខ្វះ/សរុប ($)</th>
@@ -1249,12 +1309,13 @@
             <table>
                 <thead>
                     <tr>
-                        <th style="width: 6%;" class="text-center">ល.រ</th>
+                        <th style="width: 5%;" class="text-center">ល.រ</th>
                         <th>ឈ្មោះអតិថិជន</th>
+                        <th>ប្រភេទអតិថិជន</th>
                         <th>លេខទូរស័ព្ទ</th>
                         <th>ទីតាំង</th>
-                        <th class="text-center">ចំនួនដងទិញ</th>
-                        <th class="text-right">ស៊ីម៉ង់ត៍សរុប (តោន)</th>
+                        <th class="text-center">ទិញសរុប</th>
+                        <th class="text-right">ស៊ីម៉ង់ត៍ (តោន)</th>
                         <th class="text-right">ប្រាក់នៅខ្វះ ($)</th>
                         <th class="text-right">ទឹកប្រាក់ទិញសរុប ($)</th>
                     </tr>
@@ -1268,7 +1329,7 @@
     <div id="tab-settings" class="card-container hidden">
         <h2 style="margin-top: 0; color: var(--primary-blue);">⚙️ កំណត់បញ្ជីបុគ្គលិក លេខទូរស័ព្ទ រូបភាព និងការតភ្ជាប់</h2>
         <p style="font-size: 13.5px; color: var(--text-muted);">
-            គ្រប់គ្រងបញ្ជីឈ្មោះបុគ្គលិកលក់ លេខទូរស័ព្ទក្រុមហ៊ុនទាំង ៤ ខ្សែ រូបភាព Logo/KHQR និងការភ្ជាប់ Telegram នៅទីនេះ។
+            គ្រប់គ្រងបញ្ជីឈ្មោះបុគ្គលិកលក់ លេខទូរស័ព្ទក្រុមហ៊ុនទាំង ៤ ខ្សែ រូបភាព Logo/KHQR និងការភ្ជាប់ Google Sheets / Telegram នៅទីនេះ។
         </p>
 
         <div class="settings-grid">
@@ -1315,8 +1376,8 @@
             <div class="settings-card">
                 <h3>✈️ ការតភ្ជាប់ Google Sheets & Telegram</h3>
                 <div class="form-group" style="margin-bottom: 12px;">
-                    <label>Google Apps Script Web App URL៖</label>
-                    <input type="text" id="cfg-script-url" placeholder="https://script.google.com/macros/s/.../exec">
+                    <label>Google Apps Script Web App URL (ភ្ជាប់រួចស្រេច)៖</label>
+                    <input type="text" id="cfg-script-url" value="https://script.google.com/macros/s/AKfycbwZmyLLolvUFHkMbyBlX96JX0vpmRVn2zHPAMH9dimkDbT4XZ1J9JB3KqFnWDCWn5wZ/exec">
                 </div>
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label>Telegram Bot Token (បើចង់ផ្ញើផ្ទាល់ពី Web)៖</label>
@@ -1384,6 +1445,9 @@
     const LOGO_KEY = 'crc_custom_logo';
     const QR_KEY = 'crc_custom_qr';
 
+    // Default Google Apps Script Web App URL (Connected)
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZmyLLolvUFHkMbyBlX96JX0vpmRVn2zHPAMH9dimkDbT4XZ1J9JB3KqFnWDCWn5wZ/exec";
+
     const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png";
     const GITHUB_QR_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg";
 
@@ -1409,6 +1473,8 @@
         </svg>
     `);
 
+    let isEditingExistingId = null;
+
     window.onload = function() {
         document.getElementById('inv-date').valueAsDate = new Date();
         loadCustomImages();
@@ -1427,7 +1493,7 @@
         setTimeout(() => { t.className = t.className.replace("show", ""); }, 3000);
     }
 
-    // ================= IMAGE HANDLING (GITHUB & CUSTOM UPLOAD) =================
+    // ================= IMAGE HANDLING =================
     function handleImgError(imgEl, type) {
         if (imgEl.dataset.retried !== "true") {
             imgEl.dataset.retried = "true";
@@ -1503,7 +1569,11 @@
 
     // ================= SETTINGS, STAFF LIST & PHONES =================
     function getSettings() {
-        return JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+        const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+        if (!cfg.scriptUrl) {
+            cfg.scriptUrl = DEFAULT_SCRIPT_URL;
+        }
+        return cfg;
     }
 
     function getStaffList() {
@@ -1527,7 +1597,6 @@
             </span>
         `).join('');
 
-        // Update filter dropdown in Orders tab
         const db = getDB();
         const allStaffNames = [...new Set([...staffList, ...db.map(o => o.seller).filter(Boolean)])];
         const filterSel = document.getElementById('filter-staff');
@@ -1570,7 +1639,7 @@
 
     function loadSettings() {
         const cfg = getSettings();
-        if (cfg.scriptUrl) document.getElementById('cfg-script-url').value = cfg.scriptUrl;
+        document.getElementById('cfg-script-url').value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
         if (cfg.tgToken) document.getElementById('cfg-tg-token').value = cfg.tgToken;
         if (cfg.tgChatId) document.getElementById('cfg-tg-chatid').value = cfg.tgChatId;
 
@@ -1607,14 +1676,14 @@
 
     function saveSettings() {
         const cfg = getSettings();
-        cfg.scriptUrl = document.getElementById('cfg-script-url').value.trim();
+        cfg.scriptUrl = document.getElementById('cfg-script-url').value.trim() || DEFAULT_SCRIPT_URL;
         cfg.tgToken = document.getElementById('cfg-tg-token').value.trim();
         cfg.tgChatId = document.getElementById('cfg-tg-chatid').value.trim();
         localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
         showToast("✅ បានរក្សាទុកការកំណត់តភ្ជាប់ជោគជ័យ!");
     }
 
-    // ================= DATABASE HELPERS =================
+    // ================= DATABASE & CUSTOMER PURCHASE COUNT =================
     function getDB() {
         return JSON.parse(localStorage.getItem(DB_KEY) || '[]');
     }
@@ -1627,6 +1696,7 @@
     }
 
     function generateInvNo() {
+        isEditingExistingId = null;
         const db = getDB();
         const year = new Date().getFullYear();
         let maxNum = db.length;
@@ -1647,14 +1717,35 @@
         dl.innerHTML = uniqueNames.map(name => `<option value="${name}">`).join('');
     }
 
+    function getCustomerPurchaseCount(custName) {
+        const name = (custName || '').trim().toLowerCase();
+        if (!name) return 1;
+        const db = getDB();
+        const currentInvId = document.getElementById('inv-no').innerText;
+        
+        const pastOrders = db.filter(o => 
+            o.customer.trim().toLowerCase() === name && o.id !== currentInvId
+        );
+        return pastOrders.length + 1;
+    }
+
+    function updatePurchaseCountBadge() {
+        const name = document.getElementById('cust-name').value;
+        const count = getCustomerPurchaseCount(name);
+        document.getElementById('purchase-count-display').innerText = `លើកទី ${count}`;
+    }
+
     function autoFillCustomer() {
         const name = document.getElementById('cust-name').value.trim();
+        updatePurchaseCountBadge();
         if (!name) return;
+
         const db = getDB();
         const match = [...db].reverse().find(o => o.customer.toLowerCase() === name.toLowerCase());
         if (match) {
             if (!document.getElementById('cust-phone').value) document.getElementById('cust-phone').value = match.phone || '';
             if (!document.getElementById('cust-address').value) document.getElementById('cust-address').value = match.address || '';
+            if (match.customerType) document.getElementById('cust-type').value = match.customerType;
         }
     }
 
@@ -1780,7 +1871,8 @@
         msg += `☎️ *ទូរស័ព្ទក្រុមហ៊ុន៖* ${companyPhones}\n`;
         if (data.factory) msg += `🏭 *រោងចក្រ/ប្រភព៖* ${data.factory}\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `🏢 *អតិថិជន៖* ${data.customer}\n`;
+        msg += `🏢 *អតិថិជន៖* ${data.customer} *(ទិញលើកទី ${data.purchaseCount})*\n`;
+        msg += `🏷️ *ប្រភេទអតិថិជន៖* ${data.customerType}\n`;
         if (data.phone) msg += `📞 *ទូរស័ព្ទអតិថិជន៖* ${data.phone}\n`;
         if (data.address) msg += `📍 *ទីតាំង៖* ${data.address}\n`;
         msg += `💳 *ស្ថានភាព៖* ${data.payStatus}\n`;
@@ -1841,17 +1933,22 @@
         }
 
         const totals = calc();
+        const purchaseCount = getCustomerPurchaseCount(custName);
+
         return {
             id: document.getElementById('inv-no').innerText,
             date: document.getElementById('inv-date').value,
             factory: document.getElementById('inv-factory').value.trim(),
             seller: sellerName || 'មិនបានបញ្ជាក់',
             customer: custName || 'អតិថិជនទូទៅ',
+            customerType: document.getElementById('cust-type').value,
+            purchaseCount: purchaseCount,
             phone: document.getElementById('cust-phone').value.trim(),
             address: document.getElementById('cust-address').value.trim(),
             payStatus: document.getElementById('pay-status').value,
             note: document.getElementById('inv-note').value.trim(),
             items: items,
+            itemsSummary: items.map(i => `${i.desc} (${i.qty} ${i.unit})`).join(', '),
             subTotal: totals.subTotal,
             discount: totals.discount,
             netTotal: totals.netTotal,
@@ -1861,7 +1958,7 @@
         };
     }
 
-    // ================= SAVE & SEND TO TELEGRAM / GOOGLE SHEETS =================
+    // ================= SAVE & SEND TO GOOGLE SHEETS / TELEGRAM =================
     async function saveInv() {
         const data = collectInvoiceData(true);
         if (!data) return;
@@ -1883,6 +1980,7 @@
             db.push(data);
         }
         saveDB(db);
+        updatePurchaseCountBadge();
         renderOrders();
         renderCRM();
 
@@ -1890,17 +1988,16 @@
         btn.disabled = true;
         btn.innerText = "⏳ កំពុងរក្សាទុក & ផ្ញើ...";
 
-        let sentRemote = false;
+        const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
 
         try {
-            if (cfg.scriptUrl) {
-                await fetch(cfg.scriptUrl, {
+            if (scriptUrl) {
+                await fetch(scriptUrl, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(data)
                 });
-                sentRemote = true;
             }
 
             if (cfg.tgToken && cfg.tgChatId) {
@@ -1914,25 +2011,22 @@
                         parse_mode: 'Markdown'
                     })
                 });
-                sentRemote = true;
             }
 
-            if (sentRemote) {
-                showToast("✅ រក្សាទុក និងផ្ញើទៅ Telegram ជោគជ័យ!");
-            } else {
-                showToast("✅ រក្សាទុកក្នុងប្រព័ន្ធជោគជ័យ! (សូមដាក់ Link ក្នុង Settings បើចង់ផ្ញើ Telegram ស្វ័យប្រវត្តិ)");
-            }
+            showToast("✅ រក្សាទុក និងបញ្ជូនទៅ Google Sheets ជោគជ័យ!");
         } catch (err) {
             console.error(err);
-            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ (ការផ្ញើ Telegram មានបញ្ហាអ៊ីនធឺណិត)។");
+            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ (ការផ្ញើអនឡាញមានបញ្ហាអ៊ីនធឺណិត)។");
         } finally {
             btn.disabled = false;
-            btn.innerText = "💾 រក្សាទុក & ផ្ញើ Telegram";
+            btn.innerText = "💾 រក្សាទុក & ផ្ញើ Google Sheets";
         }
     }
 
     function resetForm() {
         document.getElementById('cust-name').value = '';
+        document.getElementById('cust-type').value = 'ដេប៉ូលក់សម្ភារៈសំណង់';
+        document.getElementById('purchase-count-display').innerText = 'លើកទី ១';
         document.getElementById('cust-phone').value = '';
         document.getElementById('cust-address').value = '';
         document.getElementById('inv-factory').value = '';
@@ -1954,6 +2048,7 @@
         const query = (document.getElementById('search-order')?.value || '').toLowerCase();
         const statusFilter = document.getElementById('filter-status')?.value || 'ALL';
         const staffFilter = document.getElementById('filter-staff')?.value || 'ALL';
+        const typeFilter = document.getElementById('filter-type')?.value || 'ALL';
         const tbody = document.getElementById('orders-tbody');
         tbody.innerHTML = '';
 
@@ -1965,11 +2060,12 @@
                               (o.address && o.address.toLowerCase().includes(query));
             const matchStatus = (statusFilter === 'ALL') || (o.payStatus === statusFilter);
             const matchStaff = (staffFilter === 'ALL') || (o.seller === staffFilter);
-            return matchText && matchStatus && matchStaff;
+            const matchType = (typeFilter === 'ALL') || (o.customerType === typeFilter);
+            return matchText && matchStatus && matchStaff && matchType;
         }).reverse();
 
         if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" class="text-center" style="padding: 25px; color: #64748b;">មិនទាន់មានទិន្នន័យវិក្កយបត្រទេ</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="9" class="text-center" style="padding: 25px; color: #64748b;">មិនទាន់មានទិន្នន័យវិក្កយបត្រទេ</td></tr>`;
             return;
         }
 
@@ -1984,8 +2080,13 @@
                 <td>${o.date}</td>
                 <td><strong style="color: var(--primary-blue);">${o.id}</strong></td>
                 <td><span class="staff-badge">👤 ${o.seller || '-'}</span></td>
-                <td><strong>${o.customer}</strong><br><small style="color:#64748b;">${o.phone || ''} ${o.address ? '• ' + o.address : ''}</small></td>
-                <td style="max-width: 220px; font-size: 12.5px;">${itemsSummary}</td>
+                <td>
+                    <strong>${o.customer}</strong><br>
+                    <span class="type-badge">${o.customerType || 'អតិថិជនទូទៅ'}</span>
+                    <small style="color:#64748b;"> ${o.phone || ''}</small>
+                </td>
+                <td class="text-center"><span class="count-pill">លើកទី ${o.purchaseCount || 1}</span></td>
+                <td style="max-width: 210px; font-size: 12.5px;">${itemsSummary}</td>
                 <td class="text-center"><span class="badge ${badgeClass}" title="ចុចដើម្បីប្តូរស្ថានភាព" onclick="toggleStatus('${o.id}')">${o.payStatus}</span></td>
                 <td class="text-right"><strong>$${o.grandTotal.toFixed(2)}</strong></td>
                 <td class="text-center" style="white-space: nowrap;">
@@ -2017,12 +2118,15 @@
         const o = db.find(x => x.id === id);
         if (!o) return;
 
+        isEditingExistingId = o.id;
         document.getElementById('inv-no').innerText = o.id;
         document.getElementById('inv-date').value = o.date;
         document.getElementById('inv-factory').value = o.factory || '';
         document.getElementById('salesperson-name').value = o.seller || '';
         syncSellerSignature();
         document.getElementById('cust-name').value = o.customer;
+        document.getElementById('cust-type').value = o.customerType || 'អតិថិជនទូទៅ';
+        document.getElementById('purchase-count-display').innerText = `លើកទី ${o.purchaseCount || getCustomerPurchaseCount(o.customer)}`;
         document.getElementById('cust-phone').value = o.phone || '';
         document.getElementById('cust-address').value = o.address || '';
         document.getElementById('pay-status').value = o.payStatus;
@@ -2043,6 +2147,7 @@
         generateInvNo();
         document.getElementById('inv-date').valueAsDate = new Date();
         document.getElementById('deposit-amount').value = 0;
+        updatePurchaseCountBadge();
         calc();
         showToast(`📋 បានចម្លងទិន្នន័យពី ${id} ទៅវិក្កយបត្រថ្មី!`);
     }
@@ -2087,6 +2192,7 @@
             if (!custMap[key]) {
                 custMap[key] = {
                     name: key,
+                    customerType: o.customerType || 'អតិថិជនទូទៅ',
                     phone: o.phone || '-',
                     address: o.address || '-',
                     count: 0,
@@ -2097,6 +2203,7 @@
             }
             custMap[key].count += 1;
             custMap[key].spent += orderNetTotal;
+            if (o.customerType) custMap[key].customerType = o.customerType;
             if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') {
                 custMap[key].unpaid += o.grandTotal;
             }
@@ -2157,7 +2264,7 @@
         tbody.innerHTML = '';
 
         if (custList.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" class="text-center" style="padding: 25px; color: #64748b;">មិនទាន់មានទិន្នន័យអតិថិជនទេ</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="9" class="text-center" style="padding: 25px; color: #64748b;">មិនទាន់មានទិន្នន័យអតិថិជនទេ</td></tr>`;
             return;
         }
 
@@ -2166,9 +2273,10 @@
             tr.innerHTML = `
                 <td class="text-center">${idx + 1}</td>
                 <td><strong>${c.name}</strong></td>
+                <td><span class="type-badge">${c.customerType}</span></td>
                 <td>${c.phone}</td>
                 <td>${c.address}</td>
-                <td class="text-center">${c.count} ដង</td>
+                <td class="text-center"><span class="count-pill">${c.count} លើក</span></td>
                 <td class="text-right"><strong>${c.tons.toFixed(2)} តោន</strong></td>
                 <td class="text-right" style="color: ${c.unpaid > 0 ? '#dc2626' : '#64748b'}; font-weight: bold;">$${c.unpaid.toFixed(2)}</td>
                 <td class="text-right"><strong style="color: var(--primary-blue);">$${c.spent.toFixed(2)}</strong></td>
@@ -2206,18 +2314,20 @@
             return;
         }
         const rows = db.map(o => ({
-            "កាលបរិច្ឆេទ": o.date,
+            "កាលបរិច្ឆេទលក់": o.date,
             "លេខវិក្កយបត្រ": o.id,
-            "បុគ្គលិកអ្នកលក់": o.seller || '',
-            "រោងចក្រ": o.factory || '',
+            "បុគ្គលិកលក់ (Sales Rep)": o.seller || '',
             "ឈ្មោះអតិថិជន": o.customer,
+            "ប្រភេទអតិថិជន": o.customerType || '',
+            "ចំនួនទិញលើកទី": o.purchaseCount || 1,
             "លេខទូរស័ព្ទ": o.phone,
-            "ទីតាំង": o.address,
-            "មុខទំនិញ": o.items.map(i => `${i.desc} (${i.qty} ${i.unit} x $${i.price})`).join('; '),
+            "ទីតាំងដឹកជញ្ជូន": o.address,
+            "មុខទំនិញលម្អិត": o.items.map(i => `${i.desc} (${i.qty} ${i.unit} x $${i.price})`).join('; '),
+            "ចំនួនតោនសរុប": o.totalTons || 0,
             "បញ្ចុះតម្លៃ ($)": o.discount || 0,
             "ប្រាក់កក់ ($)": o.deposit || 0,
             "ស្ថានភាព": o.payStatus,
-            "នៅខ្វះ/សរុប ($)": o.grandTotal
+            "ទឹកប្រាក់សរុប ($)": o.netTotal !== undefined ? o.netTotal : o.grandTotal
         }));
 
         const ws = XLSX.utils.json_to_sheet(rows);
@@ -2236,9 +2346,10 @@
         db.forEach(o => {
             const key = o.customer.trim();
             const net = o.netTotal !== undefined ? o.netTotal : o.grandTotal;
-            if (!custMap[key]) custMap[key] = { name: key, phone: o.phone || '', address: o.address || '', count: 0, tons: 0, unpaid: 0, spent: 0 };
+            if (!custMap[key]) custMap[key] = { name: key, customerType: o.customerType || '', phone: o.phone || '', address: o.address || '', count: 0, tons: 0, unpaid: 0, spent: 0 };
             custMap[key].count += 1;
             custMap[key].spent += net;
+            if (o.customerType) custMap[key].customerType = o.customerType;
             if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') custMap[key].unpaid += o.grandTotal;
             o.items.forEach(i => {
                 if (i.unit === 'តោន') custMap[key].tons += i.qty;
@@ -2248,9 +2359,10 @@
 
         const rows = Object.values(custMap).map(c => ({
             "ឈ្មោះអតិថិជន": c.name,
+            "ប្រភេទអតិថិជន": c.customerType,
             "លេខទូរស័ព្ទ": c.phone,
             "ទីតាំង": c.address,
-            "ចំនួនដងទិញ": c.count,
+            "ចំនួនដងទិញសរុប": c.count,
             "បរិមាណសរុប (តោន)": Number(c.tons.toFixed(2)),
             "ប្រាក់នៅខ្វះ ($)": Number(c.unpaid.toFixed(2)),
             "ទឹកប្រាក់ទិញសរុប ($)": Number(c.spent.toFixed(2))
