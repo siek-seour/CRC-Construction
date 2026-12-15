@@ -165,7 +165,7 @@
             padding: 32px;
             border-radius: 12px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-            max-width: 1120px;
+            max-width: 1140px;
             margin: 0 auto 25px auto;
             border: 1px solid #e2e8f0;
         }
@@ -223,18 +223,6 @@
             line-height: 1.45;
         }
 
-        .seller-badge {
-            display: inline-block;
-            background: var(--gold-light);
-            border: 1px solid var(--gold-accent);
-            color: #78350f;
-            padding: 2px 10px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 12.5px;
-            margin: 3px 0;
-        }
-
         .inv-company-text a {
             color: var(--primary-blue);
             text-decoration: none;
@@ -247,7 +235,7 @@
             padding: 14px 18px;
             border-radius: 10px;
             border-right: 4px solid var(--primary-blue);
-            min-width: 255px;
+            min-width: 265px;
         }
 
         .inv-title-right h2 {
@@ -274,7 +262,7 @@
             font-family: inherit;
             font-size: 13px;
             background: #fff;
-            width: 145px;
+            width: 150px;
             text-align: right;
         }
 
@@ -300,7 +288,7 @@
 
         .form-group {
             flex: 1;
-            min-width: 190px;
+            min-width: 185px;
         }
 
         .form-group label {
@@ -328,6 +316,13 @@
             outline: none;
             border-color: var(--primary-blue);
             box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+
+        .salesperson-input {
+            background-color: var(--gold-light) !important;
+            border-color: var(--gold-accent) !important;
+            font-weight: 700;
+            color: #78350f;
         }
 
         /* ================= INVOICE TABLE ================= */
@@ -691,6 +686,17 @@
             border: 1px solid #fcd34d;
         }
 
+        .staff-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
         .search-bar {
             display: flex;
             justify-content: space-between;
@@ -736,6 +742,35 @@
             font-size: 16px;
             border-bottom: 1px solid #cbd5e1;
             padding-bottom: 10px;
+        }
+
+        .staff-tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .staff-tag {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .staff-tag button {
+            background: none;
+            border: none;
+            color: var(--danger-red);
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 0 2px;
         }
 
         .img-preview-box {
@@ -814,7 +849,7 @@
                 background: #fff !important;
                 border: 1px solid #cbd5e1 !important;
             }
-            input, select, textarea {
+            input, select, textarea, .salesperson-input {
                 border: none !important;
                 background: transparent !important;
                 appearance: none;
@@ -901,16 +936,16 @@
             <span class="menu-left">👥 របាយការណ៍ (CRM)</span>
         </li>
         <li onclick="showTab('tab-settings', this)">
-            <span class="menu-left">⚙️ កំណត់រូបភាព & តភ្ជាប់</span>
+            <span class="menu-left">⚙️ កំណត់បុគ្គលិក & តភ្ជាប់</span>
         </li>
     </ul>
     <div class="sidebar-footer">
-        អ្នកលក់៖ <strong>សៀក សឺ (Siek Seour)</strong><br>
-        CRC Construction Supply &copy; 2026
+        CRC Construction Supply<br>
+        &copy; 2026 All Rights Reserved
     </div>
 </div>
 
-<!-- ================= PRODUCT AUTOCOMPLETE LIST ================= -->
+<!-- ================= AUTOCOMPLETE DATALISTS ================= -->
 <datalist id="product-list">
     <!-- ស៊ីម៉ង់ត៍ -->
     <option value="ស៊ីម៉ង់ត៍អូដ្ឋរៀប 52.5 (ជីបម៉ុង)">
@@ -938,6 +973,7 @@
 </datalist>
 
 <datalist id="customer-history-list"></datalist>
+<datalist id="staff-datalist"></datalist>
 
 <!-- ================= MAIN CONTENT ================= -->
 <div class="main-content">
@@ -954,9 +990,8 @@
                     <div class="inv-company-text">
                         <h1>CRC CONSTRUCTION</h1>
                         <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</strong></p>
-                        <div class="seller-badge">👤 អ្នកលក់ / Sales: <span id="display-seller-name">សៀក សឺ (Siek Seour)</span></div>
                         <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
-                        <p>📞 ទូរស័ព្ទ (៤ ខ្សែ)៖ <strong id="display-seller-phones">016 888 443 / 081 498 797 / 012 888 443 / 097 888 443</strong></p>
+                        <p>📞 ទូរស័ព្ទ (៤ ខ្សែ)៖ <strong id="display-company-phones">016 888 443 / 081 498 797 / 012 888 443 / 097 888 443</strong></p>
                         <p>✈️ Telegram៖ <a href="https://t.me/CRC_Construction1" target="_blank">https://t.me/CRC_Construction1</a></p>
                     </div>
                 </div>
@@ -977,23 +1012,29 @@
                 </div>
             </div>
 
-            <!-- Customer Information -->
+            <!-- Customer & Salesperson Information -->
             <div class="customer-box">
                 <div class="form-row">
                     <div class="form-group">
-                        <label>ឈ្មោះអតិថិជន / ដេប៉ូ៖ *</label>
+                        <label>👤 បុគ្គលិកអ្នកលក់ (Sales Rep)៖ *</label>
+                        <input type="text" id="salesperson-name" class="salesperson-input" list="staff-datalist" placeholder="ជ្រើសរើស ឬវាយឈ្មោះបុគ្គលិកលក់..." oninput="syncSellerSignature()">
+                    </div>
+                    <div class="form-group">
+                        <label>🏢 ឈ្មោះអតិថិជន / ដេប៉ូ៖ *</label>
                         <input type="text" id="cust-name" list="customer-history-list" placeholder="បញ្ចូលឈ្មោះអតិថិជន..." onchange="autoFillCustomer()">
                     </div>
                     <div class="form-group">
-                        <label>លេខទូរស័ព្ទអតិថិជន៖</label>
+                        <label>📞 លេខទូរស័ព្ទអតិថិជន៖</label>
                         <input type="text" id="cust-phone" placeholder="012 xxx xxx">
                     </div>
-                    <div class="form-group">
-                        <label>ទីតាំងដឹកជញ្ជូន / ខេត្ត៖</label>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label>📍 ទីតាំងដឹកជញ្ជូន / ខេត្ត៖</label>
                         <input type="text" id="cust-address" placeholder="ខេត្ត/ក្រុង ឬ ទីតាំងការដ្ឋាន...">
                     </div>
                     <div class="form-group">
-                        <label>ស្ថានភាពទូទាត់៖</label>
+                        <label>💳 ស្ថានភាពទូទាត់៖</label>
                         <select id="pay-status">
                             <option value="បានទូទាត់">✅ បានទូទាត់ (Paid)</option>
                             <option value="កក់ប្រាក់">🟡 កក់ប្រាក់ (Deposit)</option>
@@ -1033,7 +1074,7 @@
                 <div class="khqr-box">
                     <strong>ស្កេនទូទាត់ (KHQR)</strong>
                     <img id="footer-qr-img" src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg" crossorigin="anonymous" onerror="handleImgError(this, 'qr')" alt="KHQR ACLEDA">
-                    <small>SIEK SEOUR (CRC)</small>
+                    <small>CRC CONSTRUCTION</small>
                 </div>
 
                 <div class="notes-box">
@@ -1047,7 +1088,7 @@
                         </div>
                         <div class="signature-col">
                             <div class="signature-line"></div>
-                            <span>អ្នកលក់៖ <strong id="sig-seller-name">សៀក សឺ</strong></span>
+                            <span>អ្នកលក់៖ <strong id="sig-seller-name">........................</strong></span>
                         </div>
                     </div>
                 </div>
@@ -1098,7 +1139,10 @@
         <div class="search-bar">
             <h2 style="margin: 0; color: var(--primary-blue);">📋 បញ្ជីវិក្កយបត្រទាំងអស់</h2>
             <div class="search-controls">
-                <input type="text" id="search-order" placeholder="🔍 ស្វែងរកឈ្មោះ, លេខវិក្កយបត្រ, ទូរស័ព្ទ..." oninput="renderOrders()">
+                <input type="text" id="search-order" placeholder="🔍 ស្វែងរកអតិថិជន, លេខវិក្កយបត្រ, អ្នកលក់..." oninput="renderOrders()">
+                <select id="filter-staff" onchange="renderOrders()">
+                    <option value="ALL">👤 បុគ្គលិកលក់ទាំងអស់</option>
+                </select>
                 <select id="filter-status" onchange="renderOrders()">
                     <option value="ALL">ស្ថានភាពទាំងអស់</option>
                     <option value="បានទូទាត់">✅ បានទូទាត់</option>
@@ -1114,8 +1158,8 @@
                     <tr>
                         <th>កាលបរិច្ឆេទ</th>
                         <th>លេខវិក្កយបត្រ</th>
+                        <th>បុគ្គលិកលក់</th>
                         <th>អតិថិជន</th>
-                        <th>ទីតាំង</th>
                         <th>មុខទំនិញ</th>
                         <th class="text-center">ស្ថានភាព</th>
                         <th class="text-right">នៅខ្វះ/សរុប ($)</th>
@@ -1130,7 +1174,7 @@
     <!-- TAB 3: CRM & ANALYTICS -->
     <div id="tab-crm" class="card-container hidden">
         <div class="search-bar">
-            <h2 style="margin: 0; color: var(--primary-blue);">👥 របាយការណ៍អតិថិជន និងការលក់ (CRM)</h2>
+            <h2 style="margin: 0; color: var(--primary-blue);">👥 របាយការណ៍អតិថិជន បុគ្គលិកលក់ និងការលក់ (CRM)</h2>
             <button class="btn btn-green btn-sm" onclick="exportCRMExcel()">📊 ទាញយករបាយការណ៍ CRM (Excel)</button>
         </div>
         
@@ -1183,12 +1227,29 @@
             </div>
         </div>
 
+        <!-- Staff Sales Performance Table -->
+        <h3 style="color: var(--primary-blue); margin-bottom: 10px;">👨‍💼 របាយការណ៍លក់តាមបុគ្គលិកម្នាក់ៗ (Sales Team Performance)</h3>
+        <div class="table-responsive" style="margin-bottom: 26px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 6%;" class="text-center">ល.រ</th>
+                        <th>ឈ្មោះបុគ្គលិកអ្នកលក់</th>
+                        <th class="text-center">ចំនួនវិក្កយបត្រ</th>
+                        <th class="text-right">ស៊ីម៉ង់ត៍លក់បាន (តោន)</th>
+                        <th class="text-right">ទឹកប្រាក់លក់សរុប ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="staff-performance-tbody"></tbody>
+            </table>
+        </div>
+
         <h3 style="color: var(--primary-blue); margin-bottom: 10px;">🏆 បញ្ជីអតិថិជនសកម្ម (តម្រៀបតាមទឹកប្រាក់ទិញច្រើនបំផុត)</h3>
         <div class="table-responsive">
             <table>
                 <thead>
                     <tr>
-                        <th>ល.រ</th>
+                        <th style="width: 6%;" class="text-center">ល.រ</th>
                         <th>ឈ្មោះអតិថិជន</th>
                         <th>លេខទូរស័ព្ទ</th>
                         <th>ទីតាំង</th>
@@ -1203,42 +1264,51 @@
         </div>
     </div>
 
-    <!-- TAB 4: SETTINGS (SELLER INFO, IMAGE UPLOAD, TELEGRAM & BACKUP) -->
+    <!-- TAB 4: SETTINGS (STAFF LIST, PHONES, IMAGE UPLOAD, TELEGRAM & BACKUP) -->
     <div id="tab-settings" class="card-container hidden">
-        <h2 style="margin-top: 0; color: var(--primary-blue);">⚙️ កំណត់ព័ត៌មានអ្នកលក់ រូបភាព និងការតភ្ជាប់ប្រព័ន្ធ</h2>
+        <h2 style="margin-top: 0; color: var(--primary-blue);">⚙️ កំណត់បញ្ជីបុគ្គលិក លេខទូរស័ព្ទ រូបភាព និងការតភ្ជាប់</h2>
         <p style="font-size: 13.5px; color: var(--text-muted);">
-            អ្នកអាចកែសម្រួលឈ្មោះអ្នកលក់ លេខទូរស័ព្ទទាំង ៤ ខ្សែ រូបភាព Logo/KHQR និងការភ្ជាប់ Telegram នៅទីនេះ។
+            គ្រប់គ្រងបញ្ជីឈ្មោះបុគ្គលិកលក់ លេខទូរស័ព្ទក្រុមហ៊ុនទាំង ៤ ខ្សែ រូបភាព Logo/KHQR និងការភ្ជាប់ Telegram នៅទីនេះ។
         </p>
 
         <div class="settings-grid">
-            <!-- Seller Info & 4 Phone Numbers -->
+            <!-- Staff Management -->
             <div class="settings-card">
-                <h3>👤 ព័ត៌មានអ្នកលក់ និងលេខទូរស័ព្ទទាំង ៤ ខ្សែ</h3>
-                <div class="form-group" style="margin-bottom: 10px;">
-                    <label>ឈ្មោះអ្នកលក់ (Seller Name)៖</label>
-                    <input type="text" id="cfg-seller-name" value="សៀក សឺ (Siek Seour)">
+                <h3>👥 បញ្ជីបុគ្គលិកលក់ (Sales Staff List)</h3>
+                <p style="font-size: 12.5px; color: #475569; margin-top: 0;">
+                    បន្ថែមឈ្មោះបុគ្គលិកលក់ ដើម្បីឱ្យងាយស្រួលជ្រើសរើសនៅក្នុងប្រអប់អ្នកលក់លើវិក្កយបត្រ៖
+                </p>
+                <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                    <input type="text" id="new-staff-input" placeholder="វាយឈ្មោះបុគ្គលិកថ្មី..." style="flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit;">
+                    <button class="btn btn-blue btn-sm" onclick="addStaffMember()">➕ បន្ថែម</button>
                 </div>
+                <div class="staff-tag-list" id="staff-tag-list"></div>
+            </div>
+
+            <!-- 4 Company Phone Numbers -->
+            <div class="settings-card">
+                <h3>📞 លេខទូរស័ព្ទក្រុមហ៊ុនទាំង ៤ ខ្សែ (Header)</h3>
                 <div class="form-row" style="margin-bottom: 10px;">
                     <div class="form-group" style="min-width: 130px;">
-                        <label>ទូរស័ព្ទខ្សែទី ១ (Smart)៖</label>
+                        <label>ទូរស័ព្ទខ្សែទី ១៖</label>
                         <input type="text" id="cfg-phone-1" value="016 888 443">
                     </div>
                     <div class="form-group" style="min-width: 130px;">
-                        <label>ទូរស័ព្ទខ្សែទី ២ (Smart)៖</label>
+                        <label>ទូរស័ព្ទខ្សែទី ២៖</label>
                         <input type="text" id="cfg-phone-2" value="081 498 797">
                     </div>
                 </div>
                 <div class="form-row" style="margin-bottom: 14px;">
                     <div class="form-group" style="min-width: 130px;">
-                        <label>ទូរស័ព្ទខ្សែទី ៣ (Cellcard)៖</label>
+                        <label>ទូរស័ព្ទខ្សែទី ៣៖</label>
                         <input type="text" id="cfg-phone-3" value="012 888 443">
                     </div>
                     <div class="form-group" style="min-width: 130px;">
-                        <label>ទូរស័ព្ទខ្សែទី ៤ (Metfone)៖</label>
+                        <label>ទូរស័ព្ទខ្សែទី ៤៖</label>
                         <input type="text" id="cfg-phone-4" value="097 888 443">
                     </div>
                 </div>
-                <button class="btn btn-blue btn-sm" onclick="saveSellerInfo()">💾 រក្សាទុកព័ត៌មានអ្នកលក់</button>
+                <button class="btn btn-blue btn-sm" onclick="saveCompanyPhones()">💾 រក្សាទុកលេខទូរស័ព្ទទាំង ៤ ខ្សែ</button>
             </div>
 
             <!-- Google Apps Script & Telegram Config -->
@@ -1286,7 +1356,7 @@
             </div>
 
             <!-- Backup & Restore -->
-            <div class="settings-card" style="grid-column: 1 / -1;">
+            <div class="settings-card">
                 <h3>🗄️ បម្រុងទុក និងស្ដារទិន្នន័យ (Backup / Restore)</h3>
                 <p style="font-size: 13px; color: #475569; margin-top: 0;">
                     រក្សាទុកទិន្នន័យវិក្កយបត្រទាំងអស់ទុកជា File JSON ដើម្បីការពារការបាត់បង់ពេលប្តូរកុំព្យូទ័រ ឬលុប Browser Cache។
@@ -1335,7 +1405,7 @@
             <rect x="25" y="110" width="45" height="45" fill="none" stroke="#0056b3" stroke-width="6"/>
             <rect x="37" y="122" width="21" height="21" fill="#0056b3"/>
             <text x="90" y="96" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">KHQR</text>
-            <text x="90" y="142" font-family="Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">SIEK SEOUR</text>
+            <text x="90" y="142" font-family="Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">CRC CONSTRUCTION</text>
         </svg>
     `);
 
@@ -1431,9 +1501,71 @@
         showToast("🔄 បានត្រឡប់ទៅរូបភាពដើមពី GitHub វិញ!");
     }
 
-    // ================= SETTINGS & SELLER INFO =================
+    // ================= SETTINGS, STAFF LIST & PHONES =================
     function getSettings() {
         return JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+    }
+
+    function getStaffList() {
+        const cfg = getSettings();
+        if (Array.isArray(cfg.staffList) && cfg.staffList.length > 0) {
+            return cfg.staffList;
+        }
+        return ["សៀក សឺ", "បុគ្គលិកលក់ ១", "បុគ្គលិកលក់ ២"];
+    }
+
+    function renderStaffUI() {
+        const staffList = getStaffList();
+        const dl = document.getElementById('staff-datalist');
+        dl.innerHTML = staffList.map(name => `<option value="${name}">`).join('');
+
+        const tagContainer = document.getElementById('staff-tag-list');
+        tagContainer.innerHTML = staffList.map((name, idx) => `
+            <span class="staff-tag">
+                👤 ${name}
+                <button title="លុបឈ្មោះនេះ" onclick="removeStaffMember(${idx})">✖</button>
+            </span>
+        `).join('');
+
+        // Update filter dropdown in Orders tab
+        const db = getDB();
+        const allStaffNames = [...new Set([...staffList, ...db.map(o => o.seller).filter(Boolean)])];
+        const filterSel = document.getElementById('filter-staff');
+        const currentVal = filterSel.value;
+        filterSel.innerHTML = `<option value="ALL">👤 បុគ្គលិកលក់ទាំងអស់</option>` +
+            allStaffNames.map(name => `<option value="${name}" ${name === currentVal ? 'selected' : ''}>${name}</option>`).join('');
+    }
+
+    function addStaffMember() {
+        const input = document.getElementById('new-staff-input');
+        const name = input.value.trim();
+        if (!name) return;
+
+        const cfg = getSettings();
+        const list = getStaffList();
+        if (!list.includes(name)) {
+            list.push(name);
+            cfg.staffList = list;
+            localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+            renderStaffUI();
+            showToast(`✅ បានបន្ថែមបុគ្គលិក "${name}"`);
+        }
+        input.value = '';
+    }
+
+    function removeStaffMember(index) {
+        const cfg = getSettings();
+        const list = getStaffList();
+        list.splice(index, 1);
+        cfg.staffList = list;
+        localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+        renderStaffUI();
+        showToast("🗑️ បានលុបឈ្មោះបុគ្គលិកចេញពីបញ្ជី");
+    }
+
+    function syncSellerSignature() {
+        const val = document.getElementById('salesperson-name').value.trim();
+        document.getElementById('sig-seller-name').innerText = val || '........................';
     }
 
     function loadSettings() {
@@ -1442,39 +1574,35 @@
         if (cfg.tgToken) document.getElementById('cfg-tg-token').value = cfg.tgToken;
         if (cfg.tgChatId) document.getElementById('cfg-tg-chatid').value = cfg.tgChatId;
 
-        const sellerName = cfg.sellerName || "សៀក សឺ (Siek Seour)";
         const p1 = cfg.phone1 || "016 888 443";
         const p2 = cfg.phone2 || "081 498 797";
         const p3 = cfg.phone3 || "012 888 443";
         const p4 = cfg.phone4 || "097 888 443";
 
-        document.getElementById('cfg-seller-name').value = sellerName;
         document.getElementById('cfg-phone-1').value = p1;
         document.getElementById('cfg-phone-2').value = p2;
         document.getElementById('cfg-phone-3').value = p3;
         document.getElementById('cfg-phone-4').value = p4;
 
-        applySellerDisplay(sellerName, [p1, p2, p3, p4]);
+        applyPhonesDisplay([p1, p2, p3, p4]);
+        renderStaffUI();
     }
 
-    function applySellerDisplay(sellerName, phonesArr) {
+    function applyPhonesDisplay(phonesArr) {
         const validPhones = phonesArr.filter(p => p && p.trim() !== '').join(' / ');
-        document.getElementById('display-seller-name').innerText = sellerName;
-        document.getElementById('sig-seller-name').innerText = sellerName.split('(')[0].trim();
-        document.getElementById('display-seller-phones').innerText = validPhones;
+        document.getElementById('display-company-phones').innerText = validPhones;
     }
 
-    function saveSellerInfo() {
+    function saveCompanyPhones() {
         const cfg = getSettings();
-        cfg.sellerName = document.getElementById('cfg-seller-name').value.trim() || "សៀក សឺ (Siek Seour)";
         cfg.phone1 = document.getElementById('cfg-phone-1').value.trim();
         cfg.phone2 = document.getElementById('cfg-phone-2').value.trim();
         cfg.phone3 = document.getElementById('cfg-phone-3').value.trim();
         cfg.phone4 = document.getElementById('cfg-phone-4').value.trim();
 
         localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-        applySellerDisplay(cfg.sellerName, [cfg.phone1, cfg.phone2, cfg.phone3, cfg.phone4]);
-        showToast("✅ បានរក្សាទុកឈ្មោះអ្នកលក់ និងលេខទូរស័ព្ទទាំង ៤ ខ្សែ!");
+        applyPhonesDisplay([cfg.phone1, cfg.phone2, cfg.phone3, cfg.phone4]);
+        showToast("✅ បានរក្សាទុកលេខទូរស័ព្ទទាំង ៤ ខ្សែ!");
     }
 
     function saveSettings() {
@@ -1495,6 +1623,7 @@
         localStorage.setItem(DB_KEY, JSON.stringify(data));
         document.getElementById('nav-order-count').innerText = data.length;
         updateCustomerDatalist();
+        renderStaffUI();
     }
 
     function generateInvNo() {
@@ -1573,7 +1702,6 @@
         calc();
     }
 
-    // Auto-fill price from previous orders if price is currently 0
     function autoFillLastPrice(inputEl) {
         const desc = inputEl.value.trim();
         if (!desc) return;
@@ -1642,18 +1770,17 @@
 
     // ================= TELEGRAM MESSAGE BUILDER =================
     function buildTelegramMessage(data) {
-        const sellerName = document.getElementById('display-seller-name').innerText;
-        const sellerPhones = document.getElementById('display-seller-phones').innerText;
+        const companyPhones = document.getElementById('display-company-phones').innerText;
 
         let msg = `🏗️ *CRC CONSTRUCTION - វិក្កយបត្រថ្មី*\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━\n`;
         msg += `🧾 *លេខវិក្កយបត្រ៖* \`${data.id}\`\n`;
         msg += `📅 *កាលបរិច្ឆេទ៖* ${data.date}\n`;
-        msg += `👨‍💼 *អ្នកលក់៖* ${sellerName}\n`;
-        msg += `☎️ *ទំនាក់ទំនង៖* ${sellerPhones}\n`;
+        msg += `👤 *បុគ្គលិកអ្នកលក់៖* ${data.seller}\n`;
+        msg += `☎️ *ទូរស័ព្ទក្រុមហ៊ុន៖* ${companyPhones}\n`;
         if (data.factory) msg += `🏭 *រោងចក្រ/ប្រភព៖* ${data.factory}\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━\n`;
-        msg += `👤 *អតិថិជន៖* ${data.customer}\n`;
+        msg += `🏢 *អតិថិជន៖* ${data.customer}\n`;
         if (data.phone) msg += `📞 *ទូរស័ព្ទអតិថិជន៖* ${data.phone}\n`;
         if (data.address) msg += `📍 *ទីតាំង៖* ${data.address}\n`;
         msg += `💳 *ស្ថានភាព៖* ${data.payStatus}\n`;
@@ -1683,6 +1810,13 @@
     }
 
     function collectInvoiceData(validate = true) {
+        const sellerName = document.getElementById('salesperson-name').value.trim();
+        if (validate && !sellerName) {
+            alert("⚠️ សូមបញ្ចូល ឬជ្រើសរើសឈ្មោះបុគ្គលិកអ្នកលក់ជាមុនសិន!");
+            document.getElementById('salesperson-name').focus();
+            return null;
+        }
+
         const custName = document.getElementById('cust-name').value.trim();
         if (validate && !custName) {
             alert("⚠️ សូមបញ្ចូលឈ្មោះអតិថិជនជាមុនសិន!");
@@ -1711,7 +1845,7 @@
             id: document.getElementById('inv-no').innerText,
             date: document.getElementById('inv-date').value,
             factory: document.getElementById('inv-factory').value.trim(),
-            seller: document.getElementById('display-seller-name').innerText,
+            seller: sellerName || 'មិនបានបញ្ជាក់',
             customer: custName || 'អតិថិជនទូទៅ',
             phone: document.getElementById('cust-phone').value.trim(),
             address: document.getElementById('cust-address').value.trim(),
@@ -1732,6 +1866,15 @@
         const data = collectInvoiceData(true);
         if (!data) return;
 
+        // Auto-add salesperson to staff list if new
+        const cfg = getSettings();
+        const staffList = getStaffList();
+        if (data.seller && !staffList.includes(data.seller)) {
+            staffList.push(data.seller);
+            cfg.staffList = staffList;
+            localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+        }
+
         const db = getDB();
         const existingIndex = db.findIndex(x => x.id === data.id);
         if (existingIndex > -1) {
@@ -1743,7 +1886,6 @@
         renderOrders();
         renderCRM();
 
-        const cfg = getSettings();
         const btn = document.getElementById('btn-save');
         btn.disabled = true;
         btn.innerText = "⏳ កំពុងរក្សាទុក & ផ្ញើ...";
@@ -1811,16 +1953,19 @@
         const db = getDB();
         const query = (document.getElementById('search-order')?.value || '').toLowerCase();
         const statusFilter = document.getElementById('filter-status')?.value || 'ALL';
+        const staffFilter = document.getElementById('filter-staff')?.value || 'ALL';
         const tbody = document.getElementById('orders-tbody');
         tbody.innerHTML = '';
 
         const filtered = db.filter(o => {
             const matchText = o.customer.toLowerCase().includes(query) ||
                               o.id.toLowerCase().includes(query) ||
+                              (o.seller && o.seller.toLowerCase().includes(query)) ||
                               (o.phone && o.phone.includes(query)) ||
                               (o.address && o.address.toLowerCase().includes(query));
             const matchStatus = (statusFilter === 'ALL') || (o.payStatus === statusFilter);
-            return matchText && matchStatus;
+            const matchStaff = (staffFilter === 'ALL') || (o.seller === staffFilter);
+            return matchText && matchStatus && matchStaff;
         }).reverse();
 
         if (filtered.length === 0) {
@@ -1838,9 +1983,9 @@
             tr.innerHTML = `
                 <td>${o.date}</td>
                 <td><strong style="color: var(--primary-blue);">${o.id}</strong></td>
-                <td><strong>${o.customer}</strong><br><small style="color:#64748b;">${o.phone || ''}</small></td>
-                <td>${o.address || '-'}</td>
-                <td style="max-width: 230px; font-size: 12.5px;">${itemsSummary}</td>
+                <td><span class="staff-badge">👤 ${o.seller || '-'}</span></td>
+                <td><strong>${o.customer}</strong><br><small style="color:#64748b;">${o.phone || ''} ${o.address ? '• ' + o.address : ''}</small></td>
+                <td style="max-width: 220px; font-size: 12.5px;">${itemsSummary}</td>
                 <td class="text-center"><span class="badge ${badgeClass}" title="ចុចដើម្បីប្តូរស្ថានភាព" onclick="toggleStatus('${o.id}')">${o.payStatus}</span></td>
                 <td class="text-right"><strong>$${o.grandTotal.toFixed(2)}</strong></td>
                 <td class="text-center" style="white-space: nowrap;">
@@ -1875,6 +2020,8 @@
         document.getElementById('inv-no').innerText = o.id;
         document.getElementById('inv-date').value = o.date;
         document.getElementById('inv-factory').value = o.factory || '';
+        document.getElementById('salesperson-name').value = o.seller || '';
+        syncSellerSignature();
         document.getElementById('cust-name').value = o.customer;
         document.getElementById('cust-phone').value = o.phone || '';
         document.getElementById('cust-address').value = o.address || '';
@@ -1918,6 +2065,7 @@
         let totalSteelUnits = 0;
         const brands = { chipmong: 0, tbr: 0, conch: 0, chakrey: 0, scg: 0 };
         const custMap = {};
+        const staffMap = {};
 
         db.forEach(o => {
             const orderNetTotal = o.netTotal !== undefined ? o.netTotal : o.grandTotal;
@@ -1926,6 +2074,15 @@
                 totalUnpaid += o.grandTotal;
             }
 
+            // Staff performance aggregation
+            const sKey = (o.seller && o.seller.trim()) ? o.seller.trim() : 'មិនបានបញ្ជាក់';
+            if (!staffMap[sKey]) {
+                staffMap[sKey] = { name: sKey, count: 0, tons: 0, sales: 0 };
+            }
+            staffMap[sKey].count += 1;
+            staffMap[sKey].sales += orderNetTotal;
+
+            // Customer aggregation
             const key = o.customer.trim();
             if (!custMap[key]) {
                 custMap[key] = {
@@ -1953,6 +2110,7 @@
                 else if (i.unit === 'បាវ') qtyInTons = i.qty * 0.05;
 
                 custMap[key].tons += qtyInTons;
+                staffMap[sKey].tons += qtyInTons;
 
                 if (descLower.includes('ជីបម៉ុង') || descLower.includes('អូដ្ឋ')) brands.chipmong += qtyInTons;
                 else if (descLower.includes('ថៃប៊ុនរ៉ុង') || descLower.includes('តោ')) brands.tbr += qtyInTons;
@@ -1964,6 +2122,7 @@
         });
 
         const custList = Object.values(custMap).sort((a, b) => b.spent - a.spent);
+        const staffList = Object.values(staffMap).sort((a, b) => b.sales - a.sales);
 
         document.getElementById('stat-cust').innerText = custList.length;
         document.getElementById('stat-ord').innerText = db.length;
@@ -1977,6 +2136,23 @@
         document.getElementById('b-scg').innerText = brands.scg.toFixed(2) + ' តោន';
         document.getElementById('b-steel').innerText = totalSteelUnits + ' ដើម/សន្លឹក';
 
+        // Render Staff Performance Table
+        const staffTbody = document.getElementById('staff-performance-tbody');
+        if (staffList.length === 0) {
+            staffTbody.innerHTML = `<tr><td colspan="5" class="text-center" style="padding: 18px; color: #64748b;">មិនទាន់មានទិន្នន័យលក់របស់បុគ្គលិកទេ</td></tr>`;
+        } else {
+            staffTbody.innerHTML = staffList.map((s, idx) => `
+                <tr>
+                    <td class="text-center">${idx + 1}</td>
+                    <td><strong>👤 ${s.name}</strong></td>
+                    <td class="text-center">${s.count} វិក្កយបត្រ</td>
+                    <td class="text-right"><strong>${s.tons.toFixed(2)} តោន</strong></td>
+                    <td class="text-right"><strong style="color: var(--success-green);">$${s.sales.toFixed(2)}</strong></td>
+                </tr>
+            `).join('');
+        }
+
+        // Render Customer Table
         const tbody = document.getElementById('crm-tbody');
         tbody.innerHTML = '';
 
@@ -2032,7 +2208,7 @@
         const rows = db.map(o => ({
             "កាលបរិច្ឆេទ": o.date,
             "លេខវិក្កយបត្រ": o.id,
-            "អ្នកលក់": o.seller || "សៀក សឺ",
+            "បុគ្គលិកអ្នកលក់": o.seller || '',
             "រោងចក្រ": o.factory || '',
             "ឈ្មោះអតិថិជន": o.customer,
             "លេខទូរស័ព្ទ": o.phone,
