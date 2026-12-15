@@ -79,7 +79,7 @@
             padding: 22px 28px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            max-width: 960px;
+            max-width: 980px;
             margin: auto;
             box-sizing: border-box;
         }
@@ -245,6 +245,61 @@
         }
         .stat-card h4 { margin: 0 0 4px 0; color: #555; font-size: 13px; }
         .stat-card p { margin: 0; font-size: 19px; font-weight: bold; color: var(--primary-color); }
+
+        /* ផ្នែកសរុបចំនួនតោនតាមក្រុមហ៊ុន */
+        .ton-summary-box {
+            background: #f8fbff;
+            border: 1px solid #cce0ff;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 14px 0;
+        }
+        .ton-summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .ton-summary-header h3 {
+            margin: 0;
+            font-size: 15.5px;
+            color: var(--primary-color);
+        }
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+        }
+        .brand-card {
+            background: #fff;
+            border: 1px solid #e0e6ed;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 6px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        .brand-card.total-highlight {
+            background: #e8f4fd;
+            border: 1px solid #90caf9;
+            border-top: 3px solid #d32f2f;
+        }
+        .brand-card span {
+            display: block;
+            font-size: 12.5px;
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .brand-card strong {
+            font-size: 18px;
+            color: #111;
+        }
+        .brand-card.total-highlight strong {
+            color: #d32f2f;
+            font-size: 20px;
+        }
 
         .footer-section {
             display: flex;
@@ -495,7 +550,7 @@
                             <td>
                                 <input type="text" list="cement-steel-list" class="item-desc" placeholder="ជ្រើសរើស ឬវាយឈ្មោះទំនិញ...">
                             </td>
-                            <td><input type="text" class="item-unit" value="តោន / ដើម"></td>
+                            <td><input type="text" class="item-unit" value="តោន"></td>
                             <td><input type="number" class="item-qty" value="1" min="0" step="any" oninput="calculateTotal()"></td>
                             <td><input type="number" class="item-price" value="0" min="0" step="any" oninput="calculateTotal()"></td>
                             <td class="item-total" style="font-weight:bold;">$0.00</td>
@@ -637,8 +692,51 @@
                 </div>
             </div>
 
+            <!-- តារាងសរុបចំនួនតោនតាមក្រុមហ៊ុនស៊ីម៉ងត៍នីមួយៗ និងចំនួនតោនសរុបទាំងអស់ -->
+            <div class="ton-summary-box">
+                <div class="ton-summary-header">
+                    <h3>📊 សរុបចំនួនតោនស៊ីម៉ងត៍តាមក្រុមហ៊ុន (Total Tons by Brand)</h3>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <label for="filter-ton-month" style="font-size:12.5px; font-weight:bold; color:#444;">ប្រចាំខែ៖</label>
+                        <input type="month" id="filter-ton-month" onchange="calculateBrandTons()" style="padding:4px 8px; border:1px solid #ccc; border-radius:4px; font-family:inherit; font-size:13px;">
+                        <button class="btn-secondary" onclick="document.getElementById('filter-ton-month').value=''; calculateBrandTons();" style="padding:4px 8px; font-size:12px;">ទាំងអស់</button>
+                    </div>
+                </div>
+                <div class="brand-grid">
+                    <div class="brand-card" style="border-top-color: #e65100;">
+                        <span>ជីបម៉ុង (Chip Mong)</span>
+                        <strong id="ton-chipmong">0 តោន</strong>
+                    </div>
+                    <div class="brand-card" style="border-top-color: #c62828;">
+                        <span>ថៃប៊ុនរ៉ុង (TBR)</span>
+                        <strong id="ton-tbr">0 តោន</strong>
+                    </div>
+                    <div class="brand-card" style="border-top-color: #1565c0;">
+                        <span>ខនស៍ (Conch)</span>
+                        <strong id="ton-conch">0 តោន</strong>
+                    </div>
+                    <div class="brand-card" style="border-top-color: #2e7d32;">
+                        <span>ចក្រីទិង (Chakrey Ting)</span>
+                        <strong id="ton-chakrey">0 តោន</strong>
+                    </div>
+                    <div class="brand-card" style="border-top-color: #ad1457;">
+                        <span>អេសស៊ីជី (SCG)</span>
+                        <strong id="ton-scg">0 តោន</strong>
+                    </div>
+                    <div class="brand-card" id="other-cement-card" style="border-top-color: #6c757d; display:none;">
+                        <span>ស៊ីម៉ងត៍ផ្សេងៗ</span>
+                        <strong id="ton-other">0 តោន</strong>
+                    </div>
+                    <div class="brand-card total-highlight">
+                        <span>🏆 ស៊ីម៉ងត៍សរុបទាំងអស់</span>
+                        <strong id="ton-grand-total">0 តោន</strong>
+                    </div>
+                </div>
+                <p id="steel-summary-note" style="margin: 8px 0 0 0; font-size: 12.5px; color: #555; text-align: right;"></p>
+            </div>
+
             <!-- ជួរប្រៀបធៀបលើកទីទិញ (ចុចដើម្បីត្រងមើលបាន) -->
-            <div class="crm-summary" style="margin-top: -4px;">
+            <div class="crm-summary" style="margin-top: 10px;">
                 <div class="stat-card clickable" onclick="quickFilterPurchase('1')" style="border-left-color: #17a2b8; background: #f0f9fb;">
                     <h4>🛒 ទិញលើកទី 1 (អតិថិជនថ្មី)</h4>
                     <p id="crm-purchase-1" style="color: #17a2b8;">0 នាក់</p>
@@ -769,7 +867,7 @@
             document.getElementById('grand-total').innerText = '$' + grandTotal.toFixed(2);
         }
 
-        function addItem(desc = '', unit = 'តោន / ដើម', qty = 1, price = 0) {
+        function addItem(desc = '', unit = 'តោន', qty = 1, price = 0) {
             const tbody = document.getElementById('invoice-items');
             const newRow = document.createElement('tr');
             newRow.innerHTML = `
@@ -882,12 +980,85 @@
             }
         }
 
+        function formatTons(num) {
+            return Number.isInteger(num) ? num : parseFloat(num.toFixed(2));
+        }
+
+        // គណនាចំនួនតោនស៊ីម៉ងត៍តាមក្រុមហ៊ុននីមួយៗ
+        function calculateBrandTons() {
+            const orders = getOrders();
+            const monthFilter = document.getElementById('filter-ton-month').value;
+
+            let chipMong = 0;
+            let tbr = 0;
+            let conch = 0;
+            let chakrey = 0;
+            let scg = 0;
+            let otherCement = 0;
+            let totalSteelQty = 0;
+
+            orders.forEach(order => {
+                if (monthFilter && (!order.date || !order.date.startsWith(monthFilter))) {
+                    return;
+                }
+                if (!order.items || !Array.isArray(order.items)) return;
+
+                order.items.forEach(item => {
+                    const desc = (item.desc || '').toLowerCase();
+                    const qty = parseFloat(item.qty) || 0;
+                    if (qty <= 0) return;
+
+                    if (desc.includes('ដែក')) {
+                        totalSteelQty += qty;
+                    } else if (desc.includes('ជីបម៉ុង') || desc.includes('អូដ្ឋ') || desc.includes('វីចម្រុះ') || desc.includes('chip mong')) {
+                        chipMong += qty;
+                    } else if (desc.includes('ថៃប៊ុនរ៉ុង') || desc.includes('តោក្រហម') || desc.includes('តោភ្នំល្អាង') || desc.includes('តោខៀវ') || desc.includes('តោបូក') || desc.includes('tbr')) {
+                        tbr += qty;
+                    } else if (desc.includes('ខនស៍') || desc.includes('conch')) {
+                        conch += qty;
+                    } else if (desc.includes('ចក្រី') || desc.includes('ឃីងដឹម') || desc.includes('chakrey')) {
+                        chakrey += qty;
+                    } else if (desc.includes('ខេរៀប') || desc.includes('ខេបូក') || desc.includes('ផ្កាយប្រាំ') || desc.includes('scg')) {
+                        scg += qty;
+                    } else if (desc.includes('ស៊ីម៉ងត៍') || desc.includes('cement')) {
+                        otherCement += qty;
+                    }
+                });
+            });
+
+            const grandTotalTons = chipMong + tbr + conch + chakrey + scg + otherCement;
+
+            document.getElementById('ton-chipmong').innerText = formatTons(chipMong) + ' តោន';
+            document.getElementById('ton-tbr').innerText = formatTons(tbr) + ' តោន';
+            document.getElementById('ton-conch').innerText = formatTons(conch) + ' តោន';
+            document.getElementById('ton-chakrey').innerText = formatTons(chakrey) + ' តោន';
+            document.getElementById('ton-scg').innerText = formatTons(scg) + ' តោន';
+            document.getElementById('ton-grand-total').innerText = formatTons(grandTotalTons) + ' តោន';
+
+            const otherCard = document.getElementById('other-cement-card');
+            if (otherCement > 0) {
+                otherCard.style.display = 'block';
+                document.getElementById('ton-other').innerText = formatTons(otherCement) + ' តោន';
+            } else {
+                otherCard.style.display = 'none';
+            }
+
+            const steelNote = document.getElementById('steel-summary-note');
+            if (totalSteelQty > 0) {
+                steelNote.innerText = `* បរិមាណដែកសំណង់លក់បានសរុប៖ ${formatTons(totalSteelQty)} (តោន / ដើម)`;
+            } else {
+                steelNote.innerText = '';
+            }
+        }
+
         function quickFilterPurchase(val) {
             document.getElementById('filter-crm-purchase').value = val;
             loadCRM();
         }
 
         function loadCRM() {
+            calculateBrandTons();
+
             const tbody = document.getElementById('crm-table-body');
             const keyword = document.getElementById('search-crm').value.toLowerCase();
             const typeFilter = document.getElementById('filter-crm-type').value;
