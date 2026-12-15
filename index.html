@@ -2,12 +2,12 @@
 <html lang="km">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CRC Construction - Team Invoice & CRM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRC Construction - Invoice & CRM System</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            --primary-color: #0056b3;
+            --primary-color: #0066cc;
             --gold-color: #d4af37;
             --secondary-color: #f4f6f9;
             --text-color: #333;
@@ -28,41 +28,40 @@
             width: 260px;
             height: 100vh;
             background-color: #fff;
-            box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
             position: fixed;
             display: flex;
             flex-direction: column;
             padding: 15px;
             box-sizing: border-box;
             z-index: 100;
-            transition: transform 0.3s ease;
         }
 
         .sidebar-brand {
             text-align: center;
-            border-bottom: 2px solid var(--gold-color);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
             padding-bottom: 15px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .sidebar-brand img {
-            width: 80px;
-            height: 80px;
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--gold-color);
         }
 
         .company-info h2 {
-            margin: 8px 0 4px;
+            margin: 5px 0 3px 0;
             font-size: 16px;
             color: var(--primary-color);
         }
 
         .company-info p {
-            margin: 0;
+            margin: 2px 0;
             font-size: 12px;
-            line-height: 1.5;
+            line-height: 1.4;
             color: #555;
         }
 
@@ -77,48 +76,32 @@
             padding: 12px 15px;
             cursor: pointer;
             border-radius: 6px;
-            margin-bottom: 6px;
-            transition: 0.2s;
+            margin-bottom: 5px;
+            transition: 0.3s;
             font-weight: bold;
-            font-size: 14px;
         }
 
         .sidebar li:hover, .sidebar li.active {
-            background-color: rgba(0, 86, 179, 0.1);
+            background-color: rgba(0, 102, 204, 0.1);
             color: var(--primary-color);
-            border-left: 4px solid var(--primary-color);
-        }
-
-        /* Mobile Header */
-        .mobile-header {
-            display: none;
-            background-color: var(--primary-color);
-            color: #fff;
-            padding: 12px 15px;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 99;
-            box-sizing: border-box;
         }
 
         /* Main Content */
         .main-content {
             margin-left: 260px;
-            padding: 25px;
+            padding: 20px;
             width: calc(100% - 260px);
             box-sizing: border-box;
         }
 
-        .box-container {
+        .invoice-box, .crm-box {
             background-color: #fff;
             padding: 25px;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            max-width: 1100px;
+            max-width: 1050px;
             margin: 0 auto;
+            position: relative;
         }
 
         .hidden {
@@ -132,18 +115,16 @@
             align-items: center;
             border-bottom: 2px solid var(--primary-color);
             padding-bottom: 15px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
+            margin-bottom: 25px;
         }
 
-        .header-left {
+        .company-brand {
             display: flex;
             align-items: center;
             gap: 15px;
         }
 
-        .header-left img {
+        .company-brand img {
             width: 70px;
             height: 70px;
             border-radius: 50%;
@@ -156,16 +137,9 @@
             font-size: 22px;
         }
 
-        .company-brand p {
-            margin: 2px 0;
-            font-size: 13px;
-            color: #555;
-        }
-
         .invoice-meta {
             text-align: right;
             font-size: 14px;
-            line-height: 1.8;
         }
 
         .form-row {
@@ -184,17 +158,16 @@
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 14px;
         }
 
         .form-group input, .form-group select {
             width: 100%;
-            padding: 9px 10px;
+            padding: 9px;
             border: 1px solid var(--border-color);
             border-radius: 4px;
             box-sizing: border-box;
             font-family: inherit;
-            font-size: 14px;
         }
 
         .table-responsive {
@@ -217,12 +190,12 @@
         }
 
         td {
-            padding: 9px 10px;
+            padding: 10px;
             border-bottom: 1px solid var(--border-color);
-            font-size: 13px;
+            font-size: 14px;
         }
 
-        td input {
+        td input, td select {
             width: 100%;
             padding: 7px;
             border: 1px solid var(--border-color);
@@ -236,31 +209,34 @@
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: bold;
+            transition: 0.3s;
             font-family: inherit;
-            transition: 0.2s;
         }
 
-        .btn-add { background-color: #28a745; color: #fff; }
+        .btn-sm { padding: 5px 10px; font-size: 12px; }
+        .btn-add { background-color: #28a745; color: #fff; margin-top: 10px; }
         .btn-save { background-color: var(--primary-color); color: #fff; }
         .btn-clear { background-color: #dc3545; color: #fff; }
         .btn-print { background-color: #6c757d; color: #fff; }
         .btn-pdf { background-color: var(--gold-color); color: #fff; }
+        .btn-telegram { background-color: #0088cc; color: #fff; }
         .btn-sync { background-color: #17a2b8; color: #fff; }
-        .btn-view { background-color: #0056b3; color: #fff; padding: 5px 10px; font-size: 12px; }
 
-        .btn:hover { opacity: 0.88; }
+        .btn:hover { opacity: 0.9; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        /* Stat Cards */
         .stat-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            display: flex;
             gap: 15px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
         }
 
         .stat-card {
+            flex: 1;
+            min-width: 160px;
             padding: 15px;
             border-radius: 8px;
             background-color: var(--secondary-color);
@@ -268,221 +244,248 @@
             font-size: 14px;
         }
 
-        .stat-card strong {
-            display: block;
-            font-size: 20px;
-            margin-top: 5px;
-            color: var(--primary-color);
-        }
-
-        .stat-card.paid { border-left-color: #28a745; }
-        .stat-card.paid strong { color: #28a745; }
-        .stat-card.unpaid { border-left-color: #dc3545; }
-        .stat-card.unpaid strong { color: #dc3545; }
-
         .badge {
-            padding: 4px 10px;
+            padding: 5px 10px;
             border-radius: 12px;
             font-size: 12px;
             font-weight: bold;
+            cursor: pointer;
             display: inline-block;
+            border: 1px solid transparent;
         }
 
-        .badge-paid { background-color: #d4edda; color: #155724; }
-        .badge-unpaid { background-color: #f8d7da; color: #721c24; }
+        .badge-paid { background-color: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .badge-unpaid { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb; }
 
-        .invoice-footer {
-            margin-top: 30px;
-            display: flex;
-            justify-content: space-between;
-            border-top: 1px dashed #ccc;
-            padding-top: 20px;
-            font-size: 13px;
+        /* តារាងសង្ខេបតោនតាមក្រុមហ៊ុន */
+        .brand-summary-box {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
         }
 
-        .sig-box {
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .brand-item {
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
             text-align: center;
-            width: 200px;
-        }
-
-        .sig-line {
-            margin-top: 50px;
-            border-top: 1px solid #333;
-            padding-top: 5px;
-        }
-
-        @media (max-width: 768px) {
-            .mobile-header { display: flex; }
-            .sidebar { transform: translateX(-100%); top: 48px; height: calc(100vh - 48px); }
-            .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; width: 100%; padding: 65px 12px 20px; }
         }
 
         @media print {
-            .sidebar, .mobile-header, .no-print { display: none !important; }
-            body { background-color: #fff; }
-            .main-content { margin: 0; padding: 0; width: 100%; }
-            .box-container { box-shadow: none; padding: 0; max-width: 100%; }
-            input, select { border: none !important; background: transparent !important; appearance: none; padding: 0 !important; }
+            .sidebar, .no-print { display: none !important; }
+            body { background-color: #fff; padding: 0; }
+            .main-content { margin: 0; width: 100%; padding: 0; }
+            .invoice-box { box-shadow: none; width: 100%; max-width: none; padding: 0; }
+            input, select { border: none !important; background: transparent !important; appearance: none; -webkit-appearance: none; }
         }
     </style>
 </head>
 <body>
 
-<!-- Mobile Top Bar -->
-<div class="mobile-header no-print">
-    <strong>CRC CONSTRUCTION</strong>
-    <button class="btn btn-pdf" onclick="toggleSidebar()" style="padding: 5px 10px;">☰ ម៉ឺនុយ</button>
-</div>
-
-<!-- Sidebar -->
-<div class="sidebar no-print" id="sidebar">
+<div class="sidebar no-print">
     <div class="sidebar-brand">
         <img src="https://raw.githubusercontent.com/siek-seour/siek-seour.github.io/main/CRC_LOGO.jpg" alt="CRC Logo">
         <div class="company-info">
             <h2>CRC CONSTRUCTION</h2>
-            <p>ផ្គត់ផ្គង់ស៊ីម៉ង់ត៍ ដែក និងសម្ភារៈសំណង់</p>
-            <p>Tel: 016 888 443 / 081 498 797</p>
+            <p>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ & ដែក)</p>
+            <p>ទូរស័ព្ទ: 016 888 443 / 081 498 797</p>
         </div>
     </div>
     <ul>
-        <li class="active" onclick="showSection('new-invoice', this)">📝 បង្កើតវិក្កយបត្រថ្មី</li>
+        <li class="active" onclick="showSection('new-invoice', this)">📝 វិក្កយបត្រថ្មី</li>
         <li onclick="showSection('order-list', this)">📋 បញ្ជីវិក្កយបត្រ & ទូទាត់</li>
-        <li onclick="showSection('crm-report', this)">📊 របាយការណ៍ & CRM</li>
+        <li onclick="showSection('crm-report', this)">👥 របាយការណ៍អតិថិជន (CRM)</li>
     </ul>
-    <button class="btn btn-sync" onclick="syncFromGoogleSheets()" style="width: 100%;">🔄 ទាញទិន្នន័យរួម (Sync)</button>
 </div>
 
+<!-- បញ្ជីប្រភេទស៊ីម៉ង់ត៍តាមក្រុមហ៊ុនទាំង ៥ និងដែក -->
+<datalist id="products">
+    <!-- ជីបម៉ុង -->
+    <option value="ស៊ីម៉ង់ត៍អូដ្ឋរៀប 52.5">
+    <option value="ស៊ីម៉ង់ត៍អូដ្ឋបូក 32.5">
+    <option value="ស៊ីម៉ង់ត៍ វីចម្រុះ 42.5">
+    <!-- ថៃប៊ុនរ៉ុង -->
+    <option value="ស៊ីម៉ង់ត៍តោក្រហម 52.5">
+    <option value="ស៊ីម៉ង់ត៍តោភ្នំល្អាង 42.5">
+    <option value="ស៊ីម៉ង់ត៍តោខៀវL1 42.5">
+    <option value="ស៊ីម៉ង់ត៍តោបូក 32.5">
+    <!-- ខនស៍ស៊ីមែន -->
+    <option value="ស៊ីម៉ង់ត៍ខនស៍លឿន 52.5">
+    <option value="ស៊ីម៉ង់ត៍ខនស៍ឆ្នូតL1 42.5">
+    <option value="ស៊ីម៉ង់ត៍ខនស៍ឆ្នូតL2 42.5">
+    <option value="ស៊ីម៉ង់ត៍ខនស៍បៃតង 32.5">
+    <!-- ចក្រីទិង -->
+    <option value="ស៊ីម៉ង់ត៍ចក្រីរៀប 52.5">
+    <option value="ស៊ីម៉ង់ត៍ចក្រីបូក 32.5">
+    <option value="ស៊ីម៉ង់ត៍ឃីងដឹមL1 42.5">
+    <option value="ស៊ីម៉ង់ត៍ឃីងដឹមL2 42.5">
+    <!-- SCG -->
+    <option value="ស៊ីម៉ង់ត៍ខេរៀប 52.5">
+    <option value="ស៊ីម៉ង់ត៍ខេបូក 32.5">
+    <option value="ស៊ីម៉ង់ត៍ផ្កាយប្រាំ 42.5">
+    <!-- ដែកសំណង់ -->
+    <option value="ដែកថ្នាំងអំពៅ HV">
+    <option value="ដែកថ្នាំងអំពៅ LV">
+    <option value="ដែកថ្នាំងអំពៅ HVS SD295">
+    <option value="ដែកថ្នាំងអំពៅ HV SD390">
+    <option value="ដែកថ្នាំងអំពៅ HDS">
+    <option value="ដែកកាយេ 6.5mm">
+</datalist>
+
 <div class="main-content">
-    <!-- 1. NEW INVOICE SECTION -->
-    <div id="new-invoice" class="box-container">
-        <div class="invoice-header">
-            <div class="header-left">
-                <img src="https://raw.githubusercontent.com/siek-seour/siek-seour.github.io/main/CRC_LOGO.jpg" alt="Logo">
+    <!-- ១. ផ្ទាំងវិក្កយបត្រថ្មី -->
+    <div id="new-invoice" class="invoice-box">
+        <div id="printable-area">
+            <div class="invoice-header">
                 <div class="company-brand">
-                    <h1>CRC CONSTRUCTION</h1>
-                    <p>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ដឹកជញ្ជូនផ្ទាល់ពីរោងចក្រ)</p>
-                    <p>ទូរស័ព្ទ៖ 016 888 443 / 081 498 797</p>
+                    <img src="https://raw.githubusercontent.com/siek-seour/siek-seour.github.io/main/CRC_LOGO.jpg" alt="Logo">
+                    <div>
+                        <h1>វិក្កយបត្រ / INVOICE</h1>
+                        <p style="margin: 2px 0; font-size: 13px; color: #555;">CRC CONSTRUCTION - ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ</p>
+                        <p style="margin: 0; font-size: 12px; color: #555;">ទូរស័ព្ទ៖ 016 888 443 / 081 498 797</p>
+                    </div>
+                </div>
+                <div class="invoice-meta">
+                    <strong>លេខវិក្កយបត្រ៖</strong> <span id="inv-number" style="color: #dc3545; font-weight: bold;">INV-2026-001</span><br>
+                    <strong>កាលបរិច្ឆេទ៖</strong> <input type="date" id="inv-date" style="border: 1px solid #ddd; padding: 3px; border-radius: 4px;">
                 </div>
             </div>
-            <div class="invoice-meta">
-                <h2 style="margin:0; color:var(--primary-color);">វិក្កយបត្រ / INVOICE</h2>
-                <strong>លេខ៖</strong> <span id="inv-number">INV-2026-001</span><br>
-                <strong>កាលបរិច្ឆេទ៖</strong> <input type="date" id="inv-date" style="width:auto; padding:3px;">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ឈ្មោះអតិថិជន (Customer):</label>
+                    <input type="text" id="customer-name" list="customer-list" placeholder="បញ្ចូល ឬជ្រើសរើសឈ្មោះអតិថិជន" onchange="autoFillCustomer()">
+                    <datalist id="customer-list"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>ប្រភេទអតិថិជន:</label>
+                    <select id="customer-type">
+                        <option value="អ្នកសាងសង់ (Contractor)">អ្នកសាងសង់ (Contractor)</option>
+                        <option value="ម្ចាស់ផ្ទះ (Owner)">ម្ចាស់ផ្ទះ (Owner)</option>
+                        <option value="ដេប៉ូ (Depot)">ដេប៉ូ (Depot)</option>
+                        <option value="ភ្នាក់ងារ (Agent)">ភ្នាក់ងារ (Agent)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>លេខទូរស័ព្ទ (Phone):</label>
+                    <input type="text" id="phone" placeholder="012 345 678">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="flex: 2;">
+                    <label>ទីតាំងដឹកជញ្ជូន (Delivery Address):</label>
+                    <input type="text" id="address" placeholder="បញ្ចូលអាសយដ្ឋានដឹកជញ្ជូន ឬខេត្ត">
+                </div>
+                <div class="form-group">
+                    <label>បុគ្គលិកលក់ (Sales Rep):</label>
+                    <input type="text" id="sales-rep" placeholder="ឈ្មោះអ្នកបញ្ចូលវិក្កយបត្រ...">
+                </div>
+                <div class="form-group">
+                    <label for="pay-status">ស្ថានភាពទូទាត់៖</label>
+                    <select id="pay-status">
+                        <option value="បានទូទាត់">✅ បានទូទាត់</option>
+                        <option value="ជំពាក់">⏳ ជំពាក់</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">បរិយាយមុខទំនិញ (Item Description)</th>
+                            <th style="width: 12%;">ឯកតា (Unit)</th>
+                            <th style="width: 13%;">ចំនួន (Qty)</th>
+                            <th style="width: 15%;">តម្លៃ ($)</th>
+                            <th style="width: 15%;">សរុប ($)</th>
+                            <th style="width: 5%;" class="no-print">លុប</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items">
+                        <tr>
+                            <td><input type="text" class="item-desc" list="products" placeholder="ជ្រើសរើសប្រភេទស៊ីម៉ង់ត៍..."></td>
+                            <td>
+                                <select class="item-unit" onchange="calculateTotal()">
+                                    <option value="តោន">តោន</option>
+                                    <option value="បាវ">បាវ</option>
+                                    <option value="ដើម">ដើម</option>
+                                    <option value="គីឡូ">គីឡូ</option>
+                                </select>
+                            </td>
+                            <td><input type="number" class="item-qty" value="1" step="any" oninput="calculateTotal()"></td>
+                            <td><input type="number" class="item-price" value="0" step="any" oninput="calculateTotal()"></td>
+                            <td><span class="item-total" style="font-weight: bold;">$0.00</span></td>
+                            <td class="no-print"><button class="btn btn-clear btn-sm" onclick="removeItem(this)">✕</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn btn-add no-print" onclick="addItem()">+ បន្ថែមមុខទំនិញ (Add Item)</button>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 16px;">
+                <div><strong>បរិមាណសរុប៖</strong> <span id="total-tons-inv">0</span> តោន</div>
+                <div style="font-size: 20px;"><strong>ទឹកប្រាក់សរុប (Grand Total):</strong> <span id="grand-total" style="color: var(--primary-color); font-weight: bold;">$0.00</span></div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 15px;">
+                <!-- ដាក់ Link រូបភាព QR Code ធនាគាររបស់អ្នកនៅកន្លែង src ខាងក្រោម -->
+                <img src="https://via.placeholder.com/150?text=QR+PAYMENT" alt="QR Code" style="width: 145px; height: 145px; border: 2px dashed #ccc; padding: 5px;">
+                <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">ស្កេន QR Code ដើម្បីទូទាត់ប្រាក់</p>
             </div>
         </div>
 
-        <div class="form-row">
-            <div class="form-group">
-                <label>ឈ្មោះអតិថិជន (Customer):</label>
-                <input type="text" id="customer-name" list="customer-suggestions" placeholder="បញ្ចូលឈ្មោះអតិថិជន...">
-                <datalist id="customer-suggestions"></datalist>
-            </div>
-            <div class="form-group">
-                <label>ប្រភេទអតិថិជន:</label>
-                <select id="customer-type">
-                    <option value="អ្នកសាងសង់ (Contractor)">អ្នកសាងសង់ (Contractor)</option>
-                    <option value="ម្ចាស់ផ្ទះ (Owner)">ម្ចាស់ផ្ទះ (Owner)</option>
-                    <option value="ដេប៉ូ (Depot)">ដេប៉ូ (Depot)</option>
-                    <option value="ភ្នាក់ងារ (Agent)">ភ្នាក់ងារ (Agent)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>លេខទូរស័ព្ទ (Phone):</label>
-                <input type="text" id="phone" placeholder="012 345 678">
-            </div>
-        </div>
-
-        <div class="form-row">
-            <div class="form-group" style="flex: 2;">
-                <label>ទីតាំងដឹកជញ្ជូន (Delivery Address):</label>
-                <input type="text" id="address" placeholder="បញ្ចូលអាសយដ្ឋានដឹកជញ្ជូន ឬខេត្ត...">
-            </div>
-            <div class="form-group">
-                <label>បុគ្គលិកលក់ (Sales Rep):</label>
-                <input type="text" id="sales-rep" list="rep-suggestions" value="Siek Seour" placeholder="ឈ្មោះបុគ្គលិកលក់">
-                <datalist id="rep-suggestions">
-                    <option value="Siek Seour">
-                    <option value="Ratha Mov">
-                </datalist>
-            </div>
-            <div class="form-group">
-                <label for="pay-status">ស្ថានភាពទូទាត់៖</label>
-                <select id="pay-status">
-                    <option value="បានទូទាត់">បានទូទាត់ (Paid)</option>
-                    <option value="ជំពាក់">ជំពាក់ (Unpaid)</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 38%;">បរិយាយមុខទំនិញ (Item Description)</th>
-                        <th style="width: 14%;">ឯកតា (Unit)</th>
-                        <th style="width: 14%;">ចំនួន (Qty)</th>
-                        <th style="width: 14%;">តម្លៃ ($)</th>
-                        <th style="width: 14%;">សរុប ($)</th>
-                        <th class="no-print" style="width: 6%;">លុប</th>
-                    </tr>
-                </thead>
-                <tbody id="invoice-items">
-                    <tr>
-                        <td><input type="text" class="item-desc" placeholder="ឧ. ស៊ីម៉ង់ត៍ ជីបម៉ុង / ដែក HV..."></td>
-                        <td><input type="text" class="item-unit" value="តោន"></td>
-                        <td><input type="number" class="item-qty" value="1" step="any" oninput="calculateTotal()"></td>
-                        <td><input type="number" class="item-price" value="0" step="any" oninput="calculateTotal()"></td>
-                        <td><span class="item-total" style="font-weight: bold;">$0.00</span></td>
-                        <td class="no-print"><button class="btn btn-clear" onclick="removeItem(this)">✕</button></td>
-                    </tr>
-                </tbody>
-            </table>
-            <button class="btn btn-add no-print" onclick="addItem()">+ បន្ថែមមុខទំនិញ (Add Item)</button>
-        </div>
-
-        <div style="text-align: right; margin: 20px 0; font-size: 18px;">
-            <strong>ចំនួនតោនសរុប៖</strong> <span id="total-tons-display" style="margin-right: 20px;">0 តោន</span>
-            <strong>ទឹកប្រាក់សរុប (Grand Total):</strong> <span id="grand-total" style="color: var(--primary-color); font-size: 22px;">$0.00</span>
-        </div>
-
-        <div class="invoice-footer">
-            <div class="sig-box">
-                <div>ហត្ថលេខាអ្នកទិញ / Customer</div>
-                <div class="sig-line"></div>
-            </div>
-            <div class="sig-box">
-                <div>ហត្ថលេខាអ្នកលក់ / Seller</div>
-                <div class="sig-line"></div>
-            </div>
-        </div>
-
-        <div class="form-row no-print" style="justify-content: flex-end; margin-top: 25px;">
-            <button class="btn btn-save" id="btn-save-inv" onclick="saveInvoice()">💾 រក្សាទុកទៅ Google Sheets</button>
+        <div class="form-row no-print" style="justify-content: flex-end; border-top: 1px solid #eee; padding-top: 15px;">
+            <button class="btn btn-save" id="btn-save" onclick="saveInvoice()">💾 រក្សាទុកចូល Google Sheets</button>
+            <button class="btn btn-telegram" onclick="sendTelegramManual()">✈️ ផ្ញើ Telegram</button>
             <button class="btn btn-clear" onclick="clearInvoice()">📄 វិក្កយបត្រថ្មី (Clear)</button>
             <button class="btn btn-print" onclick="window.print()">🖨️ បោះពុម្ព (Print)</button>
             <button class="btn btn-pdf" onclick="generatePDF()">📥 ទាញយក PDF</button>
         </div>
     </div>
 
-    <!-- 2. ORDER LIST SECTION -->
-    <div id="order-list" class="box-container hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
-            <h2 style="margin:0;">បញ្ជីវិក្កយបត្រទាំងអស់</h2>
-            <button class="btn btn-sync" onclick="syncFromGoogleSheets()">🔄 ធ្វើបច្ចុប្បន្នភាពទិន្នន័យ</button>
+    <!-- ២. ផ្ទាំងបញ្ជីវិក្កយបត្រ និងបូកសរុបស៊ីម៉ង់ត៍តាមក្រុមហ៊ុន -->
+    <div id="order-list" class="invoice-box hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="margin: 0; color: var(--primary-color);">📋 បញ្ជីវិក្កយបត្រ និងស្ថានភាពទូទាត់</h2>
+            <button class="btn btn-sync btn-sm" onclick="fetchFromGoogleSheets()">🔄 ទាញទិន្នន័យថ្មីពី Google Sheets</button>
         </div>
+
+        <!-- តារាងបូកសរុបបរិមាណស៊ីម៉ង់ត៍តាមក្រុមហ៊ុនទាំង ៥ -->
+        <div class="brand-summary-box">
+            <strong style="color: var(--primary-color);">📊 បូកសរុបបរិមាណស៊ីម៉ង់ត៍តាមក្រុមហ៊ុន (គិតជាតោន)៖</strong>
+            <div class="brand-grid">
+                <div class="brand-item"><small>ជីបម៉ុង (Chip Mong)</small><br><strong id="ton-chipmong" style="color: #0066cc;">0 តោន</strong></div>
+                <div class="brand-item"><small>ថៃប៊ុនរ៉ុង (TBR)</small><br><strong id="ton-tbr" style="color: #0066cc;">0 តោន</strong></div>
+                <div class="brand-item"><small>ខនស៍ស៊ីមែន (Conch)</small><br><strong id="ton-conch" style="color: #0066cc;">0 តោន</strong></div>
+                <div class="brand-item"><small>ចក្រីទិង (Chakrey Ting)</small><br><strong id="ton-chakrey" style="color: #0066cc;">0 តោន</strong></div>
+                <div class="brand-item"><small>SCG (K-Cement)</small><br><strong id="ton-scg" style="color: #0066cc;">0 តោន</strong></div>
+            </div>
+        </div>
+
         <div class="form-row">
-            <div class="form-group" style="flex:2;">
-                <input type="text" id="search-order" placeholder="ស្វែងរកតាមឈ្មោះអតិថិជន លេខវិក្កយបត្រ ឬលេខទូរស័ព្ទ..." onkeyup="loadOrders()">
+            <div class="form-group" style="flex: 2;">
+                <input type="text" id="search-order" placeholder="🔍 ស្វែងរកតាមឈ្មោះអតិថិជន លេខវិក្កយបត្រ ឬលេខទូរស័ព្ទ..." onkeyup="loadOrders()">
             </div>
             <div class="form-group">
-                <select id="filter-order-status" onchange="loadOrders()">
+                <select id="filter-status" onchange="loadOrders()">
                     <option value="">គ្រប់ស្ថានភាពទូទាត់</option>
-                    <option value="បានទូទាត់">បានទូទាត់</option>
-                    <option value="ជំពាក់">ជំពាក់</option>
+                    <option value="បានទូទាត់">✅ បានទូទាត់</option>
+                    <option value="ជំពាក់">⏳ ជំពាក់</option>
                 </select>
             </div>
         </div>
+
         <div class="table-responsive">
             <table>
                 <thead>
@@ -490,9 +493,9 @@
                         <th>កាលបរិច្ឆេទ</th>
                         <th>លេខវិក្កយបត្រ</th>
                         <th>អតិថិជន</th>
+                        <th>ប្រភេទស៊ីម៉ង់ត៍ / ទំនិញ</th>
                         <th>បុគ្គលិកលក់</th>
-                        <th>មុខទំនិញ</th>
-                        <th>ស្ថានភាពទូទាត់</th>
+                        <th>ស្ថានភាព (ចុចដើម្បីប្ដូរ)</th>
                         <th>ទឹកប្រាក់សរុប</th>
                         <th>សកម្មភាព</th>
                     </tr>
@@ -502,50 +505,41 @@
         </div>
     </div>
 
-    <!-- 3. CRM & MONTHLY REPORT SECTION -->
-    <div id="crm-report" class="box-container hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
-            <h2 style="margin:0;">ផ្ទាំងសង្ខេបប្រចាំខែ & របាយការណ៍អតិថិជន (CRM)</h2>
-            <button class="btn btn-sync" onclick="syncFromGoogleSheets()">🔄 ទាញទិន្នន័យរួម</button>
+    <!-- ៣. ផ្ទាំងរបាយការណ៍អតិថិជន (CRM) -->
+    <div id="crm-report" class="crm-box hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="margin: 0; color: var(--primary-color);">👥 របាយការណ៍អតិថិជន (CRM)</h2>
+            <button class="btn btn-sync btn-sm" onclick="fetchFromGoogleSheets()">🔄 ធ្វើបច្ចុប្បន្នភាពទិន្នន័យ</button>
         </div>
 
-        <div class="form-row">
-            <div class="form-group">
-                <label>ជ្រើសរើសខែ (ប្រចាំខែ)៖</label>
-                <input type="month" id="filter-crm-month" onchange="loadCRM()">
-            </div>
-            <div class="form-group">
-                <label>បុគ្គលិកលក់៖</label>
-                <select id="filter-crm-rep" onchange="loadCRM()">
-                    <option value="">គ្រប់បុគ្គលិកលក់</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>ប្រភេទអតិថិជន៖</label>
-                <select id="filter-crm-type" onchange="loadCRM()">
-                    <option value="">គ្រប់ប្រភេទអតិថិជន</option>
-                    <option value="អ្នកសាងសង់ (Contractor)">អ្នកសាងសង់</option>
-                    <option value="ម្ចាស់ផ្ទះ (Owner)">ម្ចាស់ផ្ទះ</option>
-                    <option value="ដេប៉ូ (Depot)">ដេប៉ូ</option>
-                    <option value="ភ្នាក់ងារ (Agent)">ភ្នាក់ងារ</option>
-                </select>
-            </div>
+        <div class="crm-filters">
+            <input type="text" id="search-rep" placeholder="🔍 ស្វែងរកឈ្មោះបុគ្គលិកលក់..." onkeyup="loadCRM()" style="padding: 9px; border: 1px solid #ddd; border-radius: 4px; width: 220px;">
+            <select id="filter-purchase" onchange="loadCRM()" style="padding: 9px; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="">គ្រប់ចំនួនដងនៃការទិញ</option>
+                <option value="2">២ វិក្កយបត្រឡើងទៅ</option>
+                <option value="5">៥ វិក្កយបត្រឡើងទៅ</option>
+            </select>
+            <select id="filter-type" onchange="loadCRM()" style="padding: 9px; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="">គ្រប់ប្រភេទអតិថិជន</option>
+                <option value="អ្នកសាងសង់ (Contractor)">អ្នកសាងសង់ (Contractor)</option>
+                <option value="ម្ចាស់ផ្ទះ (Owner)">ម្ចាស់ផ្ទះ (Owner)</option>
+                <option value="ដេប៉ូ (Depot)">ដេប៉ូ (Depot)</option>
+                <option value="ភ្នាក់ងារ (Agent)">ភ្នាក់ងារ (Agent)</option>
+            </select>
         </div>
 
         <div class="stat-cards">
-            <div class="stat-card">ចំនួនវិក្កយបត្រសរុប<strong id="total-orders">0</strong></div>
-            <div class="stat-card">ចំនួនតោនសរុប<strong id="total-tons-stat">0 តោន</strong></div>
-            <div class="stat-card">ចំណូលសរុប<strong id="total-revenue">$0.00</strong></div>
-            <div class="stat-card paid">បានទូទាត់រួច<strong id="total-paid">$0.00</strong></div>
-            <div class="stat-card unpaid">នៅជំពាក់សរុប<strong id="total-unpaid">$0.00</strong></div>
+            <div class="stat-card">ចំនួនអតិថិជនសរុប: <strong id="total-customers">0</strong> នាក់</div>
+            <div class="stat-card">ចំនួនការបញ្ជាទិញសរុប: <strong id="total-orders">0</strong> លើក</div>
+            <div class="stat-card" style="border-left-color: #28a745;">បានទូទាត់រួច: <strong id="crm-paid" style="color: #28a745;">$0.00</strong></div>
+            <div class="stat-card" style="border-left-color: #dc3545;">នៅជំពាក់សរុប: <strong id="crm-unpaid" style="color: #dc3545;">$0.00</strong></div>
         </div>
 
-        <h3>បញ្ជីសង្ខេបតាមអតិថិជន</h3>
         <div class="table-responsive">
             <table>
                 <thead>
                     <tr>
-                        <th>លរ</th>
+                        <th>ល.រ</th>
                         <th>ឈ្មោះអតិថិជន</th>
                         <th>ប្រភេទ</th>
                         <th>បុគ្គលិកលក់</th>
@@ -563,29 +557,26 @@
 </div>
 
 <script>
-    const STORAGE_KEY = 'crc_orders_v3';
-    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwA6I2BfYHQKN20j4kQD5CZEyNldCTEujmh8-ihIEVkFhvWlhzFviHPu8lb1y0hdyvM/exec";
+    const STORAGE_KEY = 'crc_orders_v5';
+    // ដាក់ Link Google Apps Script Web App របស់អ្នកនៅទីនេះ
+    const GOOGLE_SHEET_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
 
     window.onload = function() {
         document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
         generateNextInvoiceNumber();
-        populateFilters();
+        updateCustomerDatalist();
         loadOrders();
         loadCRM();
-        // ទាញទិន្នន័យរួមពី Google Sheets ដោយស្វ័យប្រវត្តិពេលបើកកម្មវិធី
-        syncFromGoogleSheets(true);
+        if (GOOGLE_SHEET_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+            fetchFromGoogleSheets(true);
+        }
     };
 
-    function toggleSidebar() {
-        document.getElementById('sidebar').classList.toggle('open');
-    }
-
-    function showSection(sectionId, el) {
+    function showSection(sectionId, element) {
         document.querySelectorAll('.main-content > div').forEach(div => div.classList.add('hidden'));
         document.getElementById(sectionId).classList.remove('hidden');
         document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
-        if (el) el.classList.add('active');
-        document.getElementById('sidebar').classList.remove('open');
+        if (element) element.classList.add('active');
     }
 
     function getOrders() {
@@ -595,19 +586,33 @@
 
     function generateNextInvoiceNumber() {
         let orders = getOrders();
-        let nextNum = "000" + (orders.length + 1);
-        document.getElementById('inv-number').innerText = "INV-2026-" + nextNum.slice(-3);
+        let maxNum = 0;
+        orders.forEach(o => {
+            if (o.id && o.id.includes('-')) {
+                let num = parseInt(o.id.split('-').pop());
+                if (!isNaN(num) && num > maxNum) maxNum = num;
+            }
+        });
+        let nextNum = ("000" + (maxNum + 1)).slice(-3);
+        document.getElementById('inv-number').innerText = "INV-2026-" + nextNum;
     }
 
     function addItem(desc = '', unit = 'តោន', qty = 1, price = 0) {
         let html = `
             <tr>
-                <td><input type="text" class="item-desc" value="${desc}" placeholder="ឧ. ស៊ីម៉ង់ត៍ ជីបម៉ុង / ដែក HV..."></td>
-                <td><input type="text" class="item-unit" value="${unit}"></td>
+                <td><input type="text" class="item-desc" list="products" value="${desc}" placeholder="ជ្រើសរើសប្រភេទស៊ីម៉ង់ត៍..."></td>
+                <td>
+                    <select class="item-unit" onchange="calculateTotal()">
+                        <option value="តោន" ${unit === 'តោន' ? 'selected' : ''}>តោន</option>
+                        <option value="បាវ" ${unit === 'បាវ' ? 'selected' : ''}>បាវ</option>
+                        <option value="ដើម" ${unit === 'ដើម' ? 'selected' : ''}>ដើម</option>
+                        <option value="គីឡូ" ${unit === 'គីឡូ' ? 'selected' : ''}>គីឡូ</option>
+                    </select>
+                </td>
                 <td><input type="number" class="item-qty" value="${qty}" step="any" oninput="calculateTotal()"></td>
                 <td><input type="number" class="item-price" value="${price}" step="any" oninput="calculateTotal()"></td>
                 <td><span class="item-total" style="font-weight: bold;">$0.00</span></td>
-                <td class="no-print"><button class="btn btn-clear" onclick="removeItem(this)">✕</button></td>
+                <td class="no-print"><button class="btn btn-clear btn-sm" onclick="removeItem(this)">✕</button></td>
             </tr>
         `;
         document.getElementById('invoice-items').insertAdjacentHTML('beforeend', html);
@@ -629,14 +634,32 @@
         document.querySelectorAll('#invoice-items tr').forEach(row => {
             let qty = parseFloat(row.querySelector('.item-qty').value) || 0;
             let price = parseFloat(row.querySelector('.item-price').value) || 0;
-            let unit = row.querySelector('.item-unit').value;
+            let unit = row.querySelector('.item-unit').value || '';
             let sum = qty * price;
             row.querySelector('.item-total').innerText = '$' + sum.toFixed(2);
             total += sum;
-            if (unit.includes('តោន')) totalTons += qty;
+            if (unit === 'តោន') totalTons += qty;
+            if (unit === 'បាវ') totalTons += (qty * 0.05);
         });
         document.getElementById('grand-total').innerText = '$' + total.toFixed(2);
-        document.getElementById('total-tons-display').innerText = totalTons + ' តោន';
+        document.getElementById('total-tons-inv').innerText = Number(totalTons.toFixed(2));
+    }
+
+    function updateCustomerDatalist() {
+        let orders = getOrders();
+        let unique = [...new Set(orders.map(o => o.customer))];
+        document.getElementById('customer-list').innerHTML = unique.map(c => `<option value="${c}">`).join('');
+    }
+
+    function autoFillCustomer() {
+        let name = document.getElementById('customer-name').value;
+        let match = getOrders().slice().reverse().find(o => o.customer.toLowerCase() === name.toLowerCase());
+        if (match) {
+            document.getElementById('customer-type').value = match.customerType || 'អ្នកសាងសង់ (Contractor)';
+            document.getElementById('phone').value = match.phone || '';
+            document.getElementById('address').value = match.address || '';
+            document.getElementById('sales-rep').value = match.salesRep || '';
+        }
     }
 
     async function saveInvoice() {
@@ -646,27 +669,27 @@
             return;
         }
 
-        const saveBtn = document.getElementById('btn-save-inv');
-        saveBtn.innerText = '⏳ កំពុងបញ្ជូនទៅ Google Sheets...';
+        const saveBtn = document.getElementById('btn-save');
+        saveBtn.innerText = '⏳ កំពុងបញ្ជូនទៅ Google Sheets & Telegram...';
         saveBtn.disabled = true;
 
-        let items = [];
         let itemSummary = [];
-        let totalTons = 0;
+        let itemsRaw = [];
+        let totalTons = parseFloat(document.getElementById('total-tons-inv').innerText) || 0;
 
         document.querySelectorAll('#invoice-items tr').forEach(row => {
             let desc = row.querySelector('.item-desc').value.trim();
             let qty = parseFloat(row.querySelector('.item-qty').value) || 0;
-            let unit = row.querySelector('.item-unit').value.trim();
+            let unit = row.querySelector('.item-unit').value;
             let price = parseFloat(row.querySelector('.item-price').value) || 0;
             if (desc) {
-                items.push({ desc, unit, qty, price });
-                itemSummary.push(`${desc} (${qty} ${unit} x $${price})`);
-                if (unit.includes('តោន')) totalTons += qty;
+                itemSummary.push(`${desc} (${qty} ${unit})`);
+                itemsRaw.push({ desc, unit, qty, price });
             }
         });
 
         let orderData = {
+            action: 'createInvoice',
             id: document.getElementById('inv-number').innerText,
             date: document.getElementById('inv-date').value,
             customer: customer,
@@ -675,8 +698,8 @@
             address: document.getElementById('address').value.trim(),
             salesRep: document.getElementById('sales-rep').value.trim(),
             payStatus: document.getElementById('pay-status').value,
-            items: items,
             itemSummary: itemSummary.join(', '),
+            itemsRaw: JSON.stringify(itemsRaw),
             totalTons: totalTons,
             grandTotal: parseFloat(document.getElementById('grand-total').innerText.replace('$', '')) || 0
         };
@@ -685,59 +708,108 @@
         orders.push(orderData);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
 
-        try {
+        if (GOOGLE_SHEET_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+            try {
+                await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(orderData)
+                });
+                alert('✅ រក្សាទុកចូល Google Sheets និងផ្ញើ Telegram ជោគជ័យ!');
+            } catch (err) {
+                alert('⚠️ រក្សាទុកក្នុងម៉ាស៊ីនរួចរាល់ ប៉ុន្តែមិនអាចភ្ជាប់ Google Sheets បានទេ!');
+            }
+        } else {
+            alert('✅ រក្សាទុកក្នុងប្រព័ន្ធរួចរាល់! (កុំភ្លេចដាក់ Link Google Apps Script)');
+        }
+
+        saveBtn.innerText = '💾 រក្សាទុកចូល Google Sheets';
+        saveBtn.disabled = false;
+        clearInvoice();
+        generateNextInvoiceNumber();
+        updateCustomerDatalist();
+        loadOrders();
+        loadCRM();
+    }
+
+    async function sendTelegramManual() {
+        let customer = document.getElementById('customer-name').value.trim() || 'មិនបានបញ្ជាក់';
+        let grandTotal = document.getElementById('grand-total').innerText;
+        let salesRep = document.getElementById('sales-rep').value.trim() || 'មិនបានបញ្ជាក់';
+        let status = document.getElementById('pay-status').value;
+
+        let msg = `🧾 *វិក្កយបត្រ CRC CONSTRUCTION*\n` +
+                  `🆔 លេខ៖ ${document.getElementById('inv-number').innerText}\n` +
+                  `👤 អតិថិជន៖ ${customer}\n` +
+                  `👨‍💼 អ្នកលក់៖ ${salesRep}\n` +
+                  `💰 ទឹកប្រាក់សរុប៖ ${grandTotal} (${status})`;
+
+        if (GOOGLE_SHEET_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
             await fetch(GOOGLE_SHEET_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(orderData)
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ action: 'sendTelegram', message: msg })
             });
-            alert('✅ រក្សាទុកវិក្កយបត្រចូល Google Sheets បានជោគជ័យ!');
-        } catch (err) {
-            alert('⚠️ រក្សាទុកក្នុងម៉ាស៊ីនរួចរាល់ ប៉ុន្តែការតភ្ជាប់អ៊ីនធឺណិតមានបញ្ហា!');
-        } finally {
-            saveBtn.innerText = '💾 រក្សាទុកទៅ Google Sheets';
-            saveBtn.disabled = false;
-            clearInvoice();
-            generateNextInvoiceNumber();
-            populateFilters();
-            loadOrders();
-            loadCRM();
+            alert('✈️ បានផ្ញើសារទៅកាន់ Telegram រួចរាល់!');
+        } else {
+            alert('សូមដាក់ Link Google Apps Script ជាមុនសិន!');
         }
     }
 
-    // ទាញទិន្នន័យរួមពី Google Sheets មកបង្ហាញលើគ្រប់ឧបករណ៍
-    async function syncFromGoogleSheets(silent = false) {
+    // ប៊ូតុងចុចផ្លាស់ប្តូរស្ថានភាពទូទាត់ (បានទូទាត់ <-> ជំពាក់) និងអាប់ដេតទៅ Google Sheets
+    async function togglePayStatus(invoiceId) {
+        let orders = getOrders();
+        let target = orders.find(o => o.id === invoiceId);
+        if (!target) return;
+
+        let newStatus = target.payStatus === 'បានទូទាត់' ? 'ជំពាក់' : 'បានទូទាត់';
+        target.payStatus = newStatus;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+        loadOrders();
+        loadCRM();
+
+        if (GOOGLE_SHEET_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+            try {
+                await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        action: 'updateStatus',
+                        id: invoiceId,
+                        payStatus: newStatus,
+                        customer: target.customer,
+                        grandTotal: target.grandTotal
+                    })
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+    }
+
+    async function fetchFromGoogleSheets(silent = false) {
+        if (GOOGLE_SHEET_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") return;
         try {
             const response = await fetch(GOOGLE_SHEET_URL);
-            const sheetOrders = await response.json();
-            if (Array.isArray(sheetOrders) && sheetOrders.length > 0) {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(sheetOrders));
+            const data = await response.json();
+            if (Array.isArray(data) && data.length > 0) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
                 generateNextInvoiceNumber();
-                populateFilters();
+                updateCustomerDatalist();
                 loadOrders();
                 loadCRM();
-                if (!silent) alert('✅ ទាញទិន្នន័យរួមពី Google Sheets បានជោគជ័យ!');
+                if (!silent) alert('✅ ទាញទិន្នន័យចុងក្រោយពី Google Sheets រួចរាល់!');
             }
         } catch (err) {
-            if (!silent) alert('⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ សូមពិនិត្យការកំណត់ Deploy របស់ Apps Script!');
+            if (!silent) alert('⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ!');
         }
     }
 
-    function clearInvoice() {
-        document.getElementById('customer-name').value = '';
-        document.getElementById('phone').value = '';
-        document.getElementById('address').value = '';
-        document.getElementById('pay-status').value = 'បានទូទាត់';
-        document.getElementById('invoice-items').innerHTML = '';
-        addItem();
-        generateNextInvoiceNumber();
-    }
-
-    // បើកមើលវិក្កយបត្រចាស់ឡើងវិញដើម្បី Print ឬ PDF
-    function viewInvoice(invId) {
-        let orders = getOrders();
-        let order = orders.find(o => o.id === invId);
+    function viewInvoice(invoiceId) {
+        let order = getOrders().find(o => o.id === invoiceId);
         if (!order) return;
 
         document.getElementById('inv-number').innerText = order.id;
@@ -750,117 +822,126 @@
         document.getElementById('pay-status').value = order.payStatus || 'បានទូទាត់';
 
         document.getElementById('invoice-items').innerHTML = '';
-        if (order.items && order.items.length > 0) {
-            order.items.forEach(item => addItem(item.desc, item.unit, item.qty, item.price));
+        if (order.itemsRaw) {
+            try {
+                JSON.parse(order.itemsRaw).forEach(i => addItem(i.desc, i.unit, i.qty, i.price));
+            } catch (e) {
+                addItem(order.itemSummary, 'តោន', order.totalTons || 1, order.grandTotal);
+            }
         } else {
             addItem(order.itemSummary, 'តោន', order.totalTons || 1, order.grandTotal);
         }
-
+        calculateTotal();
         showSection('new-invoice', document.querySelector('.sidebar li'));
     }
 
-    function populateFilters() {
-        let orders = getOrders();
-        let reps = new Set(['Siek Seour', 'Ratha Mov']);
-        let customers = new Set();
-
-        orders.forEach(o => {
-            if (o.salesRep) reps.add(o.salesRep);
-            if (o.customer) customers.add(o.customer);
-        });
-
-        let crmRepSelect = document.getElementById('filter-crm-rep');
-        let currentVal = crmRepSelect.value;
-        crmRepSelect.innerHTML = '<option value="">គ្រប់បុគ្គលិកលក់</option>';
-        reps.forEach(r => {
-            crmRepSelect.innerHTML += `<option value="${r}">${r}</option>`;
-        });
-        crmRepSelect.value = currentVal;
-
-        let custList = document.getElementById('customer-suggestions');
-        custList.innerHTML = '';
-        customers.forEach(c => {
-            custList.innerHTML += `<option value="${c}">`;
-        });
+    function clearInvoice() {
+        document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('customer-name').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('address').value = '';
+        document.getElementById('sales-rep').value = '';
+        document.getElementById('pay-status').value = 'បានទូទាត់';
+        document.getElementById('invoice-items').innerHTML = '';
+        addItem();
+        generateNextInvoiceNumber();
     }
 
     function loadOrders() {
-        let orders = [...getOrders()].reverse();
+        let orders = getOrders().slice().reverse();
         let search = document.getElementById('search-order').value.toLowerCase();
-        let statusFilter = document.getElementById('filter-order-status').value;
+        let statusFilter = document.getElementById('filter-status').value;
         let tbody = document.getElementById('order-table-body');
         tbody.innerHTML = '';
 
+        // គណនាបរិមាណតោនតាមក្រុមហ៊ុនស៊ីម៉ង់ត៍ទាំង ៥
+        let tonChipMong = 0, tonTBR = 0, tonConch = 0, tonChakrey = 0, tonSCG = 0;
+
         orders.forEach(o => {
+            let summary = o.itemSummary || '';
+            let tons = parseFloat(o.totalTons) || 0;
+
+            // បែងចែកតោនតាមឈ្មោះស៊ីម៉ង់ត៍របស់ក្រុមហ៊ុននីមួយៗ
+            if (o.itemsRaw) {
+                try {
+                    JSON.parse(o.itemsRaw).forEach(item => {
+                        let d = item.desc || '';
+                        let t = item.unit === 'តោន' ? parseFloat(item.qty) : (item.unit === 'បាវ' ? parseFloat(item.qty) * 0.05 : 0);
+                        if (d.includes('អូដ្ឋ') || d.includes('វីចម្រុះ')) tonChipMong += t;
+                        else if (d.includes('តោ')) tonTBR += t;
+                        else if (d.includes('ខនស៍')) tonConch += t;
+                        else if (d.includes('ចក្រី') || d.includes('ឃីងដឹម')) tonChakrey += t;
+                        else if (d.includes('ខេរៀប') || d.includes('ខេបូក') || d.includes('ផ្កាយប្រាំ')) tonSCG += t;
+                    });
+                } catch (e) {}
+            } else {
+                if (summary.includes('អូដ្ឋ') || summary.includes('វីចម្រុះ')) tonChipMong += tons;
+                else if (summary.includes('តោ')) tonTBR += tons;
+                else if (summary.includes('ខនស៍')) tonConch += tons;
+                else if (summary.includes('ចក្រី') || summary.includes('ឃីងដឹម')) tonChakrey += tons;
+                else if (summary.includes('ខេរៀប') || summary.includes('ខេបូក') || summary.includes('ផ្កាយប្រាំ')) tonSCG += tons;
+            }
+
             let status = o.payStatus || 'បានទូទាត់';
-            let matchSearch = (o.customer || '').toLowerCase().includes(search) ||
-                              (o.id || '').toLowerCase().includes(search) ||
-                              (o.phone || '').includes(search);
+            let matchSearch = (o.customer && o.customer.toLowerCase().includes(search)) ||
+                              (o.phone && o.phone.includes(search)) ||
+                              (o.id && o.id.toLowerCase().includes(search));
             let matchStatus = !statusFilter || status === statusFilter;
 
             if (matchSearch && matchStatus) {
                 let badgeClass = status === 'បានទូទាត់' ? 'badge-paid' : 'badge-unpaid';
+                let icon = status === 'បានទូទាត់' ? '✅' : '⏳';
                 tbody.innerHTML += `
                     <tr>
                         <td>${o.date}</td>
                         <td><strong>${o.id}</strong></td>
-                        <td>${o.customer}</td>
-                        <td>${o.salesRep}</td>
-                        <td>${o.itemSummary}</td>
-                        <td><span class="badge ${badgeClass}">${status}</span></td>
+                        <td>${o.customer}<br><small style="color:#666;">${o.phone || ''}</small></td>
+                        <td><small>${summary}</small></td>
+                        <td>${o.salesRep || '-'}</td>
+                        <td>
+                            <span class="badge ${badgeClass}" title="ចុចដើម្បីប្តូរស្ថានភាព" onclick="togglePayStatus('${o.id}')">
+                                ${icon} ${status} 🔄
+                            </span>
+                        </td>
                         <td><strong>$${parseFloat(o.grandTotal).toLocaleString()}</strong></td>
-                        <td><button class="btn btn-view" onclick="viewInvoice('${o.id}')">👁️ មើល / Print</button></td>
+                        <td><button class="btn btn-print btn-sm" onclick="viewInvoice('${o.id}')">👁️ មើល / PDF</button></td>
                     </tr>
                 `;
             }
         });
+
+        document.getElementById('ton-chipmong').innerText = Number(tonChipMong.toFixed(2)) + ' តោន';
+        document.getElementById('ton-tbr').innerText = Number(tonTBR.toFixed(2)) + ' តោន';
+        document.getElementById('ton-conch').innerText = Number(tonConch.toFixed(2)) + ' តោន';
+        document.getElementById('ton-chakrey').innerText = Number(tonChakrey.toFixed(2)) + ' តោន';
+        document.getElementById('ton-scg').innerText = Number(tonSCG.toFixed(2)) + ' តោន';
     }
 
     function loadCRM() {
         let orders = getOrders();
-        let filterMonth = document.getElementById('filter-crm-month').value;
-        let filterRep = document.getElementById('filter-crm-rep').value;
-        let filterType = document.getElementById('filter-crm-type').value;
-
         let customers = {};
-        let totalOrders = 0;
-        let totalTons = 0;
-        let totalRev = 0;
-        let totalPaid = 0;
-        let totalUnpaid = 0;
+        let totalPaid = 0, totalUnpaid = 0;
 
         orders.forEach(o => {
-            let matchMonth = !filterMonth || (o.date && o.date.startsWith(filterMonth));
-            let matchRep = !filterRep || o.salesRep === filterRep;
-            let matchType = !filterType || o.customerType === filterType;
+            let amt = parseFloat(o.grandTotal) || 0;
+            if ((o.payStatus || 'បានទូទាត់') === 'បានទូទាត់') totalPaid += amt;
+            else totalUnpaid += amt;
 
-            if (matchMonth && matchRep && matchType) {
-                let amount = parseFloat(o.grandTotal) || 0;
-                let tons = parseFloat(o.totalTons) || 0;
-                let status = o.payStatus || 'បានទូទាត់';
-
-                totalOrders++;
-                totalTons += tons;
-                totalRev += amount;
-                if (status === 'បានទូទាត់') totalPaid += amount;
-                else totalUnpaid += amount;
-
-                if (!customers[o.customer]) {
-                    customers[o.customer] = {
-                        name: o.customer,
-                        type: o.customerType,
-                        rep: o.salesRep,
-                        phone: o.phone,
-                        address: o.address,
-                        orders: 0,
-                        tons: 0,
-                        totalSpent: 0
-                    };
-                }
-                customers[o.customer].orders += 1;
-                customers[o.customer].tons += tons;
-                customers[o.customer].totalSpent += amount;
+            if (!customers[o.customer]) {
+                customers[o.customer] = {
+                    name: o.customer,
+                    type: o.customerType,
+                    rep: o.salesRep || '',
+                    phone: o.phone,
+                    address: o.address,
+                    orders: 0,
+                    tons: 0,
+                    totalSpent: 0
+                };
             }
+            customers[o.customer].orders += 1;
+            customers[o.customer].tons += parseFloat(o.totalTons) || 0;
+            customers[o.customer].totalSpent += amt;
         });
 
         let tbody = document.getElementById('crm-table-body');
@@ -868,37 +949,44 @@
         let index = 1;
 
         Object.values(customers).forEach(c => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${index++}</td>
-                    <td><strong>${c.name}</strong></td>
-                    <td>${c.type}</td>
-                    <td>${c.rep}</td>
-                    <td>${c.phone}</td>
-                    <td>${c.address}</td>
-                    <td>${c.orders} ដង</td>
-                    <td>${c.tons} តោន</td>
-                    <td><strong>$${c.totalSpent.toLocaleString()}</strong></td>
-                </tr>
-            `;
+            let filterRep = document.getElementById('search-rep').value.toLowerCase();
+            let filterPurchase = document.getElementById('filter-purchase').value;
+            let filterType = document.getElementById('filter-type').value;
+
+            if ((!filterRep || c.rep.toLowerCase().includes(filterRep)) &&
+                (!filterPurchase || c.orders >= parseInt(filterPurchase)) &&
+                (!filterType || c.type === filterType)) {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${index++}</td>
+                        <td><strong>${c.name}</strong></td>
+                        <td>${c.type}</td>
+                        <td>${c.rep || '-'}</td>
+                        <td>${c.phone || '-'}</td>
+                        <td>${c.address || '-'}</td>
+                        <td>${c.orders} ដង</td>
+                        <td>${Number(c.tons.toFixed(2))} តោន</td>
+                        <td><strong>$${c.totalSpent.toLocaleString()}</strong></td>
+                    </tr>
+                `;
+            }
         });
 
-        document.getElementById('total-orders').innerText = totalOrders;
-        document.getElementById('total-tons-stat').innerText = totalTons + ' តោន';
-        document.getElementById('total-revenue').innerText = '$' + totalRev.toLocaleString();
-        document.getElementById('total-paid').innerText = '$' + totalPaid.toLocaleString();
-        document.getElementById('total-unpaid').innerText = '$' + totalUnpaid.toLocaleString();
+        document.getElementById('total-customers').innerText = Object.keys(customers).length;
+        document.getElementById('total-orders').innerText = orders.length;
+        document.getElementById('crm-paid').innerText = '$' + totalPaid.toLocaleString();
+        document.getElementById('crm-unpaid').innerText = '$' + totalUnpaid.toLocaleString();
     }
 
     function generatePDF() {
-        const element = document.getElementById('new-invoice');
+        const element = document.getElementById('printable-area');
         document.querySelectorAll('.no-print').forEach(el => el.style.display = 'none');
         const opt = {
             margin: 0.4,
             filename: `${document.getElementById('inv-number').innerText}.pdf`,
             image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
         };
         html2pdf().set(opt).from(element).save().then(() => {
             document.querySelectorAll('.no-print').forEach(el => el.style.display = '');
