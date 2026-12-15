@@ -76,7 +76,7 @@
         }
         .invoice-box {
             background: white;
-            padding: 25px 30px;
+            padding: 22px 28px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.08);
             max-width: 850px;
@@ -88,7 +88,7 @@
             justify-content: space-between;
             align-items: flex-start;
             border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 15px;
+            padding-bottom: 12px;
             gap: 15px;
         }
         .company-brand {
@@ -98,8 +98,8 @@
             flex: 1.5;
         }
         .company-logo {
-            width: 85px;
-            height: 85px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--gold-color);
@@ -109,7 +109,7 @@
         .company-info p {
             margin: 2px 0;
             font-size: 12.5px;
-            line-height: 1.45;
+            line-height: 1.4;
             color: #444;
         }
         .company-info a {
@@ -119,31 +119,41 @@
         }
         .invoice-meta {
             text-align: right;
-            flex: 0.8;
+            flex: 0.85;
         }
         .form-row {
             display: flex;
-            gap: 15px;
-            margin-top: 15px;
+            gap: 12px;
+            margin-top: 12px;
         }
         .form-group {
             flex: 1;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .form-group label {
             display: block;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             font-weight: bold;
-            font-size: 13.5px;
+            font-size: 13px;
         }
         .form-group input, .form-group select {
             width: 100%;
-            padding: 9px;
+            padding: 8px;
             border: 1px solid var(--border-color);
             border-radius: 4px;
             box-sizing: border-box;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13.5px;
+            background-color: #fff;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: bold;
+            background-color: #e3f2fd;
+            color: #0066cc;
         }
         .table-responsive {
             width: 100%;
@@ -152,14 +162,14 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            margin-top: 12px;
             min-width: 600px;
         }
         th, td {
             border: 1px solid var(--border-color);
-            padding: 8px 10px;
+            padding: 7px 9px;
             text-align: left;
-            font-size: 14px;
+            font-size: 13.5px;
         }
         th {
             background-color: #f0f4f8;
@@ -167,15 +177,15 @@
         }
         td input {
             width: 100%;
-            padding: 6px;
+            padding: 5px;
             border: 1px solid #eee;
             border-radius: 3px;
             box-sizing: border-box;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13.5px;
         }
         .actions {
-            margin-top: 20px;
+            margin-top: 18px;
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
@@ -195,20 +205,20 @@
         button:hover { opacity: 0.9; }
         .btn-success { background-color: #28a745; }
         .btn-warning { background-color: #ffc107; color: #000; }
-        .btn-danger { background-color: #dc3545; padding: 6px 10px; }
+        .btn-danger { background-color: #dc3545; padding: 5px 9px; }
         .btn-secondary { background-color: #6c757d; }
         .btn-info { background-color: #17a2b8; }
 
         .crm-summary {
             display: flex;
             gap: 15px;
-            margin: 20px 0;
+            margin: 18px 0;
         }
         .stat-card {
             flex: 1;
             background: #f8f9fa;
             border-left: 4px solid var(--primary-color);
-            padding: 15px;
+            padding: 14px;
             border-radius: 6px;
         }
         .stat-card h4 { margin: 0 0 5px 0; color: #555; font-size: 13.5px; }
@@ -218,8 +228,8 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-top: 18px;
-            padding-top: 12px;
+            margin-top: 14px;
+            padding-top: 10px;
             border-top: 1px dashed #ccc;
             page-break-inside: avoid;
             break-inside: avoid;
@@ -228,9 +238,9 @@
             text-align: center;
         }
         .qr-code img {
-            width: 120px;
+            width: 105px;
             height: auto;
-            max-height: 150px;
+            max-height: 135px;
             object-fit: contain;
             border: 1px solid #ddd;
             border-radius: 6px;
@@ -239,10 +249,39 @@
         }
         .total-box {
             text-align: right;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: bold;
             color: var(--primary-color);
         }
+
+        /* ផ្នែកហត្ថលេខា អ្នកលក់ និង អ្នកទិញ */
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding-top: 8px;
+            gap: 40px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .signature-box {
+            flex: 1;
+            text-align: center;
+        }
+        .signature-box p {
+            margin: 0;
+            font-weight: bold;
+            font-size: 13.5px;
+            color: #333;
+        }
+        .signature-line {
+            margin-top: 48px;
+            border-top: 1px solid #555;
+            padding-top: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+
         .hidden { display: none; }
 
         /* កែសម្រួលសម្រាប់អេក្រង់ទូរស័ព្ទដៃ (Mobile View) */
@@ -307,6 +346,9 @@
                 flex-direction: column;
                 gap: 8px;
             }
+            .signature-section {
+                gap: 20px;
+            }
             .actions button {
                 flex: 1 1 45%;
                 text-align: center;
@@ -317,8 +359,8 @@
         @media print {
             .sidebar, .actions, .no-print { display: none !important; }
             .main-content { margin-left: 0; width: 100%; padding: 0; }
-            .invoice-box { box-shadow: none; padding: 10px; max-width: 100%; }
-            td input { border: none; }
+            .invoice-box { box-shadow: none; padding: 8px; max-width: 100%; }
+            td input, .form-group input, .form-group select { border: none; padding: 2px 0; appearance: none; -webkit-appearance: none; }
             .table-responsive { overflow: visible; }
             table { min-width: 100%; }
         }
@@ -345,7 +387,7 @@
                 <div class="company-brand">
                     <img src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png" crossorigin="anonymous" class="company-logo" alt="CRC Logo">
                     <div class="company-info">
-                        <h2 style="margin:0 0 4px 0; color:var(--primary-color);">CRC CONSTRUCTION</h2>
+                        <h2 style="margin:0 0 3px 0; color:var(--primary-color); font-size:20px;">CRC CONSTRUCTION</h2>
                         <p style="font-weight:bold; color:#222;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ងត៍ & ដែក)</p>
                         <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
                         <p>📞 ទូរស័ព្ទ៖ <strong>016 888 443 / 081 498 797 / 067 888 443 / 068 888 443</strong></p>
@@ -354,23 +396,32 @@
                 </div>
                 <div class="invoice-meta">
                     <h3 style="margin:0; color:var(--primary-color);">វិក្កយបត្រ / INVOICE</h3>
-                    <p style="margin:5px 0;">លេខវិក្កយបត្រ: <strong id="inv-number">INV-2026-001</strong></p>
-                    <p style="margin:5px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold;"></p>
+                    <p style="margin:4px 0;">លេខវិក្កយបត្រ: <strong id="inv-number">INV-2026-001</strong></p>
+                    <p style="margin:4px 0;">កាលបរិច្ឆេទ: <input type="date" id="inv-date" style="border:none; font-family:inherit; font-weight:bold;"></p>
                 </div>
             </div>
 
             <div class="form-row">
-                <div class="form-group">
+                <div class="form-group" style="flex: 1.3;">
                     <label>ឈ្មោះអតិថិជន (Customer):</label>
                     <input type="text" list="saved-customers" id="customer-name" onchange="autoFillCustomer()" placeholder="បញ្ចូល ឬជ្រើសរើសឈ្មោះអតិថិជន">
                     <datalist id="saved-customers"></datalist>
                 </div>
-                <div class="form-group">
+                <div class="form-group" style="flex: 0.9;">
+                    <label>ប្រភេទអតិថិជន (Customer Type):</label>
+                    <select id="customer-type">
+                        <option value="អ្នកសាងសង់">អ្នកសាងសង់ (Contractor)</option>
+                        <option value="ម្ចាស់ផ្ទះ">ម្ចាស់ផ្ទះ (Homeowner)</option>
+                        <option value="ដេប៉ូ">ដេប៉ូ (Depot)</option>
+                        <option value="ភ្នាក់ងារ">ភ្នាក់ងារ (Agent)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1;">
                     <label>លេខទូរស័ព្ទ (Phone Number):</label>
                     <input type="tel" id="phone" placeholder="012 345 678">
                 </div>
             </div>
-            <div class="form-group" style="margin-top: -5px;">
+            <div class="form-group" style="margin-top: -2px;">
                 <label>ទីតាំងដឹកជញ្ជូន (Delivery Address):</label>
                 <input type="text" id="address" placeholder="បញ្ចូលអាសយដ្ឋានការដ្ឋាន ឬដេប៉ូ">
             </div>
@@ -428,17 +479,29 @@
                 <option value="ដែកសំណង់ 16mm">
             </datalist>
 
-            <button class="no-print btn-info" onclick="addItem()" style="margin-top: 10px;">+ បន្ថែមមុខទំនិញ (Add Item)</button>
+            <button class="no-print btn-info" onclick="addItem()" style="margin-top: 8px; padding: 7px 14px; font-size: 13px;">+ បន្ថែមមុខទំនិញ (Add Item)</button>
 
             <div class="footer-section">
                 <div class="qr-code">
-                    <p style="margin:0 0 4px 0; font-size: 12.5px; font-weight:bold;">ស្កេនដើម្បីទូទាត់ប្រាក់ (KHQR)</p>
+                    <p style="margin:0 0 3px 0; font-size: 12px; font-weight:bold;">ស្កេនដើម្បីទូទាត់ប្រាក់ (KHQR)</p>
                     <img id="khqr-img" src="photo_2026-10-13_11-09-38.jpg" alt="KHQR" onerror="this.style.display='none'">
-                    <p style="margin:4px 0 0 0; font-size: 11.5px; color:#555;">ទំនិញដល់ដៃទើបធ្វើការទូទាត់</p>
+                    <p style="margin:3px 0 0 0; font-size: 11px; color:#555;">ទំនិញដល់ដៃទើបធ្វើការទូទាត់</p>
                 </div>
                 <div class="total-box">
-                    <p style="margin:0; font-size: 15px; color:#555;">ទឹកប្រាក់សរុបទាំងអស់ (Grand Total):</p>
-                    <span id="grand-total" style="font-size: 25px;">$0.00</span>
+                    <p style="margin:0; font-size: 14px; color:#555;">ទឹកប្រាក់សរុបទាំងអស់ (Grand Total):</p>
+                    <span id="grand-total" style="font-size: 24px;">$0.00</span>
+                </div>
+            </div>
+
+            <!-- កន្លែងហត្ថលេខា អ្នកលក់ និង អ្នកទិញ -->
+            <div class="signature-section">
+                <div class="signature-box">
+                    <p>ហត្ថលេខាអ្នកទិញ (Buyer's Signature)</p>
+                    <div class="signature-line">ឈ្មោះ និងហត្ថលេខា</div>
+                </div>
+                <div class="signature-box">
+                    <p>ហត្ថលេខាអ្នកលក់ (Seller's Signature)</p>
+                    <div class="signature-line">CRC Construction</div>
                 </div>
             </div>
 
@@ -454,7 +517,16 @@
         <div id="order-list" class="invoice-box hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                 <h2 style="margin:0; color:var(--primary-color);">📋 បញ្ជីវិក្កយបត្រទាំងអស់</h2>
-                <input type="text" id="search-order" onkeyup="loadOrders()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខវិក្កយបត្រ..." style="padding:8px; width:250px; border:1px solid #ccc; border-radius:4px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <select id="filter-order-type" onchange="loadOrders()" style="padding:8px; border:1px solid #ccc; border-radius:4px; font-family:inherit;">
+                        <option value="">គ្រប់ប្រភេទអតិថិជន</option>
+                        <option value="អ្នកសាងសង់">អ្នកសាងសង់</option>
+                        <option value="ម្ចាស់ផ្ទះ">ម្ចាស់ផ្ទះ</option>
+                        <option value="ដេប៉ូ">ដេប៉ូ</option>
+                        <option value="ភ្នាក់ងារ">ភ្នាក់ងារ</option>
+                    </select>
+                    <input type="text" id="search-order" onkeyup="loadOrders()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខវិក្កយបត្រ..." style="padding:8px; width:220px; border:1px solid #ccc; border-radius:4px;">
+                </div>
             </div>
             <div class="table-responsive">
                 <table>
@@ -463,6 +535,7 @@
                             <th>លេខវិក្កយបត្រ</th>
                             <th>កាលបរិច្ឆេទ</th>
                             <th>អតិថិជន</th>
+                            <th>ប្រភេទ</th>
                             <th>លេខទូរស័ព្ទ</th>
                             <th>សរុបទឹកប្រាក់</th>
                             <th>សកម្មភាព</th>
@@ -477,7 +550,16 @@
         <div id="crm-report" class="invoice-box hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                 <h2 style="margin:0; color:var(--primary-color);">👥 របាយការណ៍អតិថិជន (CRM)</h2>
-                <input type="text" id="search-crm" onkeyup="loadCRM()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទអតិថិជន..." style="padding:8px; width:250px; border:1px solid #ccc; border-radius:4px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <select id="filter-crm-type" onchange="loadCRM()" style="padding:8px; border:1px solid #ccc; border-radius:4px; font-family:inherit;">
+                        <option value="">គ្រប់ប្រភេទអតិថិជន</option>
+                        <option value="អ្នកសាងសង់">អ្នកសាងសង់</option>
+                        <option value="ម្ចាស់ផ្ទះ">ម្ចាស់ផ្ទះ</option>
+                        <option value="ដេប៉ូ">ដេប៉ូ</option>
+                        <option value="ភ្នាក់ងារ">ភ្នាក់ងារ</option>
+                    </select>
+                    <input type="text" id="search-crm" onkeyup="loadCRM()" placeholder="🔍 ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទ..." style="padding:8px; width:220px; border:1px solid #ccc; border-radius:4px;">
+                </div>
             </div>
 
             <div class="crm-summary">
@@ -501,6 +583,7 @@
                         <tr>
                             <th>ល.រ</th>
                             <th>ឈ្មោះអតិថិជន</th>
+                            <th>ប្រភេទ</th>
                             <th>លេខទូរស័ព្ទ</th>
                             <th>ទីតាំងដឹកជញ្ជូន</th>
                             <th>ចំនួនដងទិញ</th>
@@ -609,6 +692,7 @@
         function saveInvoice() {
             const id = document.getElementById('inv-number').innerText;
             const customer = document.getElementById('customer-name').value.trim();
+            const customerType = document.getElementById('customer-type').value;
             const phone = document.getElementById('phone').value.trim();
             const address = document.getElementById('address').value.trim();
             const date = document.getElementById('inv-date').value;
@@ -630,7 +714,7 @@
                 });
             });
 
-            const orderData = { id, customer, phone, address, date, grandTotal, items };
+            const orderData = { id, customer, customerType, phone, address, date, grandTotal, items };
             let orders = getOrders();
 
             const existingIndex = orders.findIndex(o => o.id === id);
@@ -649,26 +733,34 @@
         function loadOrders() {
             const tbody = document.getElementById('order-table-body');
             const keyword = document.getElementById('search-order').value.toLowerCase();
+            const typeFilter = document.getElementById('filter-order-type').value;
             tbody.innerHTML = '';
             
             const orders = getOrders();
             updateOrderCount();
 
             if (orders.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យវិក្កយបត្រនៅឡើយទេ</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យវិក្កយបត្រនៅឡើយទេ</td></tr>';
                 return;
             }
 
+            let countShown = 0;
             orders.slice().reverse().forEach((order) => {
                 const customerName = order.customer || order.name || '';
+                const customerType = order.customerType || 'អ្នកសាងសង់';
                 const totalAmount = order.grandTotal || order.total || '$0.00';
 
-                if (customerName.toLowerCase().includes(keyword) || (order.id && order.id.toLowerCase().includes(keyword))) {
+                const matchKeyword = customerName.toLowerCase().includes(keyword) || (order.id && order.id.toLowerCase().includes(keyword));
+                const matchType = !typeFilter || customerType === typeFilter;
+
+                if (matchKeyword && matchType) {
+                    countShown++;
                     const row = document.createElement('tr');
                     row.innerHTML = `
                         <td><strong>${order.id || 'N/A'}</strong></td>
                         <td>${order.date || ''}</td>
                         <td>${customerName}</td>
+                        <td><span class="badge">${customerType}</span></td>
                         <td>${order.phone || ''}</td>
                         <td style="color:var(--primary-color); font-weight:bold;">${totalAmount}</td>
                         <td>
@@ -679,11 +771,16 @@
                     tbody.appendChild(row);
                 }
             });
+
+            if (countShown === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px;">រកមិនឃើញទិន្នន័យដែលត្រូវនឹងការស្វែងរកទេ</td></tr>';
+            }
         }
 
         function loadCRM() {
             const tbody = document.getElementById('crm-table-body');
             const keyword = document.getElementById('search-crm').value.toLowerCase();
+            const typeFilter = document.getElementById('filter-crm-type').value;
             tbody.innerHTML = '';
 
             const orders = getOrders();
@@ -692,6 +789,7 @@
 
             orders.forEach(order => {
                 const name = (order.customer || order.name || 'អតិថិជនទូទៅ').trim();
+                const customerType = order.customerType || 'អ្នកសាងសង់';
                 const phone = (order.phone || '').trim();
                 const address = (order.address || '').trim();
                 const key = name.toLowerCase() + '|' + phone;
@@ -703,6 +801,7 @@
                 if (!customerMap[key]) {
                     customerMap[key] = {
                         name: name,
+                        customerType: customerType,
                         phone: phone,
                         address: address,
                         count: 0,
@@ -713,6 +812,7 @@
 
                 customerMap[key].count += 1;
                 customerMap[key].totalSpent += amount;
+                if (order.customerType) customerMap[key].customerType = order.customerType;
                 if (phone && !customerMap[key].phone) customerMap[key].phone = phone;
                 if (address) customerMap[key].address = address;
                 if (order.date && order.date > customerMap[key].lastDate) {
@@ -726,14 +826,16 @@
             document.getElementById('crm-total-orders').innerText = orders.length + ' លើក';
             document.getElementById('crm-total-revenue').innerText = '$' + totalRevenue.toFixed(2);
 
-            const filtered = customers.filter(c => 
-                c.name.toLowerCase().includes(keyword) || 
-                c.phone.toLowerCase().includes(keyword) ||
-                c.address.toLowerCase().includes(keyword)
-            );
+            const filtered = customers.filter(c => {
+                const matchKeyword = c.name.toLowerCase().includes(keyword) || 
+                                     c.phone.toLowerCase().includes(keyword) ||
+                                     c.address.toLowerCase().includes(keyword);
+                const matchType = !typeFilter || c.customerType === typeFilter;
+                return matchKeyword && matchType;
+            });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យអតិថិជននៅឡើយទេ</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យអតិថិជននៅឡើយទេ</td></tr>';
                 return;
             }
 
@@ -742,13 +844,14 @@
                 row.innerHTML = `
                     <td>${index + 1}</td>
                     <td><strong>${c.name}</strong></td>
+                    <td><span class="badge">${c.customerType}</span></td>
                     <td>${c.phone || '-'}</td>
                     <td>${c.address || '-'}</td>
                     <td style="text-align:center;">${c.count} ដង</td>
                     <td>${c.lastDate || '-'}</td>
                     <td style="color:#28a745; font-weight:bold;">$${c.totalSpent.toFixed(2)}</td>
                     <td>
-                        <button class="btn-success" onclick="createOrderForCustomer('${c.name.replace(/'/g, "\\'")}', '${c.phone.replace(/'/g, "\\'")}', '${c.address.replace(/'/g, "\\'")}')" style="padding:5px 10px; font-size:12px;">+ បង្កើតវិក្កយបត្រ</button>
+                        <button class="btn-success" onclick="createOrderForCustomer('${c.name.replace(/'/g, "\\'")}', '${c.customerType.replace(/'/g, "\\'")}', '${c.phone.replace(/'/g, "\\'")}', '${c.address.replace(/'/g, "\\'")}')" style="padding:5px 10px; font-size:12px;">+ បង្កើតវិក្កយបត្រ</button>
                     </td>
                 `;
                 tbody.appendChild(row);
@@ -778,14 +881,16 @@
             const orders = getOrders();
             const match = orders.slice().reverse().find(o => (o.customer || o.name || '').trim() === name);
             if (match) {
+                if (match.customerType) document.getElementById('customer-type').value = match.customerType;
                 if (match.phone) document.getElementById('phone').value = match.phone;
                 if (match.address) document.getElementById('address').value = match.address;
             }
         }
 
-        function createOrderForCustomer(name, phone, address) {
+        function createOrderForCustomer(name, customerType, phone, address) {
             resetForm();
             document.getElementById('customer-name').value = name;
+            document.getElementById('customer-type').value = customerType || 'អ្នកសាងសង់';
             document.getElementById('phone').value = phone;
             document.getElementById('address').value = address;
             showSection('new-invoice');
@@ -799,6 +904,7 @@
             document.getElementById('inv-number').innerText = order.id;
             document.getElementById('inv-date').value = order.date || '';
             document.getElementById('customer-name').value = order.customer || order.name || '';
+            document.getElementById('customer-type').value = order.customerType || 'អ្នកសាងសង់';
             document.getElementById('phone').value = order.phone || '';
             document.getElementById('address').value = order.address || '';
 
@@ -828,6 +934,7 @@
             generateNextInvoiceNumber();
             document.getElementById('inv-date').value = new Date().toISOString().split('T')[0];
             document.getElementById('customer-name').value = '';
+            document.getElementById('customer-type').value = 'អ្នកសាងសង់';
             document.getElementById('phone').value = '';
             document.getElementById('address').value = '';
             document.getElementById('invoice-items').innerHTML = '';
@@ -843,7 +950,7 @@
             noPrints.forEach(el => el.style.display = 'none');
 
             const opt = {
-                margin:       [8, 8, 8, 8],
+                margin:       [6, 8, 6, 8],
                 filename:     `${invNum}_${customer}.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { scale: 2, useCORS: true, allowTaint: true, scrollY: 0 },
