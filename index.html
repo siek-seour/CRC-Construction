@@ -269,7 +269,7 @@
             height: 38px;
         }
 
-        /* ================= INVOICE TABLE ================= */
+        /* ================= INVOICE TABLE & PRODUCT PICKER ================= */
         .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
         table { width: 100%; border-collapse: collapse; margin: 8px 0; }
 
@@ -306,6 +306,92 @@
             background: #fff;
         }
 
+        .product-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-input-wrap input {
+            padding-right: 30px;
+        }
+
+        .btn-pick-product {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent-blue);
+            color: var(--primary-blue);
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            width: 24px;
+            height: 24px;
+            font-size: 11px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .btn-pick-product:hover {
+            background: var(--primary-blue);
+            color: #fff;
+        }
+
+        /* Floating Product Dropdown */
+        #floating-product-dropdown {
+            position: fixed;
+            z-index: 5000;
+            background: #fff;
+            border: 2px solid var(--primary-blue);
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+            max-height: 360px;
+            overflow-y: auto;
+            min-width: 320px;
+            max-width: 92vw;
+        }
+
+        .prod-cat-header {
+            background: var(--accent-blue);
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-bottom: 1px solid #cbd5e1;
+            position: sticky;
+            top: 0;
+        }
+
+        .prod-option-item {
+            padding: 8px 12px;
+            font-size: 13.5px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prod-option-item:hover {
+            background: var(--gold-light);
+            color: #78350f;
+            font-weight: 700;
+        }
+
+        .prod-unit-tag {
+            font-size: 11px;
+            background: #e2e8f0;
+            color: #334155;
+            padding: 1px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
         .item-sum { font-weight: 700; color: var(--primary-blue); font-size: 13.5px; }
 
         /* ================= FOOTER & KHQR ================= */
@@ -317,8 +403,6 @@
             padding-top: 14px;
             margin-top: 14px;
             gap: 16px;
-            page-break-inside: avoid;
-            break-inside: avoid;
         }
 
         .khqr-box {
@@ -420,6 +504,232 @@
         .total-line.grand span.label { font-weight: 700; font-size: 14.5px; color: var(--text-dark); }
         .total-line.grand span.amount { font-size: 22px; font-weight: 700; color: var(--primary-blue); font-family: 'Poppins', sans-serif; }
 
+        /* ================= CLEAN A4 INVOICE SHEET (FOR PDF & PRINT) ================= */
+        .clean-invoice-sheet {
+            width: 750px;
+            background: #ffffff;
+            color: #0f172a;
+            font-family: 'Battambang', 'Poppins', Arial, sans-serif;
+            padding: 16px 20px;
+            box-sizing: border-box;
+        }
+
+        .cis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+        .cis-brand {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .cis-brand img {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid #d4af37;
+        }
+
+        .cis-brand h1 {
+            margin: 0 0 2px 0;
+            font-size: 20px;
+            color: #0056b3;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .cis-brand p {
+            margin: 1px 0;
+            font-size: 11.5px;
+            color: #334155;
+            line-height: 1.35;
+        }
+
+        .cis-meta-box {
+            background: #e8f1fb;
+            border-right: 4px solid #0056b3;
+            border-radius: 6px;
+            padding: 9px 12px;
+            min-width: 225px;
+            text-align: right;
+        }
+
+        .cis-meta-box h2 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #0056b3;
+        }
+
+        .cis-meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            margin-bottom: 2px;
+            gap: 8px;
+        }
+
+        .cis-cust-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 5px 16px;
+            font-size: 12px;
+        }
+
+        .cis-cust-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .cis-cust-row span.lbl {
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .cis-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+
+        .cis-table th {
+            background: #0056b3;
+            color: #fff;
+            padding: 7px 8px;
+            font-size: 11.5px;
+            border: 1px solid #004494;
+        }
+
+        .cis-table td {
+            padding: 6px 8px;
+            font-size: 12px;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+        }
+
+        .cis-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-top: 1.5px dashed #94a3b8;
+            padding-top: 12px;
+            gap: 14px;
+        }
+
+        .cis-qr {
+            border: 2px solid #0056b3;
+            border-radius: 8px;
+            padding: 6px 8px;
+            text-align: center;
+            width: 125px;
+            flex-shrink: 0;
+        }
+
+        .cis-qr img {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            display: block;
+            margin: 3px auto;
+        }
+
+        .cis-center {
+            flex: 1;
+            font-size: 11.5px;
+        }
+
+        .cis-note-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 6px 8px;
+            margin-bottom: 12px;
+            min-height: 36px;
+        }
+
+        .cis-sigs {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin-top: 14px;
+        }
+
+        .cis-sig-col {
+            width: 46%;
+        }
+
+        .cis-sig-line {
+            border-bottom: 1px solid #475569;
+            height: 34px;
+            margin-bottom: 4px;
+        }
+
+        .cis-totals {
+            width: 245px;
+            flex-shrink: 0;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 9px 11px;
+            font-size: 12px;
+        }
+
+        .cis-tot-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .cis-tot-grand {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid #0056b3;
+            padding-top: 6px;
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        @media print {
+            .sidebar, .no-print { display: none !important; }
+            body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+            .main-content { margin: 0 !important; width: 100% !important; padding: 0 !important; }
+            body.printing-invoice .main-content { display: none !important; }
+            body.printing-invoice #print-invoice-host {
+                display: block !important;
+                width: 100% !important;
+            }
+            body.printing-invoice .clean-invoice-sheet {
+                width: 100% !important;
+                padding: 0 !important;
+            }
+            body.printing-payslip .main-content { display: none !important; }
+            body.printing-payslip .modal-overlay {
+                position: static !important;
+                background: #fff !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            body.printing-payslip .payslip-modal-box {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                padding: 0 !important;
+            }
+        }
+
         /* ================= QUOTA, COMMISSION & BOOST TRACKER ================= */
         .quota-section-header {
             display: flex;
@@ -492,7 +802,7 @@
             white-space: nowrap;
         }
 
-        /* ================= PAYSLIP MODAL & PRINT STYLES ================= */
+        /* ================= PAYSLIP MODAL ================= */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -654,108 +964,6 @@
             border-top: 1px dashed #e2e8f0;
             padding-top: 6px;
             margin-top: 6px;
-        }
-
-        /* ================= CLEAN PDF & PRINT MODE ================= */
-        .pdf-export-mode {
-            padding: 0 !important;
-            background: #fff !important;
-            width: 760px !important;
-            max-width: 760px !important;
-        }
-        .pdf-export-mode .inv-header {
-            flex-direction: row !important;
-            padding-bottom: 10px !important;
-            margin-bottom: 10px !important;
-        }
-        .pdf-export-mode .inv-logo-box,
-        .pdf-export-mode .inv-logo-box img {
-            width: 74px !important;
-            height: 74px !important;
-        }
-        .pdf-export-mode .inv-company-text h1 { font-size: 19px !important; }
-        .pdf-export-mode .inv-company-text p { font-size: 11.5px !important; margin: 1px 0 !important; }
-        .pdf-export-mode .inv-title-right {
-            padding: 8px 12px !important;
-            background: #f1f5f9 !important;
-            min-width: 225px !important;
-        }
-        .pdf-export-mode .inv-title-right h2 { font-size: 16px !important; margin-bottom: 4px !important; }
-        .pdf-export-mode .inv-meta-row { font-size: 11.5px !important; margin-bottom: 2px !important; }
-        .pdf-export-mode .customer-box {
-            padding: 8px 12px !important;
-            margin-bottom: 10px !important;
-            background: #f8fafc !important;
-        }
-        .pdf-export-mode .form-row { flex-direction: row !important; gap: 8px !important; margin-bottom: 5px !important; }
-        .pdf-export-mode .form-group label { font-size: 11px !important; margin-bottom: 1px !important; color: #475569 !important; }
-        .pdf-export-mode input,
-        .pdf-export-mode select,
-        .pdf-export-mode textarea,
-        .pdf-export-mode .salesperson-input,
-        .pdf-export-mode .purchase-count-badge {
-            border: none !important;
-            background: transparent !important;
-            appearance: none !important;
-            -webkit-appearance: none !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            height: auto !important;
-            font-size: 12.5px !important;
-            font-weight: 700 !important;
-            color: #0f172a !important;
-            justify-content: flex-start !important;
-            box-shadow: none !important;
-        }
-        .pdf-export-mode .inv-meta-row input { text-align: right !important; width: auto !important; }
-        .pdf-export-mode td input.text-right,
-        .pdf-export-mode .total-line input { text-align: right !important; }
-        .pdf-export-mode th { padding: 7px 6px !important; font-size: 11.5px !important; }
-        .pdf-export-mode td { padding: 5px 6px !important; font-size: 12px !important; }
-        .pdf-export-mode .inv-footer-area {
-            flex-direction: row !important;
-            padding-top: 10px !important;
-            margin-top: 10px !important;
-            gap: 12px !important;
-        }
-        .pdf-export-mode .khqr-box { padding: 6px 8px !important; min-width: 125px !important; }
-        .pdf-export-mode .khqr-box img { width: 98px !important; height: 98px !important; }
-        .pdf-export-mode .notes-box textarea { height: 42px !important; font-weight: 400 !important; }
-        .pdf-export-mode .signature-row { margin-top: 8px !important; font-size: 11px !important; }
-        .pdf-export-mode .signature-line { height: 24px !important; }
-        .pdf-export-mode .grand-total-box { padding: 8px 12px !important; min-width: 240px !important; }
-        .pdf-export-mode .total-line { font-size: 12px !important; margin-bottom: 4px !important; }
-        .pdf-export-mode .total-line.grand span.amount { font-size: 19px !important; }
-
-        @media print {
-            .sidebar, .no-print { display: none !important; }
-            body { background: #fff; }
-            .main-content { margin: 0; width: 100%; padding: 0; }
-            .card-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
-            input, select, textarea, .salesperson-input, .purchase-count-badge {
-                border: none !important;
-                background: transparent !important;
-                appearance: none;
-                -webkit-appearance: none;
-                padding: 0 !important;
-                color: #000 !important;
-                justify-content: flex-start;
-                height: auto;
-                font-weight: 700;
-            }
-            body.printing-payslip .main-content { display: none !important; }
-            body.printing-payslip .modal-overlay {
-                position: static !important;
-                background: #fff !important;
-                padding: 0 !important;
-                overflow: visible !important;
-            }
-            body.printing-payslip .payslip-modal-box {
-                box-shadow: none !important;
-                max-width: 100% !important;
-                max-height: none !important;
-                padding: 0 !important;
-            }
         }
 
         /* ================= BUTTONS & OTHER TABS ================= */
@@ -1169,32 +1377,11 @@
     </div>
 </div>
 
-<datalist id="product-list">
-    <option value="ស៊ីម៉ង់ត៍អូដ្ឋរៀប 52.5 (ជីបម៉ុង)">
-    <option value="ស៊ីម៉ង់ត៍អូដ្ឋបូក 32.5 (ជីបម៉ុង)">
-    <option value="ស៊ីម៉ង់ត៍តោក្រហម 52.5 (ថៃប៊ុនរ៉ុង)">
-    <option value="ស៊ីម៉ង់ត៍តោបូក 32.5 (ថៃប៊ុនរ៉ុង)">
-    <option value="ស៊ីម៉ង់ត៍ខនស៍លឿន 52.5 (ខនស៍ស៊ីមែន)">
-    <option value="ស៊ីម៉ង់ត៍ខនស៍បៃតង 32.5 (ខនស៍ស៊ីមែន)">
-    <option value="ស៊ីម៉ង់ត៍ចក្រីរៀប 52.5 (ចក្រីទិង)">
-    <option value="ស៊ីម៉ង់ត៍ចក្រីបូក 32.5 (ចក្រីទិង)">
-    <option value="ស៊ីម៉ង់ត៍ខេរៀប 52.5 (SCG)">
-    <option value="ស៊ីម៉ង់ត៍ខេបូក 32.5 (SCG)">
-    <option value="ដែកថ្នាំងអំពៅ HV SD390 (10mm)">
-    <option value="ដែកថ្នាំងអំពៅ HV SD390 (12mm)">
-    <option value="ដែកថ្នាំងអំពៅ HV SD390 (14mm)">
-    <option value="ដែកថ្នាំងអំពៅ HV SD390 (16mm)">
-    <option value="ដែកថ្នាំងអំពៅ HV SD390 (20mm)">
-    <option value="ដែកថ្នាំងអំពៅ HVS SD295">
-    <option value="ដែកថ្នាំងអំពៅ LV">
-    <option value="ដែកថ្នាំងអំពៅ HDS">
-    <option value="ដែកកាយេ 6.5mm">
-    <option value="ដែកបន្ទះប្រហស័ន">
-    <option value="ស័ង្កសីភ្លីធំ / ភ្លីតូច">
-    <option value="ឥដ្ឋប្រហោង / ឥដ្ឋតាន់">
-    <option value="ថ្នាំលាបទឹក / ថ្នាំលាបប្រេង">
-    <option value="បេតុងលាយស្រេច">
-</datalist>
+<!-- Floating Searchable Product Dropdown -->
+<div id="floating-product-dropdown" class="hidden no-print"></div>
+
+<!-- Hidden Host for Clean A4 Printing -->
+<div id="print-invoice-host" style="display: none;"></div>
 
 <datalist id="commune-history-list"></datalist>
 <datalist id="customer-history-list"></datalist>
@@ -1298,7 +1485,7 @@
                     <thead>
                         <tr>
                             <th style="width: 5%;" class="text-center">#</th>
-                            <th style="width: 41%;">បរិយាយទំនិញ (Description)</th>
+                            <th style="width: 41%;">បរិយាយទំនិញ (ចុចដើម្បីរើសស៊ីម៉ង់ត៍/ដែក)</th>
                             <th style="width: 13%;">ឯកតា (Unit)</th>
                             <th style="width: 12%;" class="text-right">ចំនួន (Qty)</th>
                             <th style="width: 13%;" class="text-right">តម្លៃរាយ ($)</th>
@@ -1312,7 +1499,7 @@
 
             <div class="no-print" style="margin: 10px 0 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
                 <button class="btn btn-gray btn-sm" onclick="addRow()">➕ បន្ថែមជួរទំនិញ</button>
-                <span style="font-size: 12px; color: var(--text-muted);">* អូសតារាងឆ្វេង-ស្តាំលើទូរសព្ទ | ស៊ីម៉ង់ត៍ ២០ បាវ = ១ តោន</span>
+                <span style="font-size: 12px; color: var(--text-muted);">* ចុចលើប្រអប់បរិយាយទំនិញដើម្បីមើលម៉ាកស៊ីម៉ង់ត៍ទាំងអស់ | ស៊ីម៉ង់ត៍ ២០ បាវ = ១ តោន</span>
             </div>
 
             <div class="inv-footer-area">
@@ -1377,7 +1564,7 @@
         <div class="action-bar no-print">
             <button class="btn btn-gray" onclick="resetForm()">🔄 បង្កើតវិក្កយបត្រថ្មី</button>
             <div class="btn-group">
-                <button class="btn btn-gold" onclick="window.print()">🖨️ បោះពុម្ព</button>
+                <button class="btn btn-gold" onclick="printCleanInvoice()">🖨️ បោះពុម្ព</button>
                 <button class="btn btn-green" onclick="downloadPDF()">📄 ទាញយក PDF</button>
                 <button class="btn btn-telegram" onclick="copyTelegramText()">📋 ចម្លង Telegram</button>
                 <button class="btn btn-blue" id="btn-save" onclick="saveInv()">💾 រក្សាទុក & ផ្ញើ</button>
@@ -1548,7 +1735,7 @@
                 <div class="brand-card"><small>ជីបម៉ុង (Chip Mong)</small><strong id="b-chipmong">0.00 តោន</strong></div>
                 <div class="brand-card"><small>ថៃប៊ុនរ៉ុង (TBR)</small><strong id="b-tbr">0.00 តោន</strong></div>
                 <div class="brand-card"><small>ខនស៍ (Conch)</small><strong id="b-conch">0.00 តោន</strong></div>
-                <div class="brand-card"><small>ចក្រីទិង (Chakrey Ting)</small><strong id="b-chakrey">0.00 តោន</strong></div>
+                <div class="brand-card"><small>ចក្រីទីង (Chakrey Ting)</small><strong id="b-chakrey">0.00 តោន</strong></div>
                 <div class="brand-card"><small>អេសស៊ីជី (SCG)</small><strong id="b-scg">0.00 តោន</strong></div>
                 <div class="brand-card" style="border-top-color: var(--primary-blue);"><small>ដែក & ស័ង្កសីសរុប</small><strong id="b-steel">0 ដើម/សន្លឹក</strong></div>
             </div>
@@ -1815,6 +2002,155 @@
 
     const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#004e92" stroke="#d4af37" stroke-width="8"/><text x="100" y="95" font-family="Arial" font-size="44" font-weight="bold" fill="#d4af37" text-anchor="middle">CRC</text><text x="100" y="130" font-family="Arial" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">CONSTRUCTION</text></svg>`);
     const DEFAULT_QR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="12" fill="#f8fafc" stroke="#0056b3" stroke-width="3"/><text x="90" y="96" font-family="Arial" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">KHQR</text></svg>`);
+
+    /* ================= ORGANIZED CEMENT & CONSTRUCTION CATALOG BY COMPANY ================= */
+    const PRODUCT_CATALOG = [
+        {
+            category: "🐪 ក្រុមហ៊ុន ជីបម៉ុង (Chip Mong)",
+            items: [
+                { name: "ស៊ីម៉ង់ត៍ អូដ្ឋរៀប 52.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ Vចម្រុះ 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ អូដ្ឋបូក 32.5", unit: "តោន" }
+            ]
+        },
+        {
+            category: "🦁 ក្រុមហ៊ុន ថៃប៊ុនរ៉ុង (Thai Boon Roong)",
+            items: [
+                { name: "ស៊ីម៉ង់ត៍ តោក្រហម 52.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ តោភ្នំល្អាង 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ តោខៀវ L1 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ តោបៃតង 32.5", unit: "តោន" }
+            ]
+        },
+        {
+            category: "🏭 ក្រុមហ៊ុន ខនស៍ (Conch)",
+            items: [
+                { name: "ស៊ីម៉ង់ត៍ ខនស៍លឿង 52.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ខនស៍ក្រហមឆ្នូត L1 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ខនស៍ក្រហមឆ្នូត L2 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ខនស៍បៃតង 32.5", unit: "តោន" }
+            ]
+        },
+        {
+            category: "👑 ក្រុមហ៊ុន ចក្រីទីង (Chakrey Ting)",
+            items: [
+                { name: "ស៊ីម៉ង់ត៍ ចក្រីរៀប 52.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ឃីងដឹម L1 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ឃីងដឹម L2 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ចក្រីបូក 32.5", unit: "តោន" }
+            ]
+        },
+        {
+            category: "🐘 ក្រុមហ៊ុន SCG",
+            items: [
+                { name: "ស៊ីម៉ង់ត៍ ខេរៀប 52.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ផ្កាយចម្រុះ 42.5", unit: "តោន" },
+                { name: "ស៊ីម៉ង់ត៍ ខេបូក 32.5", unit: "តោន" }
+            ]
+        },
+        {
+            category: "🔩 ដែកសំណង់គ្រប់ប្រភេទ (Steel Rebar)",
+            items: [
+                { name: "ដែកថ្នាំងអំពៅ HV SD390 (10mm)", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HV SD390 (12mm)", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HV SD390 (14mm)", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HV SD390 (16mm)", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HV SD390 (18mm)", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HV SD390 (20mm)", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HV SD390 (25mm)", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HVS SD295", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ LV", unit: "តោន" },
+                { name: "ដែកថ្នាំងអំពៅ HDS", unit: "តោន" },
+                { name: "ដែកកាយេ 6.5mm", unit: "តោន" },
+                { name: "ដែកបន្ទះប្រហស័ន", unit: "ដើម" }
+            ]
+        },
+        {
+            category: "🧱 សម្ភារៈសំណង់ផ្សេងៗ (Other Materials)",
+            items: [
+                { name: "ស័ង្កសីភ្លីធំ / ភ្លីតូច", unit: "សន្លឹក" },
+                { name: "ឥដ្ឋប្រហោង / ឥដ្ឋតាន់", unit: "ដុំ" },
+                { name: "ថ្នាំលាបទឹក / ថ្នាំលាបប្រេង", unit: "ដុំ" },
+                { name: "បេតុងលាយស្រេច", unit: "ម៉ែត្រ" }
+            ]
+        }
+    ];
+
+    let activeProductInput = null;
+
+    function openProductDropdown(inputEl, showAll = false) {
+        activeProductInput = inputEl;
+        const dropdown = document.getElementById('floating-product-dropdown');
+        const keyword = showAll ? '' : inputEl.value.trim().toLowerCase();
+
+        let html = '';
+        let totalMatches = 0;
+
+        PRODUCT_CATALOG.forEach(cat => {
+            const matchedItems = cat.items.filter(it =>
+                !keyword || it.name.toLowerCase().includes(keyword) || cat.category.toLowerCase().includes(keyword)
+            );
+            if (matchedItems.length > 0) {
+                totalMatches += matchedItems.length;
+                html += `<div class="prod-cat-header">${cat.category}</div>`;
+                matchedItems.forEach(it => {
+                    const safeName = it.name.replace(/'/g, "\\'");
+                    html += `
+                        <div class="prod-option-item" onmousedown="selectProductFromDropdown('${safeName}', '${it.unit}')">
+                            <span>${it.name}</span>
+                            <span class="prod-unit-tag">${it.unit}</span>
+                        </div>
+                    `;
+                });
+            }
+        });
+
+        if (totalMatches === 0) {
+            dropdown.classList.add('hidden');
+            return;
+        }
+
+        dropdown.innerHTML = html;
+        dropdown.classList.remove('hidden');
+
+        const rect = inputEl.getBoundingClientRect();
+        const dropHeight = Math.min(360, dropdown.scrollHeight || 300);
+        const spaceBelow = window.innerHeight - rect.bottom;
+
+        dropdown.style.width = Math.max(rect.width, 320) + 'px';
+        dropdown.style.left = Math.min(rect.left, window.innerWidth - Math.max(rect.width, 320) - 10) + 'px';
+
+        if (spaceBelow < dropHeight && rect.top > dropHeight) {
+            dropdown.style.top = (rect.top - dropHeight - 4) + 'px';
+        } else {
+            dropdown.style.top = (rect.bottom + 4) + 'px';
+        }
+    }
+
+    function selectProductFromDropdown(name, defaultUnit) {
+        if (!activeProductInput) return;
+        const tr = activeProductInput.closest('tr');
+        activeProductInput.value = name;
+        if (defaultUnit) {
+            tr.querySelector('.item-unit').value = defaultUnit;
+        }
+        autoFillLastPrice(activeProductInput);
+        calc();
+        closeProductDropdown();
+    }
+
+    function closeProductDropdown() {
+        const dropdown = document.getElementById('floating-product-dropdown');
+        if (dropdown) dropdown.classList.add('hidden');
+    }
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.product-input-wrap') && !e.target.closest('#floating-product-dropdown')) {
+            closeProductDropdown();
+        }
+    });
+
+    window.addEventListener('scroll', closeProductDropdown, true);
 
     const KHMER_MONTHS = [
         "ខែមករា (Jan)", "ខែកុម្ភៈ (Feb)", "ខែមីនា (Mar)",
@@ -2392,6 +2728,7 @@
     }
 
     function showTab(tabId, el) {
+        closeProductDropdown();
         document.querySelectorAll('.main-content > div').forEach(d => d.classList.add('hidden'));
         document.getElementById(tabId).classList.remove('hidden');
         document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
@@ -2412,7 +2749,16 @@
 
         tr.innerHTML = `
             <td class="text-center row-num">${rowIndex}</td>
-            <td><input type="text" class="item-desc" list="product-list" placeholder="ជ្រើសរើស ឬវាយឈ្មោះទំនិញ..." onchange="autoFillLastPrice(this)"></td>
+            <td>
+                <div class="product-input-wrap">
+                    <input type="text" class="item-desc" placeholder="ចុចរើសស៊ីម៉ង់ត៍/ដែក ឬវាយឈ្មោះ..."
+                        onfocus="openProductDropdown(this, true)"
+                        oninput="openProductDropdown(this, false)"
+                        onchange="autoFillLastPrice(this)">
+                    <button type="button" class="btn-pick-product" title="បង្ហាញបញ្ជីទំនិញទាំងអស់"
+                        onclick="openProductDropdown(this.previousElementSibling, true)">▼</button>
+                </div>
+            </td>
             <td>
                 <select class="item-unit" onchange="calc()">
                     <option value="តោន" ${unit==='តោន'?'selected':''}>តោន</option>
@@ -2492,8 +2838,9 @@
             const sum = q * p;
             tr.querySelector('.item-sum').innerText = '$' + sum.toFixed(2);
             subTotal += sum;
+            const isCementKeyword = desc.includes('ស៊ីម៉ង់ត៍') || desc.includes('អូដ្ឋ') || desc.includes('vចម្រុះ') || desc.includes('តោ') || desc.includes('ខនស៍') || desc.includes('ចក្រី') || desc.includes('ឃីងដឹម') || desc.includes('ខេរៀប') || desc.includes('ខេបូក') || desc.includes('ផ្កាយចម្រុះ') || desc.includes('scg');
             if (unit === 'តោន') totalTons += q;
-            else if (unit === 'បាវ' && (desc.includes('ស៊ីម៉ង់ត៍') || desc.includes('អូដ្ឋ') || desc.includes('តោ') || desc.includes('ខនស៍') || desc.includes('ចក្រី') || desc.includes('scg'))) totalTons += (q * 0.05);
+            else if (unit === 'បាវ' && isCementKeyword) totalTons += (q * 0.05);
         });
 
         const isUpfront = document.getElementById('upfront-discount-chk')?.checked || false;
@@ -2550,6 +2897,181 @@
         const data = collectInvoiceData(false);
         if (!data) return;
         navigator.clipboard.writeText(buildTelegramMessage(data).replace(/\*/g, '').replace(/`/g, '')).then(() => showToast("📋 បានចម្លងសារ Telegram រួចរាល់!"));
+    }
+
+    /* ================= CLEAN A4 INVOICE HTML GENERATOR (FIXES PDF & PRINT) ================= */
+    function buildCleanInvoiceHTML() {
+        const invNo = document.getElementById('inv-no').innerText;
+        const invDate = document.getElementById('inv-date').value || '';
+        const invFactory = document.getElementById('inv-factory').value.trim();
+        const sellerName = document.getElementById('salesperson-name').value.trim() || '........................';
+        const custName = document.getElementById('cust-name').value.trim() || 'អតិថិជនទូទៅ';
+        const custType = document.getElementById('cust-type').value || '';
+        const purchaseCount = getCustomerPurchaseCount(custName);
+        const custPhone = document.getElementById('cust-phone').value.trim() || '-';
+        const province = document.getElementById('cust-province').value;
+        const district = document.getElementById('cust-district').value;
+        const commune = document.getElementById('cust-commune').value.trim();
+        const fullAddr = formatFullAddress(province, district, commune) || '-';
+        const payStatus = document.getElementById('pay-status').value || '';
+        const note = document.getElementById('inv-note').value.trim();
+        const phones = document.getElementById('display-company-phones').innerText;
+        const logoSrc = document.getElementById('header-logo-img').src;
+        const qrSrc = document.getElementById('footer-qr-img').src;
+        const totals = calc();
+
+        let rowsHTML = '';
+        let rowNum = 0;
+        document.querySelectorAll('#items-body tr').forEach(tr => {
+            const desc = tr.querySelector('.item-desc').value.trim();
+            const unit = tr.querySelector('.item-unit').value;
+            const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+            const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+            if (desc || qty > 0 || price > 0) {
+                rowNum++;
+                rowsHTML += `
+                    <tr>
+                        <td style="text-align:center;">${rowNum}</td>
+                        <td><strong>${desc || '-'}</strong></td>
+                        <td style="text-align:center;">${unit}</td>
+                        <td style="text-align:right;">${qty}</td>
+                        <td style="text-align:right;">$${price.toFixed(2)}</td>
+                        <td style="text-align:right;"><strong>$${(qty * price).toFixed(2)}</strong></td>
+                    </tr>
+                `;
+            }
+        });
+
+        if (!rowsHTML) {
+            rowsHTML = `<tr><td colspan="6" style="text-align:center; padding: 14px; color:#64748b;">មិនទាន់មានមុខទំនិញ</td></tr>`;
+        }
+
+        return `
+            <div class="clean-invoice-sheet">
+                <div class="cis-header">
+                    <div class="cis-brand">
+                        <img src="${logoSrc}" alt="CRC Logo">
+                        <div>
+                            <h1>CRC CONSTRUCTION</h1>
+                            <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</strong></p>
+                            <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
+                            <p>📞 ទូរស័ព្ទ៖ <strong>${phones}</strong></p>
+                            <p>✈️ Telegram៖ <strong>https://t.me/CRC_Construction1</strong></p>
+                        </div>
+                    </div>
+                    <div class="cis-meta-box">
+                        <h2>វិក្កយបត្រ / INVOICE</h2>
+                        <div class="cis-meta-row"><span>លេខវិក្កយបត្រ៖</span><strong style="color:#0056b3;">${invNo}</strong></div>
+                        <div class="cis-meta-row"><span>កាលបរិច្ឆេទ៖</span><strong>${invDate}</strong></div>
+                        ${invFactory ? `<div class="cis-meta-row"><span>រោងចក្រ/ប្រភព៖</span><strong>${invFactory}</strong></div>` : ''}
+                    </div>
+                </div>
+
+                <div class="cis-cust-box">
+                    <div class="cis-cust-row"><span class="lbl">🏢 អតិថិជន / ដេប៉ូ៖</span><strong>${custName} (ទិញលើកទី ${purchaseCount})</strong></div>
+                    <div class="cis-cust-row"><span class="lbl">👤 បុគ្គលិកលក់៖</span><strong>${sellerName}</strong></div>
+                    <div class="cis-cust-row"><span class="lbl">🏷️ ប្រភេទអតិថិជន៖</span><strong>${custType}</strong></div>
+                    <div class="cis-cust-row"><span class="lbl">📞 ទូរស័ព្ទ៖</span><strong>${custPhone}</strong></div>
+                    <div class="cis-cust-row"><span class="lbl">📍 ទីតាំង៖</span><strong>${fullAddr}</strong></div>
+                    <div class="cis-cust-row"><span class="lbl">💳 ស្ថានភាពទូទាត់៖</span><strong>${payStatus}</strong></div>
+                </div>
+
+                <table class="cis-table">
+                    <thead>
+                        <tr>
+                            <th style="width:6%; text-align:center;">#</th>
+                            <th style="width:44%;">បរិយាយទំនិញ (Description)</th>
+                            <th style="width:11%; text-align:center;">ឯកតា</th>
+                            <th style="width:12%; text-align:right;">ចំនួន</th>
+                            <th style="width:13%; text-align:right;">តម្លៃរាយ ($)</th>
+                            <th style="width:14%; text-align:right;">សរុប ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHTML}
+                    </tbody>
+                </table>
+
+                <div class="cis-footer">
+                    <div class="cis-qr">
+                        <strong style="font-size:11px; color:#0056b3;">ស្កេនទូទាត់ (KHQR)</strong>
+                        <img src="${qrSrc}" alt="KHQR">
+                        <strong style="font-size:10.5px;">CRC CONSTRUCTION</strong>
+                    </div>
+
+                    <div class="cis-center">
+                        ${note ? `<div class="cis-note-box"><strong>📝 កំណត់សម្គាល់ / រថយន្តដឹកជញ្ជូន៖</strong><br>${note.replace(/\n/g, '<br>')}</div>` : '<div style="height:18px;"></div>'}
+                        <div class="cis-sigs">
+                            <div class="cis-sig-col">
+                                <div class="cis-sig-line"></div>
+                                <span>ហត្ថលេខាអ្នកទិញ / Buyer</span>
+                            </div>
+                            <div class="cis-sig-col">
+                                <div class="cis-sig-line"></div>
+                                <span>អ្នកលក់៖ <strong>${sellerName}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cis-totals">
+                        <div class="cis-tot-row"><span>ស៊ីម៉ង់ត៍សរុប៖</span><strong style="color:#0056b3;">${totals.totalTons.toFixed(2)} តោន</strong></div>
+                        <div class="cis-tot-row"><span>សរុបរង (Subtotal)៖</span><strong>$${totals.subTotal.toFixed(2)}</strong></div>
+                        ${totals.discount > 0 ? `<div class="cis-tot-row"><span>បញ្ចុះតម្លៃ៖</span><strong style="color:#16a34a;">-$${totals.discount.toFixed(2)}</strong></div>` : ''}
+                        <div class="cis-tot-row" style="border-top:1px solid #cbd5e1; padding-top:4px;"><span>សរុបក្រោយបញ្ចុះតម្លៃ៖</span><strong>$${totals.netTotal.toFixed(2)}</strong></div>
+                        ${totals.deposit > 0 ? `<div class="cis-tot-row"><span>ប្រាក់កក់មុន៖</span><strong>-$${totals.deposit.toFixed(2)}</strong></div>` : ''}
+                        <div class="cis-tot-grand">
+                            <span>នៅខ្វះត្រូវទូទាត់៖</span>
+                            <span style="font-size:18px; color:#0056b3; font-family:'Poppins',sans-serif;">$${totals.grandTotal.toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function printCleanInvoice() {
+        closeProductDropdown();
+        const host = document.getElementById('print-invoice-host');
+        host.innerHTML = buildCleanInvoiceHTML();
+        document.body.classList.add('printing-invoice');
+        window.print();
+        setTimeout(() => {
+            document.body.classList.remove('printing-invoice');
+            host.innerHTML = '';
+        }, 500);
+    }
+
+    function downloadPDF() {
+        closeProductDropdown();
+        const invNo = document.getElementById('inv-no').innerText;
+        const cust = (document.getElementById('cust-name').value.trim() || 'Customer').replace(/[\\/:*?"<>|]/g, '_');
+
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'fixed';
+        wrapper.style.left = '-9999px';
+        wrapper.style.top = '0';
+        wrapper.style.width = '750px';
+        wrapper.style.background = '#ffffff';
+        wrapper.innerHTML = buildCleanInvoiceHTML();
+        document.body.appendChild(wrapper);
+
+        const targetEl = wrapper.firstElementChild;
+        const opt = {
+            margin: [0.3, 0.3, 0.3, 0.3],
+            filename: `${invNo}_${cust}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollX: 0, scrollY: 0, windowWidth: 750 },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+
+        html2pdf().set(opt).from(targetEl).save().then(() => {
+            document.body.removeChild(wrapper);
+            showToast("📄 បានទាញយក PDF ១ សន្លឹក A4 ស្អាតជោគជ័យ!");
+        }).catch(() => {
+            document.body.removeChild(wrapper);
+            showToast("⚠️ មានបញ្ហាក្នុងការបង្កើត PDF!");
+        });
     }
 
     function buildMonthlyCommissionTelegramMessage() {
@@ -2970,6 +3492,7 @@
     }
 
     function resetForm() {
+        closeProductDropdown();
         document.getElementById('cust-name').value = '';
         document.getElementById('cust-type').value = 'ដេប៉ូលក់សម្ភារៈសំណង់';
         document.getElementById('purchase-count-display').innerText = 'លើកទី ១';
@@ -2990,42 +3513,6 @@
         showToast("🔄 រួចរាល់សម្រាប់បង្កើតវិក្កយបត្រថ្មី!");
     }
 
-    function downloadPDF() {
-        const element = document.getElementById('print-area');
-        const invNo = document.getElementById('inv-no').innerText;
-        const cust = document.getElementById('cust-name').value.trim() || 'Customer';
-        
-        document.querySelectorAll('.no-print').forEach(el => el.style.display = 'none');
-        element.classList.add('pdf-export-mode');
-
-        const noteBox = document.getElementById('inv-note');
-        const noteLabel = noteBox.previousElementSibling;
-        const wasNoteEmpty = !noteBox.value.trim();
-        if (wasNoteEmpty) {
-            noteBox.style.display = 'none';
-            noteLabel.style.display = 'none';
-        }
-        
-        const opt = {
-            margin: [0.3, 0.35, 0.3, 0.35],
-            filename: `${invNo}_${cust}.pdf`,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollY: 0, windowWidth: 820 },
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-        };
-
-        html2pdf().set(opt).from(element).save().then(() => {
-            element.classList.remove('pdf-export-mode');
-            document.querySelectorAll('.no-print').forEach(el => el.style.display = '');
-            if (wasNoteEmpty) {
-                noteBox.style.display = '';
-                noteLabel.style.display = '';
-            }
-            showToast("📄 បានទាញយក PDF ១ សន្លឹក A4 ស្អាតជោគជ័យ!");
-        });
-    }
-
     function renderOrders() {
         const db = getDB();
         const query = (document.getElementById('search-order')?.value || '').toLowerCase();
@@ -3039,7 +3526,7 @@
 
         const filtered = db.filter(o => {
             const addrParts = parseAddressComponents(o);
-            const matchText = o.customer.toLowerCase().includes(query) || o.id.toLowerCase().includes(query) || (o.seller && o.seller.toLowerCase().includes(query)) || (o.phone && o.phone.includes(query)) || (o.address && o.address.toLowerCase().includes(query));
+            const matchText = o.customer.toLowerCase().includes(query) || o.id.toLowerCase().includes(query) || (o.seller && o.seller.toLowerCase().includes(query) ) || (o.phone && o.phone.includes(query)) || (o.address && o.address.toLowerCase().includes(query));
             const matchStatus = (statusFilter === 'ALL') || (o.payStatus === statusFilter);
             const matchStaff = (staffFilter === 'ALL') || (o.seller === staffFilter);
             const matchType = (typeFilter === 'ALL') || (o.customerType === typeFilter);
@@ -3230,11 +3717,11 @@
                     const descLower = (i.desc || '').toLowerCase();
                     const qty = Number(i.qty) || 0;
                     let qtyInTons = i.unit === 'តោន' ? qty : (i.unit === 'បាវ' ? qty * 0.05 : 0);
-                    if (descLower.includes('ជីបម៉ុង') || descLower.includes('អូដ្ឋ')) brands.chipmong += qtyInTons;
+                    if (descLower.includes('ជីបម៉ុង') || descLower.includes('អូដ្ឋ') || descLower.includes('vចម្រុះ')) brands.chipmong += qtyInTons;
                     else if (descLower.includes('ថៃប៊ុនរ៉ុង') || descLower.includes('តោ')) brands.tbr += qtyInTons;
                     else if (descLower.includes('ខនស៍')) brands.conch += qtyInTons;
-                    else if (descLower.includes('ចក្រី')) brands.chakrey += qtyInTons;
-                    else if (descLower.includes('scg') || descLower.includes('ខេ')) brands.scg += qtyInTons;
+                    else if (descLower.includes('ចក្រី') || descLower.includes('ឃីងដឹម')) brands.chakrey += qtyInTons;
+                    else if (descLower.includes('scg') || descLower.includes('ខេរៀប') || descLower.includes('ខេបូក') || descLower.includes('ផ្កាយចម្រុះ')) brands.scg += qtyInTons;
                     else if (descLower.includes('ដែក') || descLower.includes('ស័ង្កសី')) totalSteelUnits += qty;
                 });
 
