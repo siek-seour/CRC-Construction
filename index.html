@@ -314,7 +314,7 @@
         }
 
         .product-input-wrap input {
-            padding-right: 30px;
+            padding-right: 32px;
         }
 
         .btn-pick-product {
@@ -326,8 +326,8 @@
             color: var(--primary-blue);
             border: 1px solid #bfdbfe;
             border-radius: 4px;
-            width: 24px;
-            height: 24px;
+            width: 26px;
+            height: 26px;
             font-size: 11px;
             cursor: pointer;
             display: flex;
@@ -341,33 +341,59 @@
             color: #fff;
         }
 
-        /* Floating Product Dropdown */
+        /* Floating Product Dropdown (Scrollable & Interactive) */
         #floating-product-dropdown {
             position: fixed;
-            z-index: 5000;
+            z-index: 6000;
             background: #fff;
             border: 2px solid var(--primary-blue);
             border-radius: 8px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
             max-height: 360px;
             overflow-y: auto;
-            min-width: 320px;
-            max-width: 92vw;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            min-width: 330px;
+            max-width: 94vw;
+        }
+
+        .prod-dropdown-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #004e92;
+            color: #fff;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .prod-dropdown-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            border-radius: 4px;
+            padding: 2px 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
         }
 
         .prod-cat-header {
             background: var(--accent-blue);
             color: var(--primary-blue);
             font-weight: 700;
-            font-size: 12px;
+            font-size: 12.5px;
             padding: 6px 12px;
             border-bottom: 1px solid #cbd5e1;
-            position: sticky;
-            top: 0;
+            border-top: 1px solid #cbd5e1;
         }
 
         .prod-option-item {
-            padding: 8px 12px;
+            padding: 9px 14px;
             font-size: 13.5px;
             cursor: pointer;
             border-bottom: 1px solid #f1f5f9;
@@ -375,6 +401,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
+            transition: background 0.15s;
         }
 
         .prod-option-item:hover {
@@ -387,7 +414,7 @@
             font-size: 11px;
             background: #e2e8f0;
             color: #334155;
-            padding: 1px 6px;
+            padding: 2px 7px;
             border-radius: 4px;
             white-space: nowrap;
         }
@@ -507,11 +534,11 @@
         /* ================= FULL A4 OFFICIAL INVOICE SHEET (PDF & PRINT) ================= */
         .clean-invoice-sheet {
             width: 794px;
-            min-height: 1090px;
+            min-height: 1122px;
             background: #ffffff;
             color: #0f172a;
             font-family: 'Battambang', 'Poppins', Arial, sans-serif;
-            padding: 28px 32px;
+            padding: 32px 36px;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
@@ -542,8 +569,8 @@
         }
 
         .cis-brand img {
-            width: 84px;
-            height: 84px;
+            width: 82px;
+            height: 82px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid #d4af37;
@@ -552,7 +579,7 @@
 
         .cis-brand h1 {
             margin: 0 0 3px 0;
-            font-size: 23px;
+            font-size: 22px;
             color: #0056b3;
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
@@ -571,14 +598,14 @@
             border-right: 5px solid #0056b3;
             border-radius: 8px;
             padding: 11px 14px;
-            min-width: 245px;
+            min-width: 240px;
             text-align: right;
             flex-shrink: 0;
         }
 
         .cis-meta-box h2 {
             margin: 0 0 6px 0;
-            font-size: 18px;
+            font-size: 17.5px;
             color: #0056b3;
             font-weight: 700;
         }
@@ -658,7 +685,7 @@
             border-radius: 10px;
             padding: 8px 10px;
             text-align: center;
-            width: 142px;
+            width: 140px;
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
@@ -667,8 +694,8 @@
         }
 
         .cis-qr img {
-            width: 108px;
-            height: 108px;
+            width: 106px;
+            height: 106px;
             object-fit: contain;
             display: block;
             margin: 4px auto;
@@ -711,7 +738,7 @@
         }
 
         .cis-totals {
-            width: 265px;
+            width: 260px;
             flex-shrink: 0;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
@@ -770,7 +797,7 @@
             body.printing-invoice #print-invoice-host {
                 display: block !important;
                 width: 210mm !important;
-                margin: 0 auto !important;
+                margin: 0 !important;
             }
             body.printing-invoice .clean-invoice-sheet {
                 width: 210mm !important;
@@ -2147,7 +2174,12 @@
         const dropdown = document.getElementById('floating-product-dropdown');
         const keyword = showAll ? '' : inputEl.value.trim().toLowerCase();
 
-        let html = '';
+        let html = `
+            <div class="prod-dropdown-topbar">
+                <span>📦 ជ្រើសរើសម៉ាកស៊ីម៉ង់ត៍ / ដែកសំណង់</span>
+                <button type="button" class="prod-dropdown-close" onclick="closeProductDropdown()">✖</button>
+            </div>
+        `;
         let totalMatches = 0;
 
         PRODUCT_CATALOG.forEach(cat => {
@@ -2160,7 +2192,7 @@
                 matchedItems.forEach(it => {
                     const safeName = it.name.replace(/'/g, "\\'");
                     html += `
-                        <div class="prod-option-item" onmousedown="selectProductFromDropdown('${safeName}', '${it.unit}')">
+                        <div class="prod-option-item" onclick="selectProductFromDropdown('${safeName}', '${it.unit}')">
                             <span>${it.name}</span>
                             <span class="prod-unit-tag">${it.unit}</span>
                         </div>
@@ -2181,8 +2213,8 @@
         const dropHeight = Math.min(360, dropdown.scrollHeight || 300);
         const spaceBelow = window.innerHeight - rect.bottom;
 
-        dropdown.style.width = Math.max(rect.width, 320) + 'px';
-        dropdown.style.left = Math.min(rect.left, window.innerWidth - Math.max(rect.width, 320) - 10) + 'px';
+        dropdown.style.width = Math.max(rect.width, 330) + 'px';
+        dropdown.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - Math.max(rect.width, 330) - 10)) + 'px';
 
         if (spaceBelow < dropHeight && rect.top > dropHeight) {
             dropdown.style.top = (rect.top - dropHeight - 4) + 'px';
@@ -2214,7 +2246,15 @@
         }
     });
 
-    window.addEventListener('scroll', closeProductDropdown, true);
+    // រំកិលនៅក្នុងបញ្ជីទំនិញ (#floating-product-dropdown) មិនត្រូវបិទឡើយ (បិទតែពេលរំកិលទំព័រខាងក្រៅ)
+    window.addEventListener('scroll', function(e) {
+        const dropdown = document.getElementById('floating-product-dropdown');
+        if (!dropdown || dropdown.classList.contains('hidden')) return;
+        if (e.target && (e.target === dropdown || dropdown.contains(e.target))) {
+            return;
+        }
+        closeProductDropdown();
+    }, true);
 
     const KHMER_MONTHS = [
         "ខែមករា (Jan)", "ខែកុម្ភៈ (Feb)", "ខែមីនា (Mar)",
@@ -3006,7 +3046,6 @@
             }
         });
 
-        // បន្ថែមជួរទទេស្រាលៗប្រសិនបើទំនិញតិច ដើម្បីឱ្យតារាងមើលទៅមានទម្រង់ A4 ស្អាតសមសួន
         const minDisplayRows = 6;
         if (rowNum === 0) {
             rowsHTML = `<tr><td colspan="6" style="text-align:center; padding: 18px; color:#64748b;">មិនទាន់មានមុខទំនិញ</td></tr>`;
@@ -3142,66 +3181,60 @@
         const invNo = document.getElementById('inv-no').innerText;
         const cust = (document.getElementById('cust-name').value.trim() || 'Customer').replace(/[\\/:*?"<>|]/g, '_');
 
-        const overlay = document.createElement('div');
-        overlay.style.position = 'fixed';
-        overlay.style.inset = '0';
-        overlay.style.background = 'rgba(15, 23, 42, 0.88)';
-        overlay.style.zIndex = '99999';
-        overlay.style.overflow = 'auto';
-        overlay.style.display = 'flex';
-        overlay.style.flexDirection = 'column';
-        overlay.style.alignItems = 'center';
-        overlay.style.padding = '16px 0';
+        // ដាក់ឱ្យជាប់គែមឆ្វេងខាងលើនៃអេក្រង់ពិតប្រាកដ (x=0, y=0) ដើម្បីកុំឱ្យ html2canvas កាត់ផ្នែកខាងឆ្វេង
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'fixed';
+        wrapper.style.top = '0';
+        wrapper.style.left = '0';
+        wrapper.style.width = '794px';
+        wrapper.style.height = '1122px';
+        wrapper.style.margin = '0';
+        wrapper.style.padding = '0';
+        wrapper.style.background = '#ffffff';
+        wrapper.style.zIndex = '99999';
+        wrapper.style.overflow = 'hidden';
+        wrapper.innerHTML = buildCleanInvoiceHTML();
 
-        const statusBadge = document.createElement('div');
-        statusBadge.innerText = '⏳ កំពុងបង្កើតវិក្កយបត្រខ្នាត A4 ពេញលេញ សូមរង់ចាំបន្តិច...';
-        statusBadge.style.color = '#ffffff';
-        statusBadge.style.background = '#0056b3';
-        statusBadge.style.padding = '8px 20px';
-        statusBadge.style.borderRadius = '20px';
-        statusBadge.style.fontWeight = 'bold';
-        statusBadge.style.marginBottom = '12px';
-        statusBadge.style.fontSize = '14px';
+        const backdrop = document.createElement('div');
+        backdrop.style.position = 'fixed';
+        backdrop.style.inset = '0';
+        backdrop.style.background = 'rgba(15, 23, 42, 0.85)';
+        backdrop.style.zIndex = '99998';
 
-        const sheetHolder = document.createElement('div');
-        sheetHolder.style.width = '794px';
-        sheetHolder.style.minWidth = '794px';
-        sheetHolder.style.background = '#ffffff';
-        sheetHolder.style.boxShadow = '0 10px 30px rgba(0,0,0,0.45)';
-        sheetHolder.innerHTML = buildCleanInvoiceHTML();
+        document.body.appendChild(backdrop);
+        document.body.appendChild(wrapper);
 
-        const targetEl = sheetHolder.firstElementChild;
-        targetEl.style.width = '794px';
-        targetEl.style.margin = '0';
-
-        overlay.appendChild(statusBadge);
-        overlay.appendChild(sheetHolder);
-        document.body.appendChild(overlay);
+        const targetEl = wrapper.firstElementChild;
 
         setTimeout(() => {
             const opt = {
-                margin: [0, 0, 0, 0],
+                margin: 0,
                 filename: `${invNo}_${cust}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: {
                     scale: 2,
                     useCORS: true,
                     allowTaint: true,
+                    x: 0,
+                    y: 0,
                     scrollX: 0,
                     scrollY: 0,
                     width: 794,
-                    windowWidth: 794
+                    height: 1122,
+                    windowWidth: 794,
+                    windowHeight: 1122
                 },
-                jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] },
-                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
             html2pdf().set(opt).from(targetEl).save().then(() => {
-                document.body.removeChild(overlay);
+                document.body.removeChild(wrapper);
+                document.body.removeChild(backdrop);
                 showToast("📄 បានទាញយកវិក្កយបត្រ PDF ខ្នាត A4 ពេញលេញជោគជ័យ!");
             }).catch((err) => {
                 console.error(err);
-                document.body.removeChild(overlay);
+                document.body.removeChild(wrapper);
+                document.body.removeChild(backdrop);
                 showToast("⚠️ មានបញ្ហាក្នុងការបង្កើត PDF!");
             });
         }, 350);
