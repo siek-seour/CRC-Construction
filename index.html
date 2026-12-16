@@ -506,7 +506,7 @@
 
         /* ================= CLEAN A4 INVOICE SHEET (FOR PDF & PRINT) ================= */
         .clean-invoice-sheet {
-            width: 750px;
+            width: 730px;
             background: #ffffff;
             color: #0f172a;
             font-family: 'Battambang', 'Poppins', Arial, sans-serif;
@@ -2960,7 +2960,7 @@
                         </div>
                     </div>
                     <div class="cis-meta-box">
-                        <h2>វិក្កយបត្រ / INVOICE</h2>
+                        <h2>វិក្ក្កយបត្រ / INVOICE</h2>
                         <div class="cis-meta-row"><span>លេខវិក្កយបត្រ៖</span><strong style="color:#0056b3;">${invNo}</strong></div>
                         <div class="cis-meta-row"><span>កាលបរិច្ឆេទ៖</span><strong>${invDate}</strong></div>
                         ${invFactory ? `<div class="cis-meta-row"><span>រោងចក្រ/ប្រភព៖</span><strong>${invFactory}</strong></div>` : ''}
@@ -3046,32 +3046,68 @@
         const invNo = document.getElementById('inv-no').innerText;
         const cust = (document.getElementById('cust-name').value.trim() || 'Customer').replace(/[\\/:*?"<>|]/g, '_');
 
-        const wrapper = document.createElement('div');
-        wrapper.style.position = 'fixed';
-        wrapper.style.left = '-9999px';
-        wrapper.style.top = '0';
-        wrapper.style.width = '750px';
-        wrapper.style.background = '#ffffff';
-        wrapper.innerHTML = buildCleanInvoiceHTML();
-        document.body.appendChild(wrapper);
+        const overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.inset = '0';
+        overlay.style.background = 'rgba(15, 23, 42, 0.85)';
+        overlay.style.zIndex = '99999';
+        overlay.style.overflow = 'auto';
+        overlay.style.display = 'flex';
+        overlay.style.flexDirection = 'column';
+        overlay.style.alignItems = 'center';
+        overlay.style.padding = '20px 10px';
 
-        const targetEl = wrapper.firstElementChild;
-        const opt = {
-            margin: [0.3, 0.3, 0.3, 0.3],
-            filename: `${invNo}_${cust}.pdf`,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollX: 0, scrollY: 0, windowWidth: 750 },
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-        };
+        const statusBadge = document.createElement('div');
+        statusBadge.innerText = '⏳ កំពុងរៀបចំឯកសារ PDF ខ្នាត A4 សូមរង់ចាំបន្តិច...';
+        statusBadge.style.color = '#ffffff';
+        statusBadge.style.background = '#0056b3';
+        statusBadge.style.padding = '8px 18px';
+        statusBadge.style.borderRadius = '20px';
+        statusBadge.style.fontWeight = 'bold';
+        statusBadge.style.marginBottom = '12px';
+        statusBadge.style.fontSize = '14px';
 
-        html2pdf().set(opt).from(targetEl).save().then(() => {
-            document.body.removeChild(wrapper);
-            showToast("📄 បានទាញយក PDF ១ សន្លឹក A4 ស្អាតជោគជ័យ!");
-        }).catch(() => {
-            document.body.removeChild(wrapper);
-            showToast("⚠️ មានបញ្ហាក្នុងការបង្កើត PDF!");
-        });
+        const sheetHolder = document.createElement('div');
+        sheetHolder.style.width = '730px';
+        sheetHolder.style.background = '#ffffff';
+        sheetHolder.style.boxShadow = '0 10px 25px rgba(0,0,0,0.4)';
+        sheetHolder.innerHTML = buildCleanInvoiceHTML();
+
+        const targetEl = sheetHolder.firstElementChild;
+        targetEl.style.width = '730px';
+        targetEl.style.margin = '0';
+
+        overlay.appendChild(statusBadge);
+        overlay.appendChild(sheetHolder);
+        document.body.appendChild(overlay);
+
+        setTimeout(() => {
+            const opt = {
+                margin: [0.25, 0.25, 0.25, 0.25],
+                filename: `${invNo}_${cust}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: 730,
+                    windowWidth: 730
+                },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(targetEl).save().then(() => {
+                document.body.removeChild(overlay);
+                showToast("📄 បានទាញយក PDF ១ សន្លឹក A4 ស្អាតជោគជ័យ!");
+            }).catch((err) => {
+                console.error(err);
+                document.body.removeChild(overlay);
+                showToast("⚠️ មានបញ្ហាក្នុងការបង្កើត PDF!");
+            });
+        }, 300);
     }
 
     function buildMonthlyCommissionTelegramMessage() {
@@ -3341,10 +3377,10 @@
         const filename = `Payslip_${safeName}_${currentPayslipMeta.year}_${currentPayslipMeta.month}.pdf`;
 
         const opt = {
-            margin: [0.35, 0.35, 0.35, 0.35],
+            margin: [0.3, 0.3, 0.3, 0.3],
             filename: filename,
             image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollY: 0 },
+            html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollX: 0, scrollY: 0 },
             jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
             pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
         };
