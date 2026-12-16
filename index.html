@@ -156,7 +156,7 @@
 
         .hidden { display: none !important; }
 
-        /* ================= INVOICE HEADER ================= */
+        /* ================= INVOICE HEADER & PHONE CHIPS ================= */
         .inv-header {
             display: flex;
             justify-content: space-between;
@@ -167,7 +167,7 @@
             gap: 16px;
         }
 
-        .inv-brand-left { display: flex; gap: 15px; align-items: flex-start; }
+        .inv-brand-left { display: flex; gap: 15px; align-items: flex-start; flex: 1; }
 
         .inv-logo-box { width: 88px; height: 88px; flex-shrink: 0; }
         .inv-logo-box img {
@@ -187,8 +187,38 @@
             font-weight: 700;
         }
 
-        .inv-company-text p { margin: 2px 0; font-size: 12.5px; color: #334155; line-height: 1.4; }
+        .inv-company-text p { margin: 3px 0; font-size: 12.5px; color: #334155; line-height: 1.5; }
         .inv-company-text a { color: var(--primary-blue); text-decoration: none; font-weight: 700; }
+
+        .phone-row-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            margin: 4px 0;
+            font-size: 12.5px;
+            color: #334155;
+        }
+
+        .phone-list-wrap {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 5px 8px;
+            align-items: center;
+        }
+
+        .phone-chip {
+            white-space: nowrap;
+            font-weight: 700;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 1px 8px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11.5px;
+            letter-spacing: 0.2px;
+            display: inline-block;
+        }
 
         .inv-title-right {
             text-align: right;
@@ -197,6 +227,7 @@
             border-radius: 8px;
             border-right: 4px solid var(--primary-blue);
             min-width: 255px;
+            flex-shrink: 0;
         }
 
         .inv-title-right h2 { margin: 0 0 6px 0; color: var(--primary-blue); font-size: 18px; font-weight: 700; }
@@ -565,7 +596,8 @@
         .cis-brand {
             display: flex;
             align-items: flex-start;
-            gap: 14px;
+            gap: 13px;
+            flex: 1;
         }
 
         .cis-brand img {
@@ -598,7 +630,7 @@
             border-right: 5px solid #0056b3;
             border-radius: 8px;
             padding: 11px 14px;
-            min-width: 240px;
+            min-width: 230px;
             text-align: right;
             flex-shrink: 0;
         }
@@ -776,6 +808,7 @@
             color: #475569;
             border-top: 1px solid #e2e8f0;
             padding-top: 8px;
+            line-height: 1.6;
         }
 
         @page {
@@ -1234,6 +1267,15 @@
                 width: 100%;
             }
 
+            .phone-row-line {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .phone-list-wrap {
+                justify-content: center;
+            }
+
             .inv-logo-box, .inv-logo-box img {
                 width: 72px;
                 height: 72px;
@@ -1492,7 +1534,16 @@
                         <h1>CRC CONSTRUCTION</h1>
                         <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</strong></p>
                         <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
-                        <p>📞 ទូរស័ព្ទ (៥ ខ្សែ)៖ <strong id="display-company-phones">016 888 443 / 081 498 797 / 067 888 443 / 068 888 443 / 011 884 443</strong></p>
+                        <div class="phone-row-line">
+                            <span style="white-space: nowrap;">📞 ទូរស័ព្ទ (៥ ខ្សែ)៖</span>
+                            <div id="display-company-phones" class="phone-list-wrap">
+                                <span class="phone-chip">016 888 443</span>
+                                <span class="phone-chip">081 498 797</span>
+                                <span class="phone-chip">067 888 443</span>
+                                <span class="phone-chip">068 888 443</span>
+                                <span class="phone-chip">011 884 443</span>
+                            </div>
+                        </div>
                         <p>✈️ Telegram៖ <a href="https://t.me/CRC_Construction1" target="_blank">https://t.me/CRC_Construction1</a></p>
                     </div>
                 </div>
@@ -1992,7 +2043,10 @@
                         <h2 style="margin: 0; color: var(--primary-blue); font-family: 'Poppins', sans-serif; font-size: 19px;">CRC CONSTRUCTION</h2>
                         <p style="margin: 2px 0; font-size: 12px; color: #334155;">ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</p>
                         <p style="margin: 2px 0; font-size: 11.5px; color: #475569;">📍 បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
-                        <p style="margin: 2px 0; font-size: 11.5px; color: #475569;">📞 <span id="payslip-company-phones">016 888 443 / 081 498 797 / 067 888 443 / 068 888 443 / 011 884 443</span></p>
+                        <div style="display: flex; align-items: flex-start; gap: 5px; margin: 3px 0; font-size: 11.5px; color: #475569;">
+                            <span style="white-space: nowrap;">📞</span>
+                            <div id="payslip-company-phones" class="phone-list-wrap"></div>
+                        </div>
                     </div>
                 </div>
                 <div class="payslip-title-badge">
@@ -2093,6 +2147,28 @@
 
     const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#004e92" stroke="#d4af37" stroke-width="8"/><text x="100" y="95" font-family="Arial" font-size="44" font-weight="bold" fill="#d4af37" text-anchor="middle">CRC</text><text x="100" y="130" font-family="Arial" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">CONSTRUCTION</text></svg>`);
     const DEFAULT_QR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="12" fill="#f8fafc" stroke="#0056b3" stroke-width="3"/><text x="90" y="96" font-family="Arial" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">KHQR</text></svg>`);
+
+    /* ================= PHONE FORMATTING HELPERS ================= */
+    function getCompanyPhonesList() {
+        const cfg = getSettings();
+        const p1 = cfg.phone1 || "016 888 443";
+        const p2 = (cfg.phone2 === "081 498 798" || !cfg.phone2) ? "081 498 797" : cfg.phone2;
+        const p3 = cfg.phone3 || "067 888 443";
+        const p4 = cfg.phone4 || "068 888 443";
+        const p5 = cfg.phone5 || "011 884 443";
+        return [p1, p2, p3, p4, p5].filter(Boolean);
+    }
+
+    function formatPhoneChipsHTML(phonesArray) {
+        return phonesArray
+            .filter(Boolean)
+            .map(p => `<span class="phone-chip">${p}</span>`)
+            .join('');
+    }
+
+    function getCompanyPhonesText() {
+        return getCompanyPhonesList().join(' / ');
+    }
 
     /* ================= ORGANIZED CEMENT & CONSTRUCTION CATALOG BY COMPANY ================= */
     const PRODUCT_CATALOG = [
@@ -2246,7 +2322,6 @@
         }
     });
 
-    // រំកិលនៅក្នុងបញ្ជីទំនិញ (#floating-product-dropdown) មិនត្រូវបិទឡើយ (បិទតែពេលរំកិលទំព័រខាងក្រៅ)
     window.addEventListener('scroll', function(e) {
         const dropdown = document.getElementById('floating-product-dropdown');
         if (!dropdown || dropdown.classList.contains('hidden')) return;
@@ -2706,6 +2781,15 @@
         document.getElementById('sig-seller-name').innerText = val || '........................';
     }
 
+    function refreshPhoneDisplays() {
+        const phoneList = getCompanyPhonesList();
+        const chipsHTML = formatPhoneChipsHTML(phoneList);
+        const headerEl = document.getElementById('display-company-phones');
+        if (headerEl) headerEl.innerHTML = chipsHTML;
+        const psPhones = document.getElementById('payslip-company-phones');
+        if (psPhones) psPhones.innerHTML = chipsHTML;
+    }
+
     function loadSettings() {
         const cfg = getSettings();
         document.getElementById('cfg-script-url').value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
@@ -2723,10 +2807,8 @@
         document.getElementById('cfg-phone-3').value = p3;
         document.getElementById('cfg-phone-4').value = p4;
         document.getElementById('cfg-phone-5').value = p5;
-        const phonesJoined = [p1, p2, p3, p4, p5].filter(Boolean).join(' / ');
-        document.getElementById('display-company-phones').innerText = phonesJoined;
-        const psPhones = document.getElementById('payslip-company-phones');
-        if (psPhones) psPhones.innerText = phonesJoined;
+
+        refreshPhoneDisplays();
         renderStaffUI();
     }
 
@@ -2738,10 +2820,7 @@
         cfg.phone4 = document.getElementById('cfg-phone-4').value.trim();
         cfg.phone5 = document.getElementById('cfg-phone-5').value.trim();
         localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-        const phonesJoined = [cfg.phone1, cfg.phone2, cfg.phone3, cfg.phone4, cfg.phone5].filter(Boolean).join(' / ');
-        document.getElementById('display-company-phones').innerText = phonesJoined;
-        const psPhones = document.getElementById('payslip-company-phones');
-        if (psPhones) psPhones.innerText = phonesJoined;
+        refreshPhoneDisplays();
         showToast("✅ បានរក្សាទុកលេខទូរស័ព្ទទាំង ៥ ខ្សែ!");
     }
 
@@ -2976,7 +3055,7 @@
     }
 
     function buildTelegramMessage(data) {
-        const companyPhones = document.getElementById('display-company-phones').innerText;
+        const companyPhones = getCompanyPhonesText();
         let msg = `🏗️ *CRC CONSTRUCTION - វិក្កយបត្រថ្មី*\n━━━━━━━━━━━━━━━━━━━━\n`;
         msg += `🧾 *លេខវិក្កយបត្រ៖* \`${data.id}\`\n📅 *កាលបរិច្ឆេទ៖* ${data.date}\n👤 *បុគ្គលិកអ្នកលក់៖* ${data.seller}\n☎️ *ទូរស័ព្ទក្រុមហ៊ុន៖* ${companyPhones}\n`;
         if (data.factory) msg += `🏭 *រោងចក្រ/ប្រភព៖* ${data.factory}\n`;
@@ -3019,7 +3098,9 @@
         const fullAddr = formatFullAddress(province, district, commune) || '-';
         const payStatus = document.getElementById('pay-status').value || '';
         const note = document.getElementById('inv-note').value.trim();
-        const phones = document.getElementById('display-company-phones').innerText;
+        const phoneList = getCompanyPhonesList();
+        const phoneChipsHTML = formatPhoneChipsHTML(phoneList);
+        const phonesText = phoneList.join(' / ');
         const logoSrc = document.getElementById('header-logo-img').src;
         const qrSrc = document.getElementById('footer-qr-img').src;
         const totals = calc();
@@ -3078,7 +3159,10 @@
                                 <h1>CRC CONSTRUCTION</h1>
                                 <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</strong></p>
                                 <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
-                                <p>📞 ទូរស័ព្ទ៖ <strong>${phones}</strong></p>
+                                <div style="display:flex; align-items:flex-start; gap:5px; margin:3px 0; font-size:12px; color:#334155;">
+                                    <span style="white-space:nowrap;">📞 ទូរស័ព្ទ៖</span>
+                                    <div class="phone-list-wrap">${phoneChipsHTML}</div>
+                                </div>
                                 <p>✈️ Telegram៖ <strong>https://t.me/CRC_Construction1</strong></p>
                             </div>
                         </div>
@@ -3157,7 +3241,7 @@
                     </div>
 
                     <div class="cis-thankyou-bar">
-                        សូមអរគុណអតិថិជនដែលបានជឿជាក់ និងគាំទ្រ <strong>CRC CONSTRUCTION</strong>! ទំនាក់ទំនងបញ្ជាទិញបន្ថែម៖ ${phones}
+                        សូមអរគុណអតិថិជនដែលបានជឿជាក់ និងគាំទ្រ <strong>CRC CONSTRUCTION</strong>! ទំនាក់ទំនងបញ្ជាទិញបន្ថែម៖ <strong>${phonesText}</strong>
                     </div>
                 </div>
             </div>
@@ -3181,7 +3265,6 @@
         const invNo = document.getElementById('inv-no').innerText;
         const cust = (document.getElementById('cust-name').value.trim() || 'Customer').replace(/[\\/:*?"<>|]/g, '_');
 
-        // ដាក់ឱ្យជាប់គែមឆ្វេងខាងលើនៃអេក្រង់ពិតប្រាកដ (x=0, y=0) ដើម្បីកុំឱ្យ html2canvas កាត់ផ្នែកខាងឆ្វេង
         const wrapper = document.createElement('div');
         wrapper.style.position = 'fixed';
         wrapper.style.top = '0';
