@@ -504,14 +504,25 @@
         .total-line.grand span.label { font-weight: 700; font-size: 14.5px; color: var(--text-dark); }
         .total-line.grand span.amount { font-size: 22px; font-weight: 700; color: var(--primary-blue); font-family: 'Poppins', sans-serif; }
 
-        /* ================= CLEAN A4 INVOICE SHEET (FOR PDF & PRINT) ================= */
+        /* ================= FULL A4 OFFICIAL INVOICE SHEET (PDF & PRINT) ================= */
         .clean-invoice-sheet {
-            width: 730px;
+            width: 794px;
+            min-height: 1090px;
             background: #ffffff;
             color: #0f172a;
             font-family: 'Battambang', 'Poppins', Arial, sans-serif;
-            padding: 16px 20px;
+            padding: 28px 32px;
             box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .cis-top-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .cis-header {
@@ -519,78 +530,84 @@
             justify-content: space-between;
             align-items: flex-start;
             border-bottom: 3px solid #0056b3;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
-            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            gap: 14px;
         }
 
         .cis-brand {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 14px;
         }
 
         .cis-brand img {
-            width: 74px;
-            height: 74px;
+            width: 84px;
+            height: 84px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2.5px solid #d4af37;
+            border: 3px solid #d4af37;
+            flex-shrink: 0;
         }
 
         .cis-brand h1 {
-            margin: 0 0 2px 0;
-            font-size: 20px;
+            margin: 0 0 3px 0;
+            font-size: 23px;
             color: #0056b3;
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         .cis-brand p {
-            margin: 1px 0;
-            font-size: 11.5px;
+            margin: 2px 0;
+            font-size: 12px;
             color: #334155;
-            line-height: 1.35;
+            line-height: 1.45;
         }
 
         .cis-meta-box {
             background: #e8f1fb;
-            border-right: 4px solid #0056b3;
-            border-radius: 6px;
-            padding: 9px 12px;
-            min-width: 225px;
+            border-right: 5px solid #0056b3;
+            border-radius: 8px;
+            padding: 11px 14px;
+            min-width: 245px;
             text-align: right;
+            flex-shrink: 0;
         }
 
         .cis-meta-box h2 {
-            margin: 0 0 5px 0;
-            font-size: 16px;
+            margin: 0 0 6px 0;
+            font-size: 18px;
             color: #0056b3;
+            font-weight: 700;
         }
 
         .cis-meta-row {
             display: flex;
             justify-content: space-between;
-            font-size: 11.5px;
-            margin-bottom: 2px;
-            gap: 8px;
+            font-size: 12.5px;
+            margin-bottom: 3px;
+            gap: 10px;
         }
 
         .cis-cust-box {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 9px 12px;
-            margin-bottom: 12px;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
             display: grid;
             grid-template-columns: 1.15fr 1fr;
-            gap: 5px 16px;
-            font-size: 12px;
+            gap: 7px 20px;
+            font-size: 12.5px;
         }
 
         .cis-cust-row {
             display: flex;
             gap: 6px;
+            align-items: baseline;
         }
 
         .cis-cust-row span.lbl {
@@ -601,69 +618,86 @@
         .cis-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
         .cis-table th {
             background: #0056b3;
             color: #fff;
-            padding: 7px 8px;
-            font-size: 11.5px;
+            padding: 9px 10px;
+            font-size: 12.5px;
             border: 1px solid #004494;
         }
 
         .cis-table td {
-            padding: 6px 8px;
-            font-size: 12px;
+            padding: 8px 10px;
+            font-size: 12.5px;
             border: 1px solid #cbd5e1;
             color: #0f172a;
+        }
+
+        .cis-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .cis-bottom-section {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 2px dashed #94a3b8;
         }
 
         .cis-footer {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            border-top: 1.5px dashed #94a3b8;
-            padding-top: 12px;
-            gap: 14px;
+            align-items: stretch;
+            gap: 16px;
         }
 
         .cis-qr {
             border: 2px solid #0056b3;
-            border-radius: 8px;
-            padding: 6px 8px;
+            border-radius: 10px;
+            padding: 8px 10px;
             text-align: center;
-            width: 125px;
+            width: 142px;
             flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
         }
 
         .cis-qr img {
-            width: 96px;
-            height: 96px;
+            width: 108px;
+            height: 108px;
             object-fit: contain;
             display: block;
-            margin: 3px auto;
+            margin: 4px auto;
         }
 
         .cis-center {
             flex: 1;
-            font-size: 11.5px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .cis-note-box {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            padding: 6px 8px;
+            border-radius: 6px;
+            padding: 8px 10px;
             margin-bottom: 12px;
-            min-height: 36px;
+            min-height: 44px;
+            line-height: 1.45;
         }
 
         .cis-sigs {
             display: flex;
             justify-content: space-between;
             text-align: center;
-            margin-top: 14px;
+            margin-top: auto;
+            padding-top: 10px;
         }
 
         .cis-sig-col {
@@ -672,48 +706,78 @@
 
         .cis-sig-line {
             border-bottom: 1px solid #475569;
-            height: 34px;
-            margin-bottom: 4px;
+            height: 46px;
+            margin-bottom: 5px;
         }
 
         .cis-totals {
-            width: 245px;
+            width: 265px;
             flex-shrink: 0;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 9px 11px;
-            font-size: 12px;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .cis-tot-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .cis-tot-grand {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 2px solid #0056b3;
-            padding-top: 6px;
-            margin-top: 5px;
+            border-top: 2.5px solid #0056b3;
+            padding-top: 8px;
+            margin-top: 6px;
             font-weight: 700;
+            background: #e8f1fb;
+            padding: 8px 8px;
+            border-radius: 5px;
+        }
+
+        .cis-thankyou-bar {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 11.5px;
+            color: #475569;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 8px;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
         }
 
         @media print {
             .sidebar, .no-print { display: none !important; }
-            body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+            html, body {
+                width: 210mm !important;
+                height: 297mm !important;
+                background: #fff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
             .main-content { margin: 0 !important; width: 100% !important; padding: 0 !important; }
             body.printing-invoice .main-content { display: none !important; }
             body.printing-invoice #print-invoice-host {
                 display: block !important;
-                width: 100% !important;
+                width: 210mm !important;
+                margin: 0 auto !important;
             }
             body.printing-invoice .clean-invoice-sheet {
-                width: 100% !important;
-                padding: 0 !important;
+                width: 210mm !important;
+                min-height: 296mm !important;
+                padding: 10mm 12mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
             }
             body.printing-payslip .main-content { display: none !important; }
             body.printing-payslip .modal-overlay {
@@ -726,7 +790,7 @@
                 box-shadow: none !important;
                 max-width: 100% !important;
                 max-height: none !important;
-                padding: 0 !important;
+                padding: 10mm !important;
             }
         }
 
@@ -2899,7 +2963,7 @@
         navigator.clipboard.writeText(buildTelegramMessage(data).replace(/\*/g, '').replace(/`/g, '')).then(() => showToast("📋 បានចម្លងសារ Telegram រួចរាល់!"));
     }
 
-    /* ================= CLEAN A4 INVOICE HTML GENERATOR (FIXES PDF & PRINT) ================= */
+    /* ================= FULL A4 OFFICIAL INVOICE HTML GENERATOR ================= */
     function buildCleanInvoiceHTML() {
         const invNo = document.getElementById('inv-no').innerText;
         const invDate = document.getElementById('inv-date').value || '';
@@ -2942,87 +3006,119 @@
             }
         });
 
-        if (!rowsHTML) {
-            rowsHTML = `<tr><td colspan="6" style="text-align:center; padding: 14px; color:#64748b;">មិនទាន់មានមុខទំនិញ</td></tr>`;
+        // បន្ថែមជួរទទេស្រាលៗប្រសិនបើទំនិញតិច ដើម្បីឱ្យតារាងមើលទៅមានទម្រង់ A4 ស្អាតសមសួន
+        const minDisplayRows = 6;
+        if (rowNum === 0) {
+            rowsHTML = `<tr><td colspan="6" style="text-align:center; padding: 18px; color:#64748b;">មិនទាន់មានមុខទំនិញ</td></tr>`;
+            rowNum = 1;
         }
+        for (let i = rowNum; i < minDisplayRows; i++) {
+            rowsHTML += `
+                <tr>
+                    <td style="text-align:center; color:#cbd5e1;">${i + 1}</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+            `;
+        }
+
+        const discountLabelText = totals.isUpfront
+            ? 'បញ្ចុះតម្លៃទូទាត់មុន ($1/តោន)៖'
+            : 'បញ្ចុះតម្លៃ (Discount)៖';
 
         return `
             <div class="clean-invoice-sheet">
-                <div class="cis-header">
-                    <div class="cis-brand">
-                        <img src="${logoSrc}" alt="CRC Logo">
-                        <div>
-                            <h1>CRC CONSTRUCTION</h1>
-                            <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</strong></p>
-                            <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
-                            <p>📞 ទូរស័ព្ទ៖ <strong>${phones}</strong></p>
-                            <p>✈️ Telegram៖ <strong>https://t.me/CRC_Construction1</strong></p>
-                        </div>
-                    </div>
-                    <div class="cis-meta-box">
-                        <h2>វិក្ក្កយបត្រ / INVOICE</h2>
-                        <div class="cis-meta-row"><span>លេខវិក្កយបត្រ៖</span><strong style="color:#0056b3;">${invNo}</strong></div>
-                        <div class="cis-meta-row"><span>កាលបរិច្ឆេទ៖</span><strong>${invDate}</strong></div>
-                        ${invFactory ? `<div class="cis-meta-row"><span>រោងចក្រ/ប្រភព៖</span><strong>${invFactory}</strong></div>` : ''}
-                    </div>
-                </div>
-
-                <div class="cis-cust-box">
-                    <div class="cis-cust-row"><span class="lbl">🏢 អតិថិជន / ដេប៉ូ៖</span><strong>${custName} (ទិញលើកទី ${purchaseCount})</strong></div>
-                    <div class="cis-cust-row"><span class="lbl">👤 បុគ្គលិកលក់៖</span><strong>${sellerName}</strong></div>
-                    <div class="cis-cust-row"><span class="lbl">🏷️ ប្រភេទអតិថិជន៖</span><strong>${custType}</strong></div>
-                    <div class="cis-cust-row"><span class="lbl">📞 ទូរស័ព្ទ៖</span><strong>${custPhone}</strong></div>
-                    <div class="cis-cust-row"><span class="lbl">📍 ទីតាំង៖</span><strong>${fullAddr}</strong></div>
-                    <div class="cis-cust-row"><span class="lbl">💳 ស្ថានភាពទូទាត់៖</span><strong>${payStatus}</strong></div>
-                </div>
-
-                <table class="cis-table">
-                    <thead>
-                        <tr>
-                            <th style="width:6%; text-align:center;">#</th>
-                            <th style="width:44%;">បរិយាយទំនិញ (Description)</th>
-                            <th style="width:11%; text-align:center;">ឯកតា</th>
-                            <th style="width:12%; text-align:right;">ចំនួន</th>
-                            <th style="width:13%; text-align:right;">តម្លៃរាយ ($)</th>
-                            <th style="width:14%; text-align:right;">សរុប ($)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${rowsHTML}
-                    </tbody>
-                </table>
-
-                <div class="cis-footer">
-                    <div class="cis-qr">
-                        <strong style="font-size:11px; color:#0056b3;">ស្កេនទូទាត់ (KHQR)</strong>
-                        <img src="${qrSrc}" alt="KHQR">
-                        <strong style="font-size:10.5px;">CRC CONSTRUCTION</strong>
-                    </div>
-
-                    <div class="cis-center">
-                        ${note ? `<div class="cis-note-box"><strong>📝 កំណត់សម្គាល់ / រថយន្តដឹកជញ្ជូន៖</strong><br>${note.replace(/\n/g, '<br>')}</div>` : '<div style="height:18px;"></div>'}
-                        <div class="cis-sigs">
-                            <div class="cis-sig-col">
-                                <div class="cis-sig-line"></div>
-                                <span>ហត្ថលេខាអ្នកទិញ / Buyer</span>
-                            </div>
-                            <div class="cis-sig-col">
-                                <div class="cis-sig-line"></div>
-                                <span>អ្នកលក់៖ <strong>${sellerName}</strong></span>
+                <div class="cis-top-section">
+                    <div class="cis-header">
+                        <div class="cis-brand">
+                            <img src="${logoSrc}" alt="CRC Logo">
+                            <div>
+                                <h1>CRC CONSTRUCTION</h1>
+                                <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</strong></p>
+                                <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
+                                <p>📞 ទូរស័ព្ទ៖ <strong>${phones}</strong></p>
+                                <p>✈️ Telegram៖ <strong>https://t.me/CRC_Construction1</strong></p>
                             </div>
                         </div>
+                        <div class="cis-meta-box">
+                            <h2>វិក្កយបត្រ / INVOICE</h2>
+                            <div class="cis-meta-row"><span>លេខវិក្កយបត្រ៖</span><strong style="color:#0056b3;">${invNo}</strong></div>
+                            <div class="cis-meta-row"><span>កាលបរិច្ឆេទ៖</span><strong>${invDate}</strong></div>
+                            ${invFactory ? `<div class="cis-meta-row"><span>រោងចក្រ/ប្រភព៖</span><strong>${invFactory}</strong></div>` : ''}
+                        </div>
                     </div>
 
-                    <div class="cis-totals">
-                        <div class="cis-tot-row"><span>ស៊ីម៉ង់ត៍សរុប៖</span><strong style="color:#0056b3;">${totals.totalTons.toFixed(2)} តោន</strong></div>
-                        <div class="cis-tot-row"><span>សរុបរង (Subtotal)៖</span><strong>$${totals.subTotal.toFixed(2)}</strong></div>
-                        ${totals.discount > 0 ? `<div class="cis-tot-row"><span>បញ្ចុះតម្លៃ៖</span><strong style="color:#16a34a;">-$${totals.discount.toFixed(2)}</strong></div>` : ''}
-                        <div class="cis-tot-row" style="border-top:1px solid #cbd5e1; padding-top:4px;"><span>សរុបក្រោយបញ្ចុះតម្លៃ៖</span><strong>$${totals.netTotal.toFixed(2)}</strong></div>
-                        ${totals.deposit > 0 ? `<div class="cis-tot-row"><span>ប្រាក់កក់មុន៖</span><strong>-$${totals.deposit.toFixed(2)}</strong></div>` : ''}
-                        <div class="cis-tot-grand">
-                            <span>នៅខ្វះត្រូវទូទាត់៖</span>
-                            <span style="font-size:18px; color:#0056b3; font-family:'Poppins',sans-serif;">$${totals.grandTotal.toFixed(2)}</span>
+                    <div class="cis-cust-box">
+                        <div class="cis-cust-row"><span class="lbl">🏢 អតិថិជន / ដេប៉ូ៖</span><strong>${custName} (ទិញលើកទី ${purchaseCount})</strong></div>
+                        <div class="cis-cust-row"><span class="lbl">👤 បុគ្គលិកអ្នកលក់៖</span><strong>${sellerName}</strong></div>
+                        <div class="cis-cust-row"><span class="lbl">🏷️ ប្រភេទអតិថិជន៖</span><strong>${custType}</strong></div>
+                        <div class="cis-cust-row"><span class="lbl">📞 លេខទូរស័ព្ទ៖</span><strong>${custPhone}</strong></div>
+                        <div class="cis-cust-row"><span class="lbl">📍 ទីតាំងដឹកជញ្ជូន៖</span><strong>${fullAddr}</strong></div>
+                        <div class="cis-cust-row"><span class="lbl">💳 ស្ថានភាពទូទាត់៖</span><strong>${payStatus}</strong></div>
+                    </div>
+
+                    <table class="cis-table">
+                        <thead>
+                            <tr>
+                                <th style="width:6%; text-align:center;">ល.រ</th>
+                                <th style="width:44%;">បរិយាយទំនិញ (Description)</th>
+                                <th style="width:11%; text-align:center;">ឯកតា</th>
+                                <th style="width:12%; text-align:right;">ចំនួន</th>
+                                <th style="width:13%; text-align:right;">តម្លៃរាយ ($)</th>
+                                <th style="width:14%; text-align:right;">សរុប ($)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHTML}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cis-bottom-section">
+                    <div class="cis-footer">
+                        <div class="cis-qr">
+                            <strong style="font-size:11.5px; color:#0056b3;">ស្កេនទូទាត់ (KHQR)</strong>
+                            <img src="${qrSrc}" alt="KHQR">
+                            <strong style="font-size:11px; color:#1e293b;">CRC CONSTRUCTION</strong>
                         </div>
+
+                        <div class="cis-center">
+                            <div class="cis-note-box">
+                                <strong>📝 កំណត់សម្គាល់ / ព័ត៌មានរថយន្តដឹកជញ្ជូន៖</strong><br>
+                                <span style="color:#334155;">${note ? note.replace(/\n/g, '<br>') : 'សូមពិនិត្យបរិមាណ និងគុណភាពទំនិញមុនពេលចុះហត្ថលេខាទទួល។'}</span>
+                            </div>
+                            <div class="cis-sigs">
+                                <div class="cis-sig-col">
+                                    <div class="cis-sig-line"></div>
+                                    <span>ហត្ថលេខាអ្នកទិញ / Buyer</span>
+                                </div>
+                                <div class="cis-sig-col">
+                                    <div class="cis-sig-line"></div>
+                                    <span>អ្នកលក់៖ <strong>${sellerName}</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cis-totals">
+                            <div>
+                                <div class="cis-tot-row"><span>បរិមាណស៊ីម៉ង់ត៍សរុប៖</span><strong style="color:#0056b3;">${totals.totalTons.toFixed(2)} តោន</strong></div>
+                                <div class="cis-tot-row"><span>សរុបរង (Subtotal)៖</span><strong>$${totals.subTotal.toFixed(2)}</strong></div>
+                                ${totals.discount > 0 ? `<div class="cis-tot-row"><span>${discountLabelText}</span><strong style="color:#16a34a;">-$${totals.discount.toFixed(2)}</strong></div>` : ''}
+                                <div class="cis-tot-row" style="border-top:1px solid #cbd5e1; padding-top:5px;"><span>សរុបក្រោយបញ្ចុះតម្លៃ៖</span><strong>$${totals.netTotal.toFixed(2)}</strong></div>
+                                ${totals.deposit > 0 ? `<div class="cis-tot-row"><span>ប្រាក់កក់មុន (Deposit)៖</span><strong>-$${totals.deposit.toFixed(2)}</strong></div>` : ''}
+                            </div>
+                            <div class="cis-tot-grand">
+                                <span>នៅខ្វះត្រូវទូទាត់៖</span>
+                                <span style="font-size:19px; color:#0056b3; font-family:'Poppins',sans-serif;">$${totals.grandTotal.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cis-thankyou-bar">
+                        សូមអរគុណអតិថិជនដែលបានជឿជាក់ និងគាំទ្រ <strong>CRC CONSTRUCTION</strong>! ទំនាក់ទំនងបញ្ជាទិញបន្ថែម៖ ${phones}
                     </div>
                 </div>
             </div>
@@ -3049,32 +3145,33 @@
         const overlay = document.createElement('div');
         overlay.style.position = 'fixed';
         overlay.style.inset = '0';
-        overlay.style.background = 'rgba(15, 23, 42, 0.85)';
+        overlay.style.background = 'rgba(15, 23, 42, 0.88)';
         overlay.style.zIndex = '99999';
         overlay.style.overflow = 'auto';
         overlay.style.display = 'flex';
         overlay.style.flexDirection = 'column';
         overlay.style.alignItems = 'center';
-        overlay.style.padding = '20px 10px';
+        overlay.style.padding = '16px 0';
 
         const statusBadge = document.createElement('div');
-        statusBadge.innerText = '⏳ កំពុងរៀបចំឯកសារ PDF ខ្នាត A4 សូមរង់ចាំបន្តិច...';
+        statusBadge.innerText = '⏳ កំពុងបង្កើតវិក្កយបត្រខ្នាត A4 ពេញលេញ សូមរង់ចាំបន្តិច...';
         statusBadge.style.color = '#ffffff';
         statusBadge.style.background = '#0056b3';
-        statusBadge.style.padding = '8px 18px';
+        statusBadge.style.padding = '8px 20px';
         statusBadge.style.borderRadius = '20px';
         statusBadge.style.fontWeight = 'bold';
         statusBadge.style.marginBottom = '12px';
         statusBadge.style.fontSize = '14px';
 
         const sheetHolder = document.createElement('div');
-        sheetHolder.style.width = '730px';
+        sheetHolder.style.width = '794px';
+        sheetHolder.style.minWidth = '794px';
         sheetHolder.style.background = '#ffffff';
-        sheetHolder.style.boxShadow = '0 10px 25px rgba(0,0,0,0.4)';
+        sheetHolder.style.boxShadow = '0 10px 30px rgba(0,0,0,0.45)';
         sheetHolder.innerHTML = buildCleanInvoiceHTML();
 
         const targetEl = sheetHolder.firstElementChild;
-        targetEl.style.width = '730px';
+        targetEl.style.width = '794px';
         targetEl.style.margin = '0';
 
         overlay.appendChild(statusBadge);
@@ -3083,7 +3180,7 @@
 
         setTimeout(() => {
             const opt = {
-                margin: [0.25, 0.25, 0.25, 0.25],
+                margin: [0, 0, 0, 0],
                 filename: `${invNo}_${cust}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: {
@@ -3092,22 +3189,22 @@
                     allowTaint: true,
                     scrollX: 0,
                     scrollY: 0,
-                    width: 730,
-                    windowWidth: 730
+                    width: 794,
+                    windowWidth: 794
                 },
-                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+                jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] },
                 pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
             };
 
             html2pdf().set(opt).from(targetEl).save().then(() => {
                 document.body.removeChild(overlay);
-                showToast("📄 បានទាញយក PDF ១ សន្លឹក A4 ស្អាតជោគជ័យ!");
+                showToast("📄 បានទាញយកវិក្កយបត្រ PDF ខ្នាត A4 ពេញលេញជោគជ័យ!");
             }).catch((err) => {
                 console.error(err);
                 document.body.removeChild(overlay);
                 showToast("⚠️ មានបញ្ហាក្នុងការបង្កើត PDF!");
             });
-        }, 300);
+        }, 350);
     }
 
     function buildMonthlyCommissionTelegramMessage() {
@@ -3784,7 +3881,6 @@
             custMap[key].unpaid += orderUnpaid;
         });
 
-        // Render Monthly Quota (300+ Tons), Commission & $150 Boost Subsidy Table
         const quotaRows = getMonthlyStaffQuotaRows(db, selectedYear, selectedMonth);
         const totalMonthInvoices = quotaRows.reduce((acc, r) => acc + r.count, 0);
         const totalMonthTons = quotaRows.reduce((acc, r) => acc + r.tons, 0);
