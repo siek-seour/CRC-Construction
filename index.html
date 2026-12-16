@@ -533,7 +533,7 @@
 <div class="sidebar no-print">
     <div class="sidebar-brand">
         <div class="logo-wrapper">
-            <img id="sidebar-logo-img" src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png" crossorigin="anonymous" onerror="handleImgError(this, 'logo')" alt="CRC Logo">
+            <img id="sidebar-logo-img" src="425(7).png" onerror="handleImgError(this, 'logo')" alt="CRC Logo">
         </div>
         <div>
             <h2>CRC Construction</h2>
@@ -596,7 +596,7 @@
             <div class="inv-header">
                 <div class="inv-brand-left">
                     <div class="inv-logo-box">
-                        <img id="header-logo-img" src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png" crossorigin="anonymous" onerror="handleImgError(this, 'logo')" alt="CRC Logo">
+                        <img id="header-logo-img" src="425(7).png" onerror="handleImgError(this, 'logo')" alt="CRC Logo">
                     </div>
                     <div class="inv-company-text">
                         <h1>CRC CONSTRUCTION</h1>
@@ -692,7 +692,7 @@
             <div class="inv-footer-area">
                 <div class="khqr-box">
                     <strong>ស្កេនទូទាត់ (KHQR)</strong>
-                    <img id="footer-qr-img" src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg" crossorigin="anonymous" onerror="handleImgError(this, 'qr')" alt="KHQR ACLEDA">
+                    <img id="footer-qr-img" src="photo_2026-10-13_11-09-38.jpg" onerror="handleImgError(this, 'qr')" alt="KHQR ACLEDA">
                     <small>CRC CONSTRUCTION</small>
                 </div>
 
@@ -774,6 +774,7 @@
                     <option value="កក់ប្រាក់">កក់ប្រាក់</option>
                     <option value="ជំពាក់">ជំពាក់</option>
                 </select>
+                <button class="btn btn-blue btn-sm" id="btn-sync-sheets" onclick="syncFromGoogleSheets()">🔄 ទាញពី Sheets</button>
                 <button class="btn btn-green btn-sm" onclick="exportExcel()">📊 ទាញយក Excel</button>
             </div>
         </div>
@@ -909,7 +910,7 @@
             <div class="settings-card">
                 <h3>🖼️ រូបភាព Logo ក្រុមហ៊ុន</h3>
                 <div class="img-preview-box">
-                    <img id="preview-logo" src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png" crossorigin="anonymous" onerror="handleImgError(this, 'logo')" alt="Logo Preview">
+                    <img id="preview-logo" src="425(7).png" onerror="handleImgError(this, 'logo')" alt="Logo Preview">
                     <div>
                         <input type="file" id="upload-logo" accept="image/*" onchange="processImageUpload(this, 'crc_custom_logo')">
                     </div>
@@ -920,7 +921,7 @@
             <div class="settings-card">
                 <h3>💳 រូបភាព KHQR</h3>
                 <div class="img-preview-box">
-                    <img id="preview-qr" src="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg" crossorigin="anonymous" onerror="handleImgError(this, 'qr')" alt="QR Preview">
+                    <img id="preview-qr" src="photo_2026-10-13_11-09-38.jpg" onerror="handleImgError(this, 'qr')" alt="QR Preview">
                     <div>
                         <input type="file" id="upload-qr" accept="image/*" onchange="processImageUpload(this, 'crc_custom_qr')">
                     </div>
@@ -952,6 +953,8 @@
     const QR_KEY = 'crc_custom_qr';
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuAJGV8GQkbugo-fqkZhlG2il_kZqGK8AmnKEGKx2bC-1s1DRJE_7OvQceisd_TwY8_g/exec";
 
+    const LOCAL_LOGO_FILE = "425(7).png";
+    const LOCAL_QR_FILE = "photo_2026-10-13_11-09-38.jpg";
     const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png";
     const GITHUB_QR_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg";
 
@@ -962,6 +965,7 @@
         document.getElementById('inv-date').valueAsDate = new Date();
         migrateOldConfig();
         loadCustomImages();
+        cacheDefaultImagesAsBase64();
         loadSettings();
         addRow();
         generateInvNo();
@@ -986,11 +990,44 @@
         setTimeout(() => { t.className = t.className.replace("show", ""); }, 3000);
     }
 
+    // បំប្លែងរូបភាពពី Local ឬ GitHub ទៅ Base64 ដើម្បីកុំឱ្យជាប់បញ្ហា CORS ពេល Export PDF
+    async function cacheDefaultImagesAsBase64() {
+        if (!localStorage.getItem(LOGO_KEY)) {
+            const b64Logo = await fetchImageToBase64([LOCAL_LOGO_FILE, GITHUB_LOGO_URL]);
+            if (b64Logo) {
+                localStorage.setItem(LOGO_KEY, b64Logo);
+                loadCustomImages();
+            }
+        }
+        if (!localStorage.getItem(QR_KEY)) {
+            const b64Qr = await fetchImageToBase64([LOCAL_QR_FILE, GITHUB_QR_URL]);
+            if (b64Qr) {
+                localStorage.setItem(QR_KEY, b64Qr);
+                loadCustomImages();
+            }
+        }
+    }
+
+    async function fetchImageToBase64(urls) {
+        for (const url of urls) {
+            try {
+                const res = await fetch(url, { mode: 'cors' });
+                if (!res.ok) continue;
+                const blob = await res.blob();
+                return await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.readAsDataURL(blob);
+                });
+            } catch (e) { /* សាកល្បង URL បន្ទាប់ */ }
+        }
+        return null;
+    }
+
     function handleImgError(imgEl, type) {
         if (imgEl.dataset.retried !== "true") {
             imgEl.dataset.retried = "true";
-            imgEl.removeAttribute("crossorigin");
-            imgEl.src = (type === 'logo') ? "425(7).png" : "photo_2026-10-13_11-09-38.jpg";
+            imgEl.src = (type === 'logo') ? GITHUB_LOGO_URL : GITHUB_QR_URL;
             return;
         }
         imgEl.onerror = null;
@@ -1041,14 +1078,15 @@
         if (storageKey === LOGO_KEY) {
             ['sidebar-logo-img', 'header-logo-img', 'preview-logo'].forEach(id => {
                 const el = document.getElementById(id);
-                el.dataset.retried = ""; el.src = GITHUB_LOGO_URL;
+                el.dataset.retried = ""; el.src = LOCAL_LOGO_FILE;
             });
         } else {
             ['footer-qr-img', 'preview-qr'].forEach(id => {
                 const el = document.getElementById(id);
-                el.dataset.retried = ""; el.src = GITHUB_QR_URL;
+                el.dataset.retried = ""; el.src = LOCAL_QR_FILE;
             });
         }
+        cacheDefaultImagesAsBase64();
         showToast("🔄 បានត្រឡប់ទៅរូបភាពដើមវិញ!");
     }
 
@@ -1410,6 +1448,43 @@
         }
     }
 
+    // ទាញទិន្នន័យពី Google Sheets មកវិញ (ប្រសិនបើ Apps Script មានមុខងារ doGet)
+    async function syncFromGoogleSheets() {
+        const cfg = getSettings();
+        const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
+        const btn = document.getElementById('btn-sync-sheets');
+        btn.disabled = true;
+        btn.innerText = "⏳ កំពុងទាញ...";
+        try {
+            const res = await fetch(scriptUrl);
+            const remoteData = await res.json();
+            if (Array.isArray(remoteData) && remoteData.length > 0) {
+                const db = getDB();
+                const map = new Map(db.map(item => [item.id, item]));
+                remoteData.forEach(item => {
+                    if (item && item.id) {
+                        if (typeof item.items === 'string') {
+                            try { item.items = JSON.parse(item.items); } catch (e) { item.items = []; }
+                        }
+                        map.set(item.id, item);
+                    }
+                });
+                saveDB(Array.from(map.values()));
+                renderOrders();
+                renderCRM();
+                generateInvNo();
+                showToast(`✅ បានទាញទិន្នន័យ ${remoteData.length} វិក្កយបត្រពី Sheets!`);
+            } else {
+                showToast("ℹ️ មិនមានទិន្នន័យថ្មីពី Google Sheets ទេ!");
+            }
+        } catch (err) {
+            alert("⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ (សូមពិនិត្យថា Google Apps Script មានមុខងារ doGet និងបើកសិទ្ធិ Anyone)។");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "🔄 ទាញពី Sheets";
+        }
+    }
+
     function resetForm() {
         document.getElementById('cust-name').value = '';
         document.getElementById('cust-type').value = 'ដេប៉ូលក់សម្ភារៈសំណង់';
@@ -1488,7 +1563,7 @@
         }
 
         filtered.forEach(o => {
-            const itemsSummary = o.items.map(i => `${i.desc} (${i.qty} ${i.unit})`).join(', ');
+            const itemsSummary = (o.items || []).map(i => `${i.desc} (${i.qty} ${i.unit})`).join(', ');
             let badgeClass = o.payStatus === 'ជំពាក់' ? 'badge-unpaid' : (o.payStatus === 'កក់ប្រាក់' ? 'badge-deposit' : 'badge-paid');
             const tr = document.createElement('tr');
             tr.innerHTML = `
@@ -1499,7 +1574,7 @@
                 <td class="text-center"><span class="count-pill">លើកទី ${o.purchaseCount || 1}</span></td>
                 <td style="max-width: 210px; font-size: 12.5px;">${itemsSummary}</td>
                 <td class="text-center"><span class="badge ${badgeClass}" onclick="toggleStatus('${o.id}')">${o.payStatus}</span></td>
-                <td class="text-right"><strong>$${o.grandTotal.toFixed(2)}</strong></td>
+                <td class="text-right"><strong>$${Number(o.grandTotal || 0).toFixed(2)}</strong></td>
                 <td class="text-center" style="white-space: nowrap;">
                     <button class="btn btn-gold btn-sm" onclick="duplicateOrder('${o.id}')">📋</button>
                     <button class="btn btn-blue btn-sm" onclick="editOrder('${o.id}')">✏️</button>
@@ -1538,7 +1613,7 @@
         document.getElementById('discount').value = o.discount || 0;
         document.getElementById('deposit-amount').value = o.deposit || 0;
         document.getElementById('items-body').innerHTML = '';
-        o.items.forEach(item => addRow(item));
+        (o.items || []).forEach(item => addRow(item));
         calc();
         showTab('tab-invoice', document.querySelectorAll('.sidebar li')[0]);
     }
@@ -1566,9 +1641,10 @@
         const custMap = {}, staffMap = {};
 
         db.forEach(o => {
-            const orderNetTotal = o.netTotal !== undefined ? o.netTotal : o.grandTotal;
+            const orderNetTotal = Number(o.netTotal !== undefined ? o.netTotal : o.grandTotal) || 0;
+            const orderGrandTotal = Number(o.grandTotal) || 0;
             totalRev += orderNetTotal;
-            if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') totalUnpaid += o.grandTotal;
+            if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') totalUnpaid += orderGrandTotal;
 
             const sKey = (o.seller && o.seller.trim()) ? o.seller.trim() : 'មិនបានបញ្ជាក់';
             if (!staffMap[sKey]) staffMap[sKey] = { name: sKey, count: 0, tons: 0, sales: 0 };
@@ -1578,18 +1654,19 @@
             if (!custMap[key]) custMap[key] = { name: key, customerType: o.customerType || 'អតិថិជនទូទៅ', phone: o.phone || '-', address: o.address || '-', count: 0, tons: 0, unpaid: 0, spent: 0 };
             custMap[key].count += 1; custMap[key].spent += orderNetTotal;
             if (o.customerType) custMap[key].customerType = o.customerType;
-            if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') custMap[key].unpaid += o.grandTotal;
+            if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') custMap[key].unpaid += orderGrandTotal;
 
-            o.items.forEach(i => {
-                const descLower = i.desc.toLowerCase();
-                let qtyInTons = i.unit === 'តោន' ? i.qty : (i.unit === 'បាវ' ? i.qty * 0.05 : 0);
+            (o.items || []).forEach(i => {
+                const descLower = (i.desc || '').toLowerCase();
+                const qty = Number(i.qty) || 0;
+                let qtyInTons = i.unit === 'តោន' ? qty : (i.unit === 'បាវ' ? qty * 0.05 : 0);
                 custMap[key].tons += qtyInTons; staffMap[sKey].tons += qtyInTons;
                 if (descLower.includes('ជីបម៉ុង') || descLower.includes('អូដ្ឋ')) brands.chipmong += qtyInTons;
                 else if (descLower.includes('ថៃប៊ុនរ៉ុង') || descLower.includes('តោ')) brands.tbr += qtyInTons;
                 else if (descLower.includes('ខនស៍')) brands.conch += qtyInTons;
                 else if (descLower.includes('ចក្រី')) brands.chakrey += qtyInTons;
                 else if (descLower.includes('scg') || descLower.includes('ខេ')) brands.scg += qtyInTons;
-                else if (descLower.includes('ដែក') || descLower.includes('ស័ង្កសី')) totalSteelUnits += i.qty;
+                else if (descLower.includes('ដែក') || descLower.includes('ស័ង្កសី')) totalSteelUnits += qty;
             });
         });
 
@@ -1639,11 +1716,11 @@
         const custMap = {};
         db.forEach(o => {
             const key = o.customer.trim();
-            const net = o.netTotal !== undefined ? o.netTotal : o.grandTotal;
+            const net = Number(o.netTotal !== undefined ? o.netTotal : o.grandTotal) || 0;
             if (!custMap[key]) custMap[key] = { name: key, customerType: o.customerType || '', phone: o.phone || '', address: o.address || '', count: 0, tons: 0, unpaid: 0, spent: 0 };
             custMap[key].count += 1; custMap[key].spent += net;
-            if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') custMap[key].unpaid += o.grandTotal;
-            o.items.forEach(i => { if (i.unit === 'តោន') custMap[key].tons += i.qty; else if (i.unit === 'បាវ') custMap[key].tons += i.qty * 0.05; });
+            if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') custMap[key].unpaid += (Number(o.grandTotal) || 0);
+            (o.items || []).forEach(i => { if (i.unit === 'តោន') custMap[key].tons += i.qty; else if (i.unit === 'បាវ') custMap[key].tons += i.qty * 0.05; });
         });
         const ws = XLSX.utils.json_to_sheet(Object.values(custMap).map(c => ({
             "ឈ្មោះអតិថិជន": c.name, "ប្រភេទ": c.customerType, "ទូរស័ព្ទ": c.phone, "ទីតាំង": c.address,
