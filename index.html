@@ -600,7 +600,7 @@
                     </div>
                     <div class="inv-company-text">
                         <h1>CRC CONSTRUCTION</h1>
-                        <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងសម្ភារៈសំណង់)</strong></p>
+                        <p><strong>ផ្គត់ផ្គង់សម្ភារៈសំណង់គ្រប់ប្រភេទ (ស៊ីម៉ង់ត៍ ដែក និងស័ង្កសី)</strong></p>
                         <p>📍 អាសយដ្ឋាន៖ បុរីកួរស្រូវ 2 សង្កាត់ព្រែកកំពិស ខ័ណ្ឌដង្កោ រាជធានីភ្នំពេញ</p>
                         <p>📞 ទូរស័ព្ទ (៥ ខ្សែ)៖ <strong id="display-company-phones">016 888 443 / 081 498 797 / 067 888 443 / 068 888 443 / 011 884 443</strong></p>
                         <p>✈️ Telegram៖ <a href="https://t.me/CRC_Construction1" target="_blank">https://t.me/CRC_Construction1</a></p>
@@ -877,7 +877,7 @@
                 <h3>📞 លេខទូរស័ព្ទក្រុមហ៊ុនទាំង ៥ ខ្សែ (Header)</h3>
                 <div class="form-row" style="margin-bottom: 10px;">
                     <div class="form-group" style="min-width: 130px;"><label>ខ្សែទី ១៖</label><input type="text" id="cfg-phone-1" value="016 888 443"></div>
-                    <div class="form-group" style="min-width: 130px;"><label>ខ្សែទី ២៖</label><input type="text" id="cfg-phone-2" value="081 498 798"></div>
+                    <div class="form-group" style="min-width: 130px;"><label>ខ្សែទី ២៖</label><input type="text" id="cfg-phone-2" value="081 498 797"></div>
                 </div>
                 <div class="form-row" style="margin-bottom: 10px;">
                     <div class="form-group" style="min-width: 130px;"><label>ខ្សែទី ៣៖</label><input type="text" id="cfg-phone-3" value="067 888 443"></div>
@@ -893,7 +893,7 @@
                 <h3>✈️ ការតភ្ជាប់ Google Sheets & Telegram</h3>
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label>Google Apps Script Web App URL៖</label>
-                    <input type="text" id="cfg-script-url" value="https://script.google.com/macros/s/AKfycbxqc7FlW2DaWZ8MIot2L_Gzd000Jt4UHJfclx9fzH3YEWJUHvXTRj5k1v6bJRWlTkui/exec">
+                    <input type="text" id="cfg-script-url" value="https://script.google.com/macros/s/AKfycbzuAJGV8GQkbugo-fqkZhlG2il_kZqGK8AmnKEGKx2bC-1s1DRJE_7OvQceisd_TwY8_g/exec">
                 </div>
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label>Telegram Bot Token៖</label>
@@ -947,10 +947,10 @@
 
 <script>
     const DB_KEY = 'crc_construction_db_v2';
-    const CFG_KEY = 'crc_construction_cfg_v3';
+    const CFG_KEY = 'crc_construction_cfg_v4';
     const LOGO_KEY = 'crc_custom_logo';
     const QR_KEY = 'crc_custom_qr';
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqc7FlW2DaWZ8MIot2L_Gzd000Jt4UHJfclx9fzH3YEWJUHvXTRj5k1v6bJRWlTkui/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuAJGV8GQkbugo-fqkZhlG2il_kZqGK8AmnKEGKx2bC-1s1DRJE_7OvQceisd_TwY8_g/exec";
 
     const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png";
     const GITHUB_QR_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg";
@@ -960,6 +960,7 @@
 
     window.onload = function() {
         document.getElementById('inv-date').valueAsDate = new Date();
+        migrateOldConfig();
         loadCustomImages();
         loadSettings();
         addRow();
@@ -968,6 +969,15 @@
         renderOrders();
         renderCRM();
     };
+
+    function migrateOldConfig() {
+        if (!localStorage.getItem(CFG_KEY) && localStorage.getItem('crc_construction_cfg_v3')) {
+            const oldCfg = JSON.parse(localStorage.getItem('crc_construction_cfg_v3') || '{}');
+            oldCfg.scriptUrl = DEFAULT_SCRIPT_URL;
+            if (oldCfg.phone2 === "081 498 798") oldCfg.phone2 = "081 498 797";
+            localStorage.setItem(CFG_KEY, JSON.stringify(oldCfg));
+        }
+    }
 
     function showToast(msg) {
         const t = document.getElementById("toast");
@@ -1105,7 +1115,7 @@
         if (cfg.tgChatId) document.getElementById('cfg-tg-chatid').value = cfg.tgChatId;
 
         const p1 = cfg.phone1 || "016 888 443";
-        const p2 = cfg.phone2 || "081 498 798";
+        const p2 = (cfg.phone2 === "081 498 798" || !cfg.phone2) ? "081 498 797" : cfg.phone2;
         const p3 = cfg.phone3 || "067 888 443";
         const p4 = cfg.phone4 || "068 888 443";
         const p5 = cfg.phone5 || "011 884 443";
