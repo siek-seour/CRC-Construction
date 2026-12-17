@@ -9,7 +9,39 @@
     <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <style>
+    <style>// =========================================================================
+    // បញ្ចូល Link Google Sheet & មុខងារបញ្ជូនទិន្នន័យដោយស្វ័យប្រវត្តិ (រក្សាកូដដើម ១០០%)
+    // =========================================================================
+    (function() {
+        const MY_SHEET_URL = "https://script.google.com/macros/s/AKfycbxX6ZZZq4OMJ6c180mvhTH7ap9T3Q0c2AqM-uFdiDAbTKlRf7ppboTdW205DwnZuA95/exec";
+
+        // ១. បញ្ចូល Link Google Sheet ទៅក្នុងការកំណត់ (CFG_KEY) ដោយស្វ័យប្រវត្តិ
+        try {
+            let currentCfg = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
+            currentCfg.scriptUrl = MY_SHEET_URL;
+            localStorage.setItem(CFG_KEY, JSON.stringify(currentCfg));
+            if (typeof loadSettings === "function") loadSettings();
+        } catch (e) {
+            console.error("Error setting Sheet URL:", e);
+        }
+
+        // ២. អនុគមន៍ជំនួយសម្រាប់បញ្ជូនទិន្នន័យទៅ Google Sheet ដោយផ្ទាល់ (ការពារកុំឱ្យជាប់ CORS)
+        window.sendDataToMyGoogleSheet = async function(payload) {
+            try {
+                await fetch(MY_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                console.log("✅ បញ្ជូនទិន្នន័យទៅ Google Sheet ជោគជ័យ!", payload);
+                return true;
+            } catch (err) {
+                console.error("❌ បញ្ជូនទៅ Google Sheet បរាជ័យ:", err);
+                return false;
+            }
+        };
+    })();
         :root {
             --sidebar-blue: #004e92;
             --sidebar-dark: #002b54;
