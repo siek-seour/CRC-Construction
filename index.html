@@ -1783,7 +1783,6 @@
             <div class="crm-stat-box" style="border-left-color: var(--danger-red);"><small>ប្រាក់ជំពាក់/នៅខ្វះសរុប (Unpaid)</small><strong id="stat-unpaid" style="color: var(--danger-red);">$0.00</strong></div>
         </div>
 
-        <!-- តារាងតាមដានគោលដៅលក់ (300+ តោន) Commission និងប្រាក់ឧបត្ថម្ភ Boost $150 -->
         <div class="quota-section-header">
             <h3>🎯 គោលដៅប្រចាំខែ (300+ តោន) Commission & ប្រាក់ឧបត្ថម្ភ Boost $150</h3>
             <div class="quota-controls-right">
@@ -3054,6 +3053,43 @@
         return { subTotal, discount, netTotal, deposit, grandTotal: balanceDue, totalTons, isUpfront };
     }
 
+    /* ================= TELEGRAM API HELPERS (HTML MODE) ================= */
+    function escapeTgHTML(text) {
+        return String(text || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    function toTgHTMLMessage(rawText) {
+        return escapeTgHTML(rawText)
+            .replace(/\*([^\*]+)\*/g, '<b>$1</b>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    async function sendToTelegramAPI(htmlMessage) {
+        const cfg = getSettings();
+        const token = (cfg.tgToken || '').trim();
+        const chatId = (cfg.tgChatId || '').trim();
+        if (!token || !chatId) {
+            return { ok: false, description: "មិនទាន់បានបញ្ចូល Telegram Bot Token ឬ Chat ID ក្នុងការកំណត់ទេ!" };
+        }
+        try {
+            const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: htmlMessage,
+                    parse_mode: 'HTML'
+                })
+            });
+            return await res.json();
+        } catch (err) {
+            return { ok: false, description: "មិនអាចភ្ជាប់ទៅ Telegram API បានទេ (សូមពិនិត្យអ៊ីនធឺណិត ឬ Token)។" };
+        }
+    }
+
     function buildTelegramMessage(data) {
         const companyPhones = getCompanyPhonesText();
         let msg = `🏗️ *CRC CONSTRUCTION - វិក្កយបត្រថ្មី*\n━━━━━━━━━━━━━━━━━━━━\n`;
@@ -3378,11 +3414,6 @@
     }
 
     async function sendMonthlyCommissionTelegram() {
-        const cfg = getSettings();
-        if (!cfg.tgToken || !cfg.tgChatId) {
-            alert("⚠️ សូមបញ្ចូល Telegram Bot Token និង Chat ID នៅក្នុងផ្ទាំង '⚙️ ការកំណត់' ជាមុនសិន!");
-            return;
-        }
         const selectedYear = document.getElementById('report-year-select')?.value || String(new Date().getFullYear());
         const selectedMonth = document.getElementById('report-month-select')?.value || String(new Date().getMonth() + 1).padStart(2, '0');
         if (!confirm(`តើបងពិតជាចង់ផ្ញើរបាយការណ៍ Commission & Boost ប្រចាំខែ ${selectedMonth}/${selectedYear} ទៅកាន់ Telegram មែនទេ?`)) {
@@ -3393,28 +3424,17 @@
         btn.disabled = true;
         btn.innerText = "⏳ កំពុងផ្ញើ...";
 
-        try {
-            const res = await fetch(`https://api.telegram.org/bot${cfg.tgToken}/sendMessage`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: cfg.tgChatId,
-                    text: buildMonthlyCommissionTelegramMessage(),
-                    parse_mode: 'Markdown'
-                })
-            });
-            const result = await res.json();
-            if (result && result.ok) {
-                showToast("✅ បានផ្ញើរបាយការណ៍ទៅ Telegram ជោគជ័យ!");
-            } else {
-                alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖ " + (result.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
-            }
-        } catch (err) {
-            alert("⚠️ មានបញ្ហាការតភ្ជាប់ទៅ Telegram API!");
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "✈️ ផ្ញើទៅ Telegram";
+        const htmlMsg = toTgHTMLMessage(buildMonthlyCommissionTelegramMessage());
+        const result = await sendToTelegramAPI(htmlMsg);
+
+        if (result && result.ok) {
+            showToast("✅ បានផ្ញើរបាយការណ៍ទៅ Telegram ជោគជ័យ!");
+        } else {
+            alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖\n" + (result.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
         }
+
+        btn.disabled = false;
+        btn.innerText = "✈️ ផ្ញើទៅ Telegram";
     }
 
     /* ================= PAYSLIP GENERATION, PDF/PRINT & TELEGRAM ================= */
@@ -3487,11 +3507,6 @@
     }
 
     async function sendPayslipTelegram() {
-        const cfg = getSettings();
-        if (!cfg.tgToken || !cfg.tgChatId) {
-            alert("⚠️ សូមបញ្ចូល Telegram Bot Token និង Chat ID នៅក្នុងផ្ទាំង '⚙️ ការកំណត់' ជាមុនសិន!");
-            return;
-        }
         if (!confirm(`តើបងពិតជាចង់ផ្ញើសន្លឹកបើកប្រាក់របស់ "${currentPayslipMeta.staffName}" ទៅកាន់ Telegram មែនទេ?`)) {
             return;
         }
@@ -3500,28 +3515,17 @@
         btn.disabled = true;
         btn.innerText = "⏳ កំពុងផ្ញើ...";
 
-        try {
-            const res = await fetch(`https://api.telegram.org/bot${cfg.tgToken}/sendMessage`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: cfg.tgChatId,
-                    text: buildIndividualPayslipTelegramMessage(),
-                    parse_mode: 'Markdown'
-                })
-            });
-            const result = await res.json();
-            if (result && result.ok) {
-                showToast(`✅ បានផ្ញើសន្លឹកបើកប្រាក់របស់ ${currentPayslipMeta.staffName} ទៅ Telegram ជោគជ័យ!`);
-            } else {
-                alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖ " + (result.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
-            }
-        } catch (err) {
-            alert("⚠️ មានបញ្ហាការតភ្ជាប់ទៅ Telegram API!");
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "✈️ ផ្ញើ Telegram";
+        const htmlMsg = toTgHTMLMessage(buildIndividualPayslipTelegramMessage());
+        const result = await sendToTelegramAPI(htmlMsg);
+
+        if (result && result.ok) {
+            showToast(`✅ បានផ្ញើសន្លឹកបើកប្រាក់របស់ ${currentPayslipMeta.staffName} ទៅ Telegram ជោគជ័យ!`);
+        } else {
+            alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖\n" + (result.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
         }
+
+        btn.disabled = false;
+        btn.innerText = "✈️ ផ្ញើ Telegram";
     }
 
     function openStaffPayslip(staffName) {
@@ -3680,6 +3684,7 @@
         btn.disabled = true; btn.innerText = "⏳ កំពុងរក្សាទុក...";
         const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
 
+        let tgStatusMsg = "";
         try {
             if (scriptUrl) {
                 await fetch(scriptUrl, {
@@ -3690,581 +3695,15 @@
                 });
             }
             if (cfg.tgToken && cfg.tgChatId) {
-                await fetch(`https://api.telegram.org/bot${cfg.tgToken}/sendMessage`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ chat_id: cfg.tgChatId, text: buildTelegramMessage(data), parse_mode: 'Markdown' })
-                });
-            }
-            showToast("✅ រក្សាទុក និងបញ្ជូនទៅ Google Sheets ជោគជ័យ!");
-        } catch (err) {
-            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
-        } finally {
-            btn.disabled = false; btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
-        }
-    }
-
-    async function syncFromGoogleSheets() {
-        const cfg = getSettings();
-        const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
-        const btn = document.getElementById('btn-sync-sheets');
-        btn.disabled = true;
-        btn.innerText = "⏳ កំពុងទាញ...";
-        try {
-            const res = await fetch(scriptUrl);
-            const remoteData = await res.json();
-            if (Array.isArray(remoteData) && remoteData.length > 0) {
-                const db = getDB();
-                const map = new Map(db.map(item => [item.id, item]));
-                remoteData.forEach(item => {
-                    if (item && item.id) {
-                        if (typeof item.items === 'string') {
-                            try { item.items = JSON.parse(item.items); } catch (e) { item.items = []; }
-                        }
-                        map.set(item.id, item);
-                    }
-                });
-                saveDB(Array.from(map.values()));
-                renderOrders();
-                renderCRM();
-                generateInvNo();
-                showToast(`✅ បានទាញទិន្នន័យ ${remoteData.length} វិក្កយបត្រពី Sheets!`);
+                const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
+                const tgRes = await sendToTelegramAPI(htmlMsg);
+                if (tgRes && tgRes.ok) {
+                    tgStatusMsg = " + ផ្ញើទៅ Telegram ជោគជ័យ!";
+                } else {
+                    alert("⚠️ រក្សាទុក Sheets បានហើយ តែផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgRes.description || "សូមពិនិត្យ Token/Chat ID"));
+                    tgStatusMsg = " (Telegram បរាជ័យ)";
+                }
             } else {
-                showToast("ℹ️ មិនមានទិន្នន័យថ្មីពី Google Sheets ទេ!");
+                tgStatusMsg = " (មិនទាន់ដាក់ Telegram Token)";
             }
-        } catch (err) {
-            alert("⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ (សូមពិនិត្យថា Google Apps Script មានមុខងារ doGet និងបើកសិទ្ធិ Anyone)។");
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "🔄 ទាញពី Sheets";
-        }
-    }
-
-    function resetForm() {
-        closeProductDropdown();
-        document.getElementById('cust-name').value = '';
-        document.getElementById('cust-type').value = 'ដេប៉ូលក់សម្ភារៈសំណង់';
-        document.getElementById('purchase-count-display').innerText = 'លើកទី ១';
-        document.getElementById('cust-phone').value = '';
-        document.getElementById('cust-province').value = '';
-        onProvinceChange('');
-        document.getElementById('cust-commune').value = '';
-        document.getElementById('inv-factory').value = '';
-        document.getElementById('inv-note').value = '';
-        document.getElementById('upfront-discount-chk').checked = false;
-        document.getElementById('discount').value = '0';
-        document.getElementById('deposit-amount').value = '0';
-        document.getElementById('pay-status').value = 'បានទូទាត់';
-        document.getElementById('inv-date').valueAsDate = new Date();
-        document.getElementById('items-body').innerHTML = '';
-        addRow();
-        generateInvNo();
-        showToast("🔄 រួចរាល់សម្រាប់បង្កើតវិក្កយបត្រថ្មី!");
-    }
-
-    function renderOrders() {
-        const db = getDB();
-        const query = (document.getElementById('search-order')?.value || '').toLowerCase();
-        const statusFilter = document.getElementById('filter-status')?.value || 'ALL';
-        const staffFilter = document.getElementById('filter-staff')?.value || 'ALL';
-        const typeFilter = document.getElementById('filter-type')?.value || 'ALL';
-        const provinceFilter = document.getElementById('filter-province')?.value || 'ALL';
-        const districtFilter = document.getElementById('filter-district')?.value || 'ALL';
-        const tbody = document.getElementById('orders-tbody');
-        tbody.innerHTML = '';
-
-        const filtered = db.filter(o => {
-            const addrParts = parseAddressComponents(o);
-            const matchText = o.customer.toLowerCase().includes(query) || o.id.toLowerCase().includes(query) || (o.seller && o.seller.toLowerCase().includes(query) ) || (o.phone && o.phone.includes(query)) || (o.address && o.address.toLowerCase().includes(query));
-            const matchStatus = (statusFilter === 'ALL') || (o.payStatus === statusFilter);
-            const matchStaff = (staffFilter === 'ALL') || (o.seller === staffFilter);
-            const matchType = (typeFilter === 'ALL') || (o.customerType === typeFilter);
-            const matchProvince = (provinceFilter === 'ALL') || (addrParts.province === provinceFilter);
-            const matchDistrict = (districtFilter === 'ALL') || (addrParts.district === districtFilter);
-            return matchText && matchStatus && matchStaff && matchType && matchProvince && matchDistrict;
-        }).reverse();
-
-        if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="9" class="text-center" style="padding: 25px; color: #64748b;">មិនទាន់មានទិន្នន័យវិក្កយបត្រទេ</td></tr>`;
-            return;
-        }
-
-        filtered.forEach(o => {
-            const itemsSummary = (o.items || []).map(i => `${i.desc} (${i.qty} ${i.unit})`).join(', ');
-            let badgeClass = o.payStatus === 'ជំពាក់' ? 'badge-unpaid' : (o.payStatus === 'កក់ប្រាក់' ? 'badge-deposit' : 'badge-paid');
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td style="white-space: nowrap;">${o.date}</td>
-                <td style="white-space: nowrap;"><strong style="color: var(--primary-blue);">${o.id}</strong></td>
-                <td><span class="staff-badge">👤 ${o.seller || '-'}</span></td>
-                <td>
-                    <strong>${o.customer}</strong>
-                    <br><span class="type-badge">${o.customerType || 'អតិថិជនទូទៅ'}</span> <small>${o.phone || ''}</small>
-                    ${o.address ? `<br><small style="color:#0369a1; font-weight:700;">📍 ${o.address}</small>` : ''}
-                </td>
-                <td class="text-center"><span class="count-pill">លើកទី ${o.purchaseCount || 1}</span></td>
-                <td style="max-width: 210px; font-size: 12.5px;">${itemsSummary}</td>
-                <td class="text-center"><span class="badge ${badgeClass}" onclick="toggleStatus('${o.id}')">${o.payStatus}</span></td>
-                <td class="text-right"><strong>$${Number(o.grandTotal || 0).toFixed(2)}</strong></td>
-                <td class="text-center" style="white-space: nowrap;">
-                    <button class="btn btn-gold btn-sm" onclick="duplicateOrder('${o.id}')">📋</button>
-                    <button class="btn btn-blue btn-sm" onclick="editOrder('${o.id}')">✏️</button>
-                    <button class="btn btn-red btn-sm" onclick="deleteOrder('${o.id}')">🗑️</button>
-                </td>
-            `;
-            tbody.appendChild(tr);
-        });
-    }
-
-    function toggleStatus(id) {
-        const db = getDB();
-        const idx = db.findIndex(x => x.id === id);
-        if (idx > -1) {
-            const order = ['បានទូទាត់', 'កក់ប្រាក់', 'ជំពាក់'];
-            db[idx].payStatus = order[(order.indexOf(db[idx].payStatus) + 1) % order.length];
-            saveDB(db); renderOrders(); renderCRM();
-        }
-    }
-
-    function editOrder(id) {
-        const o = getDB().find(x => x.id === id);
-        if (!o) return;
-        document.getElementById('inv-no').innerText = o.id;
-        document.getElementById('inv-date').value = o.date;
-        document.getElementById('inv-factory').value = o.factory || '';
-        document.getElementById('salesperson-name').value = o.seller || '';
-        syncSellerSignature();
-        document.getElementById('cust-name').value = o.customer;
-        document.getElementById('cust-type').value = o.customerType || 'អតិថិជនទូទៅ';
-        document.getElementById('purchase-count-display').innerText = `លើកទី ${o.purchaseCount || getCustomerPurchaseCount(o.customer)}`;
-        document.getElementById('cust-phone').value = o.phone || '';
-
-        const addrParts = parseAddressComponents(o);
-        document.getElementById('cust-province').value = addrParts.province;
-        onProvinceChange(addrParts.district);
-        document.getElementById('cust-commune').value = addrParts.commune;
-
-        document.getElementById('pay-status').value = o.payStatus;
-        document.getElementById('inv-note').value = o.note || '';
-        document.getElementById('upfront-discount-chk').checked = Boolean(o.isUpfront);
-        document.getElementById('discount').value = o.discount || 0;
-        document.getElementById('deposit-amount').value = o.deposit || 0;
-        document.getElementById('items-body').innerHTML = '';
-        (o.items || []).forEach(item => addRow(item));
-        calc();
-        showTab('tab-invoice', document.querySelectorAll('.sidebar li')[0]);
-    }
-
-    function duplicateOrder(id) {
-        editOrder(id);
-        generateInvNo();
-        document.getElementById('inv-date').valueAsDate = new Date();
-        document.getElementById('deposit-amount').value = 0;
-        updatePurchaseCountBadge();
-        calc();
-    }
-
-    function deleteOrder(id) {
-        if (confirm(`លុបវិក្កយបត្រលេខ ${id}?`)) {
-            saveDB(getDB().filter(x => x.id !== id));
-            renderOrders(); renderCRM();
-        }
-    }
-
-    function calcOrderTons(o) {
-        if (typeof o.totalTons === 'number' && !isNaN(o.totalTons) && o.totalTons > 0) return o.totalTons;
-        let tons = 0;
-        (o.items || []).forEach(i => {
-            const qty = Number(i.qty) || 0;
-            if (i.unit === 'តោន') tons += qty;
-            else if (i.unit === 'បាវ') tons += qty * 0.05;
-        });
-        return tons;
-    }
-
-    function getMonthlyStaffQuotaRows(db, selectedYear, selectedMonth) {
-        const prefix = `${selectedYear}-${selectedMonth}`;
-        const configuredStaff = getStaffList();
-        const quotaMap = {};
-
-        configuredStaff.forEach(name => {
-            quotaMap[name] = { name, count: 0, tons: 0, sales: 0 };
-        });
-
-        db.forEach(o => {
-            if (o.date && o.date.startsWith(prefix)) {
-                const sKey = (o.seller && o.seller.trim()) ? o.seller.trim() : 'មិនបានបញ្ជាក់';
-                if (!quotaMap[sKey]) quotaMap[sKey] = { name: sKey, count: 0, tons: 0, sales: 0 };
-                quotaMap[sKey].count += 1;
-                quotaMap[sKey].tons += calcOrderTons(o);
-                quotaMap[sKey].sales += Number(o.netTotal !== undefined ? o.netTotal : o.grandTotal) || 0;
-            }
-        });
-
-        return Object.values(quotaMap)
-            .sort((a, b) => b.tons - a.tons)
-            .map(item => {
-                const qualified = item.tons >= MONTHLY_TON_QUOTA;
-                const remaining = Math.max(0, MONTHLY_TON_QUOTA - item.tons);
-                const pct = Math.min(100, (item.tons / MONTHLY_TON_QUOTA) * 100);
-                const ratePerTon = getStaffCommissionRate(item.name);
-                const commissionAmount = item.tons * ratePerTon;
-                const boostAmount = qualified ? MONTHLY_BOOST_SUBSIDY : 0;
-                const totalStaffIncome = commissionAmount + boostAmount;
-                return {
-                    ...item,
-                    qualified,
-                    remaining,
-                    pct,
-                    ratePerTon,
-                    commissionAmount,
-                    boostAmount,
-                    totalStaffIncome
-                };
-            });
-    }
-
-    function renderCRM() {
-        const db = getDB();
-        const selectedYear = document.getElementById('report-year-select')?.value || String(new Date().getFullYear());
-        const selectedMonth = document.getElementById('report-month-select')?.value || String(new Date().getMonth() + 1).padStart(2, '0');
-        document.querySelectorAll('.selected-year-label').forEach(el => el.innerText = selectedYear);
-
-        let totalRev = 0, totalUnpaid = 0, totalSteelUnits = 0;
-        const brands = { chipmong: 0, tbr: 0, conch: 0, chakrey: 0, scg: 0 };
-        const custMap = {}, staffMap = {}, provinceMap = {};
-
-        const monthlyData = Array.from({ length: 12 }, (_, idx) => ({
-            monthIndex: idx,
-            name: KHMER_MONTHS[idx],
-            count: 0,
-            tons: 0,
-            unpaid: 0,
-            sales: 0
-        }));
-
-        db.forEach(o => {
-            const orderNetTotal = Number(o.netTotal !== undefined ? o.netTotal : o.grandTotal) || 0;
-            const orderGrandTotal = Number(o.grandTotal) || 0;
-            const orderUnpaid = (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') ? orderGrandTotal : 0;
-            const orderTons = calcOrderTons(o);
-
-            totalRev += orderNetTotal;
-            totalUnpaid += orderUnpaid;
-
-            if (o.date && o.date.startsWith(selectedYear)) {
-                const monthPart = parseInt(o.date.slice(5, 7), 10);
-                if (monthPart >= 1 && monthPart <= 12) {
-                    const m = monthlyData[monthPart - 1];
-                    m.count += 1;
-                    m.tons += orderTons;
-                    m.unpaid += orderUnpaid;
-                    m.sales += orderNetTotal;
-                }
-
-                (o.items || []).forEach(i => {
-                    const descLower = (i.desc || '').toLowerCase();
-                    const qty = Number(i.qty) || 0;
-                    let qtyInTons = i.unit === 'តោន' ? qty : (i.unit === 'បាវ' ? qty * 0.05 : 0);
-                    if (descLower.includes('ជីបម៉ុង') || descLower.includes('អូដ្ឋ') || descLower.includes('vចម្រុះ')) brands.chipmong += qtyInTons;
-                    else if (descLower.includes('ថៃប៊ុនរ៉ុង') || descLower.includes('តោ')) brands.tbr += qtyInTons;
-                    else if (descLower.includes('ខនស៍')) brands.conch += qtyInTons;
-                    else if (descLower.includes('ចក្រី') || descLower.includes('ឃីងដឹម')) brands.chakrey += qtyInTons;
-                    else if (descLower.includes('scg') || descLower.includes('ខេរៀប') || descLower.includes('ខេបូក') || descLower.includes('ផ្កាយចម្រុះ')) brands.scg += qtyInTons;
-                    else if (descLower.includes('ដែក') || descLower.includes('ស័ង្កសី')) totalSteelUnits += qty;
-                });
-
-                const provKey = extractProvinceName(o);
-                if (!provinceMap[provKey]) provinceMap[provKey] = { name: provKey, count: 0, tons: 0, sales: 0 };
-                provinceMap[provKey].count += 1;
-                provinceMap[provKey].tons += orderTons;
-                provinceMap[provKey].sales += orderNetTotal;
-            }
-
-            const sKey = (o.seller && o.seller.trim()) ? o.seller.trim() : 'មិនបានបញ្ជាក់';
-            if (!staffMap[sKey]) staffMap[sKey] = { name: sKey, count: 0, tons: 0, sales: 0 };
-            staffMap[sKey].count += 1;
-            staffMap[sKey].tons += orderTons;
-            staffMap[sKey].sales += orderNetTotal;
-
-            const key = o.customer.trim();
-            if (!custMap[key]) custMap[key] = { name: key, customerType: o.customerType || 'អតិថិជនទូទៅ', phone: o.phone || '-', address: o.address || '-', count: 0, tons: 0, unpaid: 0, spent: 0 };
-            custMap[key].count += 1;
-            custMap[key].tons += orderTons;
-            custMap[key].spent += orderNetTotal;
-            if (o.customerType) custMap[key].customerType = o.customerType;
-            if (o.address) custMap[key].address = o.address;
-            custMap[key].unpaid += orderUnpaid;
-        });
-
-        const quotaRows = getMonthlyStaffQuotaRows(db, selectedYear, selectedMonth);
-        const totalMonthInvoices = quotaRows.reduce((acc, r) => acc + r.count, 0);
-        const totalMonthTons = quotaRows.reduce((acc, r) => acc + r.tons, 0);
-        const totalCommissionPayout = quotaRows.reduce((acc, r) => acc + r.commissionAmount, 0);
-        const totalBoostPayout = quotaRows.reduce((acc, r) => acc + r.boostAmount, 0);
-        const totalIncomePayout = quotaRows.reduce((acc, r) => acc + r.totalStaffIncome, 0);
-        const qualifiedCount = quotaRows.filter(r => r.qualified).length;
-
-        document.getElementById('quota-boost-tbody').innerHTML = quotaRows.length ? (
-            quotaRows.map((r, idx) => {
-                const escapedName = r.name.replace(/'/g, "\\'");
-                return `
-                <tr style="${r.qualified ? 'background:#f0fdf4;' : ''}">
-                    <td class="text-center">${idx + 1}</td>
-                    <td><strong>👤 ${r.name}</strong></td>
-                    <td class="text-center">${r.count}</td>
-                    <td class="text-right"><strong style="color:${r.qualified ? 'var(--success-green)' : 'var(--primary-blue)'};">${r.tons.toFixed(2)} តោន</strong></td>
-                    <td>
-                        <div class="progress-track">
-                            <div class="progress-fill ${r.qualified ? 'qualified' : ''}" style="width: ${r.pct.toFixed(1)}%;"></div>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-                            <small style="font-size:11px; font-weight:700; color:#475569;">${r.pct.toFixed(0)}%</small>
-                            ${r.qualified
-                                ? `<span class="boost-badge-yes">✅ 300+</span>`
-                                : `<small style="font-size:10.5px; color:#64748b;">ខ្វះ ${r.remaining.toFixed(1)}t</small>`}
-                        </div>
-                    </td>
-                    <td class="text-right" style="color:#78350f; font-weight:700;">$${r.ratePerTon.toFixed(2)}</td>
-                    <td class="text-right"><strong style="color:#0284c7;">$${r.commissionAmount.toFixed(2)}</strong></td>
-                    <td class="text-right"><strong style="color:${r.qualified ? 'var(--success-green)' : '#94a3b8'};">$${r.boostAmount.toFixed(2)}</strong></td>
-                    <td class="text-right"><strong style="font-size:14.5px; color:var(--primary-blue);">$${r.totalStaffIncome.toFixed(2)}</strong></td>
-                    <td class="text-center" style="white-space:nowrap;">
-                        <button class="btn btn-gold btn-xs" onclick="openStaffPayslip('${escapedName}')" title="បោះពុម្ព PDF ឬផ្ញើ Telegram">🧾 សន្លឹកបើកប្រាក់</button>
-                    </td>
-                </tr>
-            `}).join('') + `
-                <tr style="background:#fef3c7; font-weight:700;">
-                    <td colspan="2">សរុបប្រចាំខែ (គ្រប់គោលដៅ ${qualifiedCount} នាក់)</td>
-                    <td class="text-center">${totalMonthInvoices}</td>
-                    <td class="text-right">${totalMonthTons.toFixed(2)} តោន</td>
-                    <td colspan="2" class="text-right">សរុបចំណាយបុគ្គលិក៖</td>
-                    <td class="text-right" style="color:#0284c7;">$${totalCommissionPayout.toFixed(2)}</td>
-                    <td class="text-right" style="color:var(--success-green);">$${totalBoostPayout.toFixed(2)}</td>
-                    <td class="text-right" style="color:var(--primary-blue); font-size:15px;">$${totalIncomePayout.toFixed(2)}</td>
-                    <td></td>
-                </tr>
-            `
-        ) : `<tr><td colspan="10" class="text-center">មិនទាន់មានបញ្ជីបុគ្គលិកលក់ទេ</td></tr>`;
-
-        const sumMonths = (startIdx, endIdx) => {
-            let count = 0, tons = 0, unpaid = 0, sales = 0;
-            for (let i = startIdx; i <= endIdx; i++) {
-                count += monthlyData[i].count;
-                tons += monthlyData[i].tons;
-                unpaid += monthlyData[i].unpaid;
-                sales += monthlyData[i].sales;
-            }
-            return { count, tons, unpaid, sales };
-        };
-
-        const q1 = sumMonths(0, 2);
-        const q2 = sumMonths(3, 5);
-        const q3 = sumMonths(6, 8);
-        const q4 = sumMonths(9, 11);
-        const h1 = sumMonths(0, 5);
-        const h2 = sumMonths(6, 11);
-        const yr = sumMonths(0, 11);
-
-        const updatePeriodCard = (prefix, obj) => {
-            document.getElementById(`${prefix}-sales`).innerText = '$' + obj.sales.toFixed(2);
-            document.getElementById(`${prefix}-tons`).innerText = obj.tons.toFixed(2) + ' តោន';
-            document.getElementById(`${prefix}-count`).innerText = obj.count + ' វិក្កយបត្រ';
-        };
-
-        updatePeriodCard('q1', q1);
-        updatePeriodCard('q2', q2);
-        updatePeriodCard('q3', q3);
-        updatePeriodCard('q4', q4);
-        updatePeriodCard('h1', h1);
-        updatePeriodCard('h2', h2);
-
-        document.getElementById('year-sales').innerText = '$' + yr.sales.toFixed(2);
-        document.getElementById('year-tons').innerText = `ស៊ីម៉ង់ត៍៖ ${yr.tons.toFixed(2)} តោន`;
-        document.getElementById('year-unpaid').innerText = `នៅខ្វះ៖ $${yr.unpaid.toFixed(2)}`;
-        document.getElementById('year-count').innerText = `${yr.count} វិក្កយបត្រ`;
-
-        document.getElementById('monthly-report-tbody').innerHTML = monthlyData.map(m => `
-            <tr style="${m.sales > 0 ? 'background:#f0fdf4;' : ''}">
-                <td><strong>${m.name}</strong></td>
-                <td class="text-center">${m.count}</td>
-                <td class="text-right">${m.tons.toFixed(2)} តោន</td>
-                <td class="text-right" style="color:${m.unpaid > 0 ? '#dc2626' : '#64748b'};">$${m.unpaid.toFixed(2)}</td>
-                <td class="text-right"><strong style="color:${m.sales > 0 ? 'var(--primary-blue)' : '#64748b'};">$${m.sales.toFixed(2)}</strong></td>
-            </tr>
-        `).join('') + `
-            <tr style="background:#e8f1fb; font-weight:700;">
-                <td>សរុបពេញមួយឆ្នាំ ${selectedYear}</td>
-                <td class="text-center">${yr.count}</td>
-                <td class="text-right">${yr.tons.toFixed(2)} តោន</td>
-                <td class="text-right" style="color:#dc2626;">$${yr.unpaid.toFixed(2)}</td>
-                <td class="text-right" style="color:var(--success-green); font-size:14.5px;">$${yr.sales.toFixed(2)}</td>
-            </tr>
-        `;
-
-        const custList = Object.values(custMap).sort((a, b) => b.spent - a.spent);
-        const staffList = Object.values(staffMap).sort((a, b) => b.sales - a.sales);
-        const provinceList = Object.values(provinceMap).sort((a, b) => b.sales - a.sales);
-
-        document.getElementById('stat-cust').innerText = custList.length;
-        document.getElementById('stat-ord').innerText = db.length;
-        document.getElementById('stat-rev').innerText = '$' + totalRev.toFixed(2);
-        document.getElementById('stat-unpaid').innerText = '$' + totalUnpaid.toFixed(2);
-
-        document.getElementById('b-chipmong').innerText = brands.chipmong.toFixed(2) + ' តោន';
-        document.getElementById('b-tbr').innerText = brands.tbr.toFixed(2) + ' តោន';
-        document.getElementById('b-conch').innerText = brands.conch.toFixed(2) + ' តោន';
-        document.getElementById('b-chakrey').innerText = brands.chakrey.toFixed(2) + ' តោន';
-        document.getElementById('b-scg').innerText = brands.scg.toFixed(2) + ' តោន';
-        document.getElementById('b-steel').innerText = totalSteelUnits + ' ដើម/សន្លឹក';
-
-        document.getElementById('province-performance-tbody').innerHTML = provinceList.length ? provinceList.map((p, idx) => `
-            <tr><td class="text-center">${idx + 1}</td><td><strong>📍 ${p.name}</strong></td><td class="text-center">${p.count} វិក្កយបត្រ</td><td class="text-right"><strong>${p.tons.toFixed(2)} តោន</strong></td><td class="text-right"><strong style="color: var(--primary-blue);">$${p.sales.toFixed(2)}</strong></td></tr>
-        `).join('') : `<tr><td colspan="5" class="text-center">មិនទាន់មានទិន្នន័យ</td></tr>`;
-
-        document.getElementById('staff-performance-tbody').innerHTML = staffList.length ? staffList.map((s, idx) => `
-            <tr><td class="text-center">${idx + 1}</td><td><strong>👤 ${s.name}</strong></td><td class="text-center">${s.count} វិក្កយបត្រ</td><td class="text-right"><strong>${s.tons.toFixed(2)} តោន</strong></td><td class="text-right"><strong style="color: var(--success-green);">$${s.sales.toFixed(2)}</strong></td></tr>
-        `).join('') : `<tr><td colspan="5" class="text-center">មិនទាន់មានទិន្នន័យ</td></tr>`;
-
-        document.getElementById('crm-tbody').innerHTML = custList.length ? custList.map((c, idx) => `
-            <tr><td class="text-center">${idx + 1}</td><td><strong>${c.name}</strong></td><td><span class="type-badge">${c.customerType}</span></td><td>${c.phone}</td><td>${c.address}</td><td class="text-center"><span class="count-pill">${c.count} លើក</span></td><td class="text-right"><strong>${c.tons.toFixed(2)} តោន</strong></td><td class="text-right" style="color:${c.unpaid>0?'#dc2626':'#64748b'};font-weight:bold;">$${c.unpaid.toFixed(2)}</td><td class="text-right"><strong style="color:var(--primary-blue);">$${c.spent.toFixed(2)}</strong></td></tr>
-        `).join('') : `<tr><td colspan="9" class="text-center">មិនទាន់មានទិន្នន័យ</td></tr>`;
-    }
-
-    function exportExcel() {
-        const db = getDB();
-        if (!db.length) return alert("មិនទាន់មានទិន្នន័យ!");
-        const rows = db.map(o => {
-            const addr = parseAddressComponents(o);
-            return {
-                "កាលបរិច្ឆេទលក់": o.date, "លេខវិក្កយបត្រ": o.id, "បុគ្គលិកលក់": o.seller || '',
-                "ឈ្មោះអតិថិជន": o.customer, "ប្រភេទអតិថិជន": o.customerType || '', "ទិញលើកទី": o.purchaseCount || 1,
-                "លេខទូរស័ព្ទ": o.phone, "រាជធានី/ខេត្ត": addr.province, "ខណ្ឌ/ស្រុក/ក្រុង": addr.district,
-                "ឃុំ/សង្កាត់/ទីតាំង": addr.commune, "ទីតាំងសរុប": o.address, "មុខទំនិញ": o.itemsSummary || '',
-                "ចំនួនតោនសរុប": o.totalTons || 0, "បញ្ចុះតម្លៃ ($)": o.discount || 0, "ប្រាក់កក់ ($)": o.deposit || 0,
-                "ស្ថានភាព": o.payStatus, "ទឹកប្រាក់សរុប ($)": o.netTotal !== undefined ? o.netTotal : o.grandTotal
-            };
-        });
-        const ws = XLSX.utils.json_to_sheet(rows);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "CRC_Invoices");
-        XLSX.writeFile(wb, `CRC_Sales_${new Date().toISOString().slice(0,10)}.xlsx`);
-    }
-
-    function exportCRMExcel() {
-        const db = getDB();
-        if (!db.length) return alert("មិនទាន់មានទិន្នន័យ!");
-        const selectedYear = document.getElementById('report-year-select')?.value || String(new Date().getFullYear());
-        const selectedMonth = document.getElementById('report-month-select')?.value || String(new Date().getMonth() + 1).padStart(2, '0');
-        const wb = XLSX.utils.book_new();
-
-        const quotaRows = getMonthlyStaffQuotaRows(db, selectedYear, selectedMonth).map(r => ({
-            "ខែ/ឆ្នាំ": `${selectedMonth}/${selectedYear}`,
-            "ឈ្មោះបុគ្គលិកលក់": r.name,
-            "ចំនួនវិក្កយបត្រ": r.count,
-            "ស៊ីម៉ង់ត៍លក់បាន (តោន)": Number(r.tons.toFixed(2)),
-            "គោលដៅប្រចាំខែ (តោន)": MONTHLY_TON_QUOTA,
-            "នៅខ្វះគោលដៅ (តោន)": Number(r.remaining.toFixed(2)),
-            "ស្ថានភាព": r.qualified ? "គ្រប់គោលដៅ 300+ តោន" : "មិនទាន់គ្រប់",
-            "អត្រា Commission ($/តោន)": Number(r.ratePerTon.toFixed(2)),
-            "Commission ប្រចាំខែ ($)": Number(r.commissionAmount.toFixed(2)),
-            "ប្រាក់ឧបត្ថម្ភ Boost ($)": r.boostAmount,
-            "ចំណូលបុគ្គលិកសរុប ($)": Number(r.totalStaffIncome.toFixed(2))
-        }));
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(quotaRows), `Commission_Boost_${selectedYear}_${selectedMonth}`);
-
-        const monthlyData = Array.from({ length: 12 }, (_, idx) => ({
-            name: KHMER_MONTHS[idx], count: 0, tons: 0, unpaid: 0, sales: 0
-        }));
-
-        const provinceMap = {};
-
-        db.forEach(o => {
-            if (o.date && o.date.startsWith(selectedYear)) {
-                const mIdx = parseInt(o.date.slice(5, 7), 10) - 1;
-                const net = Number(o.netTotal !== undefined ? o.netTotal : o.grandTotal) || 0;
-                const unpaid = (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') ? (Number(o.grandTotal) || 0) : 0;
-                const tons = calcOrderTons(o);
-
-                if (mIdx >= 0 && mIdx < 12) {
-                    monthlyData[mIdx].count += 1;
-                    monthlyData[mIdx].tons += tons;
-                    monthlyData[mIdx].unpaid += unpaid;
-                    monthlyData[mIdx].sales += net;
-                }
-
-                const provKey = extractProvinceName(o);
-                if (!provinceMap[provKey]) provinceMap[provKey] = { name: provKey, count: 0, tons: 0, sales: 0 };
-                provinceMap[provKey].count += 1;
-                provinceMap[provKey].tons += tons;
-                provinceMap[provKey].sales += net;
-            }
-        });
-
-        const sumRange = (label, s, e) => {
-            let count = 0, tons = 0, unpaid = 0, sales = 0;
-            for (let i = s; i <= e; i++) {
-                count += monthlyData[i].count; tons += monthlyData[i].tons;
-                unpaid += monthlyData[i].unpaid; sales += monthlyData[i].sales;
-            }
-            return { "រយៈពេល": label, "ចំនួនវិក្កយបត្រ": count, "ស៊ីម៉ង់ត៍ (តោន)": Number(tons.toFixed(2)), "ប្រាក់នៅខ្វះ ($)": Number(unpaid.toFixed(2)), "ទឹកប្រាក់លក់សរុប ($)": Number(sales.toFixed(2)) };
-        };
-
-        const periodRows = [
-            ...monthlyData.map(m => ({ "រយៈពេល": `${m.name} ${selectedYear}`, "ចំនួនវិក្កយបត្រ": m.count, "ស៊ីម៉ង់ត៍ (តោន)": Number(m.tons.toFixed(2)), "ប្រាក់នៅខ្វះ ($)": Number(m.unpaid.toFixed(2)), "ទឹកប្រាក់លក់សរុប ($)": Number(m.sales.toFixed(2)) })),
-            sumRange(`ត្រីមាសទី ១ (Q1 - ${selectedYear})`, 0, 2),
-            sumRange(`ត្រីមាសទី ២ (Q2 - ${selectedYear})`, 3, 5),
-            sumRange(`ត្រីមាសទី ៣ (Q3 - ${selectedYear})`, 6, 8),
-            sumRange(`ត្រីមាសទី ៤ (Q4 - ${selectedYear})`, 9, 11),
-            sumRange(`ឆមាសទី ១ (H1 - ${selectedYear})`, 0, 5),
-            sumRange(`ឆមាសទី ២ (H2 - ${selectedYear})`, 6, 11),
-            sumRange(`សរុបប្រចាំឆ្នាំពេញ (${selectedYear})`, 0, 11)
-        ];
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(periodRows), `Financial_${selectedYear}`);
-
-        const provRows = Object.values(provinceMap).sort((a, b) => b.sales - a.sales).map(p => ({
-            "រាជធានី / ខេត្ត": p.name, "ចំនួនវិក្កយបត្រ": p.count, "ស៊ីម៉ង់ត៍ (តោន)": Number(p.tons.toFixed(2)), "ទឹកប្រាក់លក់សរុប ($)": Number(p.sales.toFixed(2))
-        }));
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(provRows), `Provinces_${selectedYear}`);
-
-        const custMap = {};
-        db.forEach(o => {
-            const key = o.customer.trim();
-            const net = Number(o.netTotal !== undefined ? o.netTotal : o.grandTotal) || 0;
-            if (!custMap[key]) custMap[key] = { name: key, customerType: o.customerType || '', phone: o.phone || '', address: o.address || '', count: 0, tons: 0, unpaid: 0, spent: 0 };
-            custMap[key].count += 1; custMap[key].spent += net; custMap[key].tons += calcOrderTons(o);
-            if (o.payStatus === 'ជំពាក់' || o.payStatus === 'កក់ប្រាក់') custMap[key].unpaid += (Number(o.grandTotal) || 0);
-        });
-        const wsCust = XLSX.utils.json_to_sheet(Object.values(custMap).map(c => ({
-            "ឈ្មោះអតិថិជន": c.name, "ប្រភេទ": c.customerType, "ទូរស័ព្ទ": c.phone, "ទីតាំង": c.address,
-            "ទិញសរុប (ដង)": c.count, "តោនសរុប": Number(c.tons.toFixed(2)), "នៅខ្វះ ($)": Number(c.unpaid.toFixed(2)), "សរុប ($)": Number(c.spent.toFixed(2))
-        })));
-        XLSX.utils.book_append_sheet(wb, wsCust, "CRC_CRM");
-        XLSX.writeFile(wb, `CRC_Report_${selectedYear}_${new Date().toISOString().slice(0,10)}.xlsx`);
-    }
-
-    function backupJSON() {
-        const blob = new Blob([JSON.stringify({ db: getDB(), cfg: getSettings() }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `CRC_Backup_${new Date().toISOString().slice(0,10)}.json`;
-        a.click();
-    }
-
-    function restoreJSON(input) {
-        if (!input.files || !input.files[0]) return;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const parsed = JSON.parse(e.target.result);
-            if (Array.isArray(parsed.db)) {
-                saveDB(parsed.db);
-                if (parsed.cfg) { localStorage.setItem(CFG_KEY, JSON.stringify(parsed.cfg)); loadSettings(); }
-                renderOrders(); renderCRM(); generateInvNo();
-                showToast("✅ បានស្ដារទិន្នន័យឡើងវិញជោគជ័យ!");
-            }
-        };
-        reader.readAsText(input.files[0]);
-    }
-</script>
-</body>
-</html>
+            showToast("✅ រក្សាទុកជោគជ័យ" + tgStatus
