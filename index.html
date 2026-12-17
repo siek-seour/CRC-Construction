@@ -3021,7 +3021,8 @@
             tr.querySelector('.item-sum').innerText = '$' + sum.toFixed(2);
             subTotal += sum;
             const isCementKeyword = desc.includes('ស៊ីម៉ង់ត៍') || desc.includes('អូដ្ឋ') || desc.includes('vចម្រុះ') || desc.includes('តោ') || desc.includes('ខនស៍') || desc.includes('ចក្រី') || desc.includes('ឃីងដឹម') || desc.includes('ខេរៀប') || desc.includes('ខេបូក') || desc.includes('ផ្កាយចម្រុះ') || desc.includes('scg');
-            if (unit === 'តោន') totalTons += q;
+            const isSteel = desc.includes('ដែក') || desc.includes('ស័ង្កសី');
+            if (unit === 'តោន' && !isSteel) totalTons += q;
             else if (unit === 'បាវ' && isCementKeyword) totalTons += (q * 0.05);
         });
 
@@ -3885,9 +3886,11 @@
         if (typeof o.totalTons === 'number' && !isNaN(o.totalTons) && o.totalTons > 0) return o.totalTons;
         let tons = 0;
         (o.items || []).forEach(i => {
+            const desc = (i.desc || '').toLowerCase();
+            const isSteel = desc.includes('ដែក') || desc.includes('ស័ង្កសី');
             const qty = Number(i.qty) || 0;
-            if (i.unit === 'តោន') tons += qty;
-            else if (i.unit === 'បាវ') tons += qty * 0.05;
+            if (i.unit === 'តោន' && !isSteel) tons += qty;
+            else if (i.unit === 'បាវ' && !isSteel) tons += qty * 0.05;
         });
         return tons;
     }
@@ -4146,13 +4149,27 @@
         if (!db.length) return alert("មិនទាន់មានទិន្នន័យ!");
         const rows = db.map(o => {
             const addr = parseAddressComponents(o);
+            const netTotal = o.netTotal !== undefined ? Number(o.netTotal) : Number(o.grandTotal || 0);
+            const balanceDue = Number(o.grandTotal || 0);
             return {
-                "កាលបរិច្ឆេទលក់": o.date, "លេខវិក្កយបត្រ": o.id, "បុគ្គលិកលក់": o.seller || '',
-                "ឈ្មោះអតិថិជន": o.customer, "ប្រភេទអតិថិជន": o.customerType || '', "ទិញលើកទី": o.purchaseCount || 1,
-                "លេខទូរស័ព្ទ": o.phone, "រាជធានី/ខេត្ត": addr.province, "ខណ្ឌ/ស្រុក/ក្រុង": addr.district,
-                "ឃុំ/សង្កាត់/ទីតាំង": addr.commune, "ទីតាំងសរុប": o.address, "មុខទំនិញ": o.itemsSummary || '',
-                "ចំនួនតោនសរុប": o.totalTons || 0, "បញ្ចុះតម្លៃ ($)": o.discount || 0, "ប្រាក់កក់ ($)": o.deposit || 0,
-                "ស្ថានភាព": o.payStatus, "ទឹកប្រាក់សរុប ($)": o.netTotal !== undefined ? o.netTotal : o.grandTotal
+                "កាលបរិច្ឆេទលក់": o.date,
+                "លេខវិក្កយបត្រ": o.id,
+                "បុគ្គលិកលក់": o.seller || '',
+                "ឈ្មោះអតិថិជន": o.customer,
+                "ប្រភេទអតិថិជន": o.customerType || '',
+                "ទិញលើកទី": o.purchaseCount || 1,
+                "លេខទូរស័ព្ទ": o.phone,
+                "រាជធានី/ខេត្ត": addr.province,
+                "ខណ្ឌ/ស្រុក/ក្រុង": addr.district,
+                "ឃុំ/សង្កាត់/ទីតាំង": addr.commune,
+                "ទីតាំងសរុប": o.address,
+                "មុខទំនិញ": o.itemsSummary || '',
+                "ចំនួនតោនសរុប": o.totalTons || 0,
+                "បញ្ចុះតម្លៃ ($)": o.discount || 0,
+                "ប្រាក់កក់ ($)": o.deposit || 0,
+                "ស្ថានភាព": o.payStatus,
+                "ទឹកប្រាក់សរុប ($)": netTotal,
+                "នៅខ្វះត្រូវទូទាត់ ($)": (o.payStatus === 'បានទូទាត់') ? 0 : balanceDue
             };
         });
         const ws = XLSX.utils.json_to_sheet(rows);
@@ -4265,13 +4282,25 @@
         if (!input.files || !input.files[0]) return;
         const reader = new FileReader();
         reader.onload = function(e) {
-            const parsed = JSON.parse(e.target.result);
-            if (Array.isArray(parsed.db)) {
-                saveDB(parsed.db);
-                if (parsed.cfg) { localStorage.setItem(CFG_KEY, JSON.stringify(parsed.cfg)); loadSettings(); }
-                renderOrders(); renderCRM(); generateInvNo();
-                showToast("✅ បានស្ដារទិន្នន័យឡើងវិញជោគជ័យ!");
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (parsed && Array.isArray(parsed.db)) {
+                    saveDB(parsed.db);
+                    if (parsed.cfg) {
+                        localStorage.setItem(CFG_KEY, JSON.stringify(parsed.cfg));
+                        loadSettings();
+                    }
+                    renderOrders();
+                    renderCRM();
+                    generateInvNo();
+                    showToast("✅ បានស្ដារទិន្នន័យឡើងវិញជោគជ័យ!");
+                } else {
+                    alert("⚠️ ទម្រង់ឯកសារ Backup មិនត្រឹមត្រូវទេ!");
+                }
+            } catch (err) {
+                alert("⚠️ មិនអាចអានឯកសារ JSON បានទេ! សូមពិនិត្យឯកសារឡើងវិញ។");
             }
+            input.value = '';
         };
         reader.readAsText(input.files[0]);
     }
