@@ -3413,7 +3413,7 @@
         });
     }
 
-    async function sendMonthlyCommissionTelegram() {
+   async function sendMonthlyCommissionTelegram() {
         const selectedYear = document.getElementById('report-year-select')?.value || String(new Date().getFullYear());
         const selectedMonth = document.getElementById('report-month-select')?.value || String(new Date().getMonth() + 1).padStart(2, '0');
         if (!confirm(`តើបងពិតជាចង់ផ្ញើរបាយការណ៍ Commission & Boost ប្រចាំខែ ${selectedMonth}/${selectedYear} ទៅកាន់ Telegram មែនទេ?`)) {
@@ -3424,17 +3424,21 @@
         btn.disabled = true;
         btn.innerText = "⏳ កំពុងផ្ញើ...";
 
-        const htmlMsg = toTgHTMLMessage(buildMonthlyCommissionTelegramMessage());
-        const result = await sendToTelegramAPI(htmlMsg);
+        try {
+            const htmlMsg = toTgHTMLMessage(buildMonthlyCommissionTelegramMessage());
+            const result = await sendToTelegramAPI(htmlMsg);
 
-        if (result && result.ok) {
-            showToast("✅ បានផ្ញើរបាយការណ៍ទៅ Telegram ជោគជ័យ!");
-        } else {
-            alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖\n" + (result.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
+            if (result && result.ok) {
+                showToast("✅ បានផ្ញើរបាយការណ៍ទៅ Telegram ជោគជ័យ!");
+            } else {
+                alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖\n" + (result?.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
+            }
+        } catch (err) {
+            alert("⚠️ មានបញ្ហាក្នុងការផ្ញើទៅ Telegram: " + (err.message || err));
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "✈️ ផ្ញើទៅ Telegram";
         }
-
-        btn.disabled = false;
-        btn.innerText = "✈️ ផ្ញើទៅ Telegram";
     }
 
     /* ================= PAYSLIP GENERATION, PDF/PRINT & TELEGRAM ================= */
@@ -3515,17 +3519,21 @@
         btn.disabled = true;
         btn.innerText = "⏳ កំពុងផ្ញើ...";
 
-        const htmlMsg = toTgHTMLMessage(buildIndividualPayslipTelegramMessage());
-        const result = await sendToTelegramAPI(htmlMsg);
+        try {
+            const htmlMsg = toTgHTMLMessage(buildIndividualPayslipTelegramMessage());
+            const result = await sendToTelegramAPI(htmlMsg);
 
-        if (result && result.ok) {
-            showToast(`✅ បានផ្ញើសន្លឹកបើកប្រាក់របស់ ${currentPayslipMeta.staffName} ទៅ Telegram ជោគជ័យ!`);
-        } else {
-            alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖\n" + (result.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
+            if (result && result.ok) {
+                showToast(`✅ បានផ្ញើសន្លឹកបើកប្រាក់របស់ ${currentPayslipMeta.staffName} ទៅ Telegram ជោគជ័យ!`);
+            } else {
+                alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖\n" + (result?.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
+            }
+        } catch (err) {
+            alert("⚠️ មានបញ្ហាក្នុងការផ្ញើទៅ Telegram: " + (err.message || err));
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "✈️ ផ្ញើ Telegram";
         }
-
-        btn.disabled = false;
-        btn.innerText = "✈️ ផ្ញើ Telegram";
     }
 
     function openStaffPayslip(staffName) {
@@ -3657,8 +3665,11 @@
         };
     }
 
-   async function sendToGoogleSheet(payloadData) {
-        const webAppUrl = "https://script.google.com/macros/s/AKfycbxVG2_6KDIahL90t8KjbP3b_oZXgM1Ti34PXwoeFJ7PVRqKdru2iU9VsV77t0CvjIVPog/exec";
+    async function sendToGoogleSheet(payloadData) {
+        const cfg = getSettings();
+        const webAppUrl = (cfg.scriptUrl && cfg.scriptUrl.trim())
+            ? cfg.scriptUrl.trim()
+            : "https://script.google.com/macros/s/AKfycbxVG2_6KDIahL90t8KjbP3b_oZXgM1Ti34PXwoeFJ7PVRqKdru2iU9VsV77t0CvjIVPog/exec";
 
         try {
             const response = await fetch(webAppUrl, {
@@ -3678,13 +3689,70 @@
             }
 
             if (result.status === "success" || result.result === "success") {
-                alert("✅ បញ្ជូនទៅ Google Sheet បានជោគជ័យ!");
+                return { ok: true, result };
             } else {
                 const errMsg = result.message || result.error || JSON.stringify(result);
                 alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + errMsg);
+                return { ok: false, error: errMsg };
             }
         } catch (error) {
             alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + (error.message || error));
+            return { ok: false, error: error.message || error };
+        }
+    }
+
+    async function saveInvoice() {
+        const data = collectInvoiceData(true);
+        if (!data) return;
+
+        const btn = document.getElementById('btn-save-inv') || document.querySelector('button[onclick*="saveInvoice"]');
+        const originalText = btn ? btn.innerText : "💾 រក្សាទុក & ផ្ញើ";
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = "⏳ កំពុងរក្សាទុក...";
+        }
+
+        try {
+            // 1. រក្សាទុកក្នុងម៉ាស៊ីន (LocalStorage)
+            const db = getDB();
+            const existingIdx = db.findIndex(x => x.id === data.id);
+            if (existingIdx > -1) {
+                db[existingIdx] = data;
+            } else {
+                db.push(data);
+            }
+            saveDB(db);
+            renderOrders();
+            renderCRM();
+
+            // 2. បញ្ជូនទៅ Google Sheet
+            const sheetRes = await sendToGoogleSheet(data);
+            let statusMsg = sheetRes && sheetRes.ok ? " + រក្សាទុក Google Sheet ជោគជ័យ!" : " (Google Sheet បរាជ័យ)";
+
+            // 3. ផ្ញើទៅ Telegram (បើមាន Token & Chat ID)
+            const cfg = getSettings();
+            if (cfg.tgToken && cfg.tgChatId) {
+                const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
+                const tgRes = await sendToTelegramAPI(htmlMsg);
+                if (tgRes && tgRes.ok) {
+                    statusMsg += " + ផ្ញើទៅ Telegram ជោគជ័យ!";
+                } else {
+                    alert("⚠️ ផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgRes?.description || "សូមពិនិត្យ Token/Chat ID"));
+                    statusMsg += " (Telegram បរាជ័យ)";
+                }
+            } else {
+                statusMsg += " (មិនទាន់ដាក់ Telegram Token)";
+            }
+
+            showToast("✅ រក្សាទុកជោគជ័យ" + statusMsg);
+        } catch (err) {
+            alert("⚠️ កើតបញ្ហាក្នុងការរក្សាទុក៖ " + (err.message || err));
+            console.error(err);
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = originalText;
+            }
         }
     }
 
