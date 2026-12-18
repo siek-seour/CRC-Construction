@@ -3678,19 +3678,19 @@
 
         let tgStatusMsg = "";
         try {
-            if (scriptUrl) {
-                const res = await fetch(scriptUrl, {
-                    method: 'POST',
-                    redirect: 'follow',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(data)
-                });
-                const resText = await res.text();
-                let resJson = null;
-                try { resJson = JSON.parse(resText); } catch (e) {}
-                if (!resJson || !resJson.ok) {
-                    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា៖ " + (resJson ? resJson.error : resText.slice(0, 120)));
-                }
+           if (scriptUrl) {
+            const res = await fetch(scriptUrl, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(data)
+            });
+            const resText = await res.text();
+            console.log("Google Sheet Response:", resText); // <-- នេះជាបន្ទាត់ដែលត្រូវបន្ថែម
+            let resJson = null;
+            try { resJson = JSON.parse(resText); } catch (e) {}
+            if (!resJson || !resJson.ok) {
+                alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា៖ " + (resJson ? resJson.error : resText.slice(0, 120)));
             }
             if (cfg.tgToken && cfg.tgChatId) {
                 const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
