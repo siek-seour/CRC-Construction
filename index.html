@@ -3764,11 +3764,21 @@
         btn.disabled = true;
         btn.innerText = "⏳ កំពុងទាញ...";
         try {
-            const res = await fetch(scriptUrl);
-if (!res.ok) {
-  throw new Error('Network response was not ok');
-}
-const remoteData = await res.json();
+  const res = await fetch(scriptUrl, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify(data)
+  });
+  
+  if (!res.ok) {
+    throw new Error('Network response was not ok');
+  }
+
+  const remoteData = await res.json();
+  // បន្តកូដដំណើរការបន្ទាប់...
             if (Array.isArray(remoteData) && remoteData.length > 0) {
                 const db = getDB();
                 const map = new Map(db.map(item => [item.id, item]));
