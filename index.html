@@ -3658,7 +3658,9 @@
     }
 
     async function saveInv() {
-        const data = collectInvoiceData(true);
+        const data = if (!resJson || !resJson.ok) {
+    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា៖ " + (resJson ? resJson.error : resText.slice(0, 120)));
+}
         if (!data) return;
 
         const cfg = getSettings();
