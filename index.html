@@ -2132,7 +2132,7 @@
     const CFG_KEY = 'crc_construction_cfg_v4';
     const LOGO_KEY = 'crc_custom_logo';
     const QR_KEY = 'crc_custom_qr';
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVG2_6KDIahL90t8KjbP3b_oZXgM1Ti34PXwoeFJ7PVRqKdru2iU9VsV77t0CvjIVPog/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7otMpKCd5-Tky92X9LIl4-4m8xDWE-i_wSvuLanh1DrXHHUmJABkNSIqZdPS_cCxwrQ/exec";
 
     const MONTHLY_TON_QUOTA = 300;
     const MONTHLY_BOOST_SUBSIDY = 150;
@@ -3658,9 +3658,7 @@
     }
 
     async function saveInv() {
-        const data = if (!resJson || !resJson.ok) {
-    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា៖ " + (resJson ? resJson.error : resText.slice(0, 120)));
-}
+        const data = collectInvoiceData(true);
         if (!data) return;
 
         const cfg = getSettings();
