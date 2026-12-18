@@ -3701,11 +3701,11 @@
         }
     }
 
-    async function "saveInvoice()" {
+    async function saveInv() {
         const data = collectInvoiceData(true);
         if (!data) return;
 
-        const btn = document.getElementById('btn-save-inv') || document.querySelector('button[="saveInvoice"]');
+        const btn = document.getElementById('btn-save-inv') || document.querySelector('button[onclick*="saveInv"]');
         const originalText = btn ? btn.innerText : "💾 រក្សាទុក & ផ្ញើ";
         if (btn) {
             btn.disabled = true;
@@ -3755,6 +3755,7 @@
             }
         }
     }
+    const saveInvoice = saveInv;
 
     async function syncFromGoogleSheets() {
         const cfg = getSettings();
