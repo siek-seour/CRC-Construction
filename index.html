@@ -3765,7 +3765,10 @@
         btn.innerText = "⏳ កំពុងទាញ...";
         try {
             const res = await fetch(scriptUrl);
-            const remoteData = await res.json();
+if (!res.ok) {
+  throw new Error('Network response was not ok');
+}
+const remoteData = await res.json();
             if (Array.isArray(remoteData) && remoteData.length > 0) {
                 const db = getDB();
                 const map = new Map(db.map(item => [item.id, item]));
