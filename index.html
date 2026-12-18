@@ -3659,10 +3659,19 @@
     }
 
     async function saveInv() {
-        const data = isSuccess = resJson && (resJson.ok === true || resJson.status === 'success' || resJson.result === 'success');
-                if (!isSuccess) {
-                    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា៖ " + (resJson && (resJson.error || resJson.message) ? (resJson.error || resJson.message) : resText.slice(0, 150)));
-                }
+        const data = async function saveInv() {
+  const url = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+``
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      ...
+    })
+  });
+  const resJson = await res.json().catch(() => ({}));
+  // បន្តកូដត្រួតពិនិត្យលទ្ធផល…
+}
 
         const db = getDB();
         const existingIndex = db.findIndex(x => x.id === data.id);
