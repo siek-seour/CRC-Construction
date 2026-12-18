@@ -3658,13 +3658,12 @@
     }
 
     async function sendToGoogleSheet(payloadData) {
-  const webAppUrl =https://script.google.com/macros/s/AKfycbxVG2_6KDIahL90t8KjbP3b_oZXgM1Ti34PXwoeFJ7PVRqKdru2iU9VsV77t0CvjIVPog/exec
+  const webAppUrl = "https://script.google.com/macros/s/AKfycbxVG2_6KDIahL90t8KjbP3b_oZXgM1Ti34PXwoeFJ7PVRqKdru2iU9VsV77t0CvjIVPog/exec";
 
   try {
     const response = await fetch(webAppUrl, {
       method: "POST",
       headers: {
-        // ប្រើ text/plain ដើម្បីកុំឱ្យជាប់បញ្ហា CORS ជាមួយ Google Apps Script
         "Content-Type": "text/plain;charset=utf-8",
       },
       body: JSON.stringify(payloadData),
@@ -3681,7 +3680,6 @@
     if (result.status === "success" || result.result === "success") {
       alert("✅ បញ្ជូនទៅ Google Sheet បានជោគជ័យ!");
     } else {
-      // ចាប់យកសារកំហុសឱ្យច្បាស់លាស់ កុំឱ្យចេញ undefined
       const errMsg = result.message || result.error || JSON.stringify(result);
       alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + errMsg);
     }
@@ -3689,6 +3687,15 @@
     alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + (error.message || error));
   }
 }
+            if (cfg.tgToken && cfg.tgChatId) {
+                ...
+        } catch (err) {
+            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
+        }
+    }
             if (cfg.tgToken && cfg.tgChatId) {
                 const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
                 const tgRes = await sendToTelegramAPI(htmlMsg);
