@@ -3758,44 +3758,42 @@
     const saveInvoice = saveInv;
 
     async function syncFromGoogleSheets() {
-        const cfg = getSettings();
-        const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
-        const btn = document.getElementById('btn-sync-sheets');
-        btn.disabled = true;
-        btn.innerText = "⏳ កំពុងទាញ...";
-       try {
-    const res = await fetch(scriptUrl, { method: 'GET', redirect: 'follow' });
-    if (!res.ok) throw new Error('Network response was not ok');
-    const remoteData = await res.json();
+    const cfg = getSettings();
+    const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
+    const btn = document.getElementById('btn-sync-sheets');
+    btn.disabled = true;
+    btn.innerText = "⏳ កំពុងទាញ...";
+    try {
+        const res = await fetch(scriptUrl, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error('Network response was not ok');
+        const remoteData = await res.json();
 
-    if (Array.isArray(remoteData) && remoteData.length > 0) {
-  // បន្តកូដដំណើរការបន្ទាប់...
-            if (Array.isArray(remoteData) && remoteData.length > 0) {
-                const db = getDB();
-                const map = new Map(db.map(item => [item.id, item]));
-                remoteData.forEach(item => {
-                    if (item && item.id) {
-                        if (typeof item.items === 'string') {
-                            try { item.items = JSON.parse(item.items); } catch (e) { item.items = []; }
-                        }
-                        map.set(item.id, item);
+        if (Array.isArray(remoteData) && remoteData.length > 0) {
+            const db = getDB();
+            const map = new Map(db.map(item => [item.id, item]));
+            remoteData.forEach(item => {
+                if (item && item.id) {
+                    if (typeof item.items === 'string') {
+                        try { item.items = JSON.parse(item.items); } catch (e) { item.items = []; }
                     }
-                });
-                saveDB(Array.from(map.values()));
-                renderOrders();
-                renderCRM();
-                generateInvNo();
-                showToast(`✅ បានទាញទិន្នន័យ ${remoteData.length} វិក្កយបត្រពី Sheets!`);
-            } else {
-                showToast("ℹ️ មិនមានទិន្នន័យថ្មីពី Google Sheets ទេ!");
-            }
-        } catch (err) {
-            alert("⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ (សូមពិនិត្យថា Google Apps Script មានមុខងារ doGet និងបើកសិទ្ធិ Anyone)។");
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "🔄 ទាញពី Sheets";
+                    map.set(item.id, item);
+                }
+            });
+            saveDB(Array.from(map.values()));
+            renderOrders();
+            renderCRM();
+            generateInvNo();
+            showToast(`✅ បានទាញទិន្នន័យ ${remoteData.length} វិក្កយបត្រពី Sheets!`);
+        } else {
+            showToast("ℹ️ មិនមានទិន្នន័យថ្មីពី Google Sheets ទេ!");
         }
+    } catch (err) {
+        alert("⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ (សូមពិនិត្យថា Web App ត្រូវបាន Deploy ជា Anyone ហើយ URL ត្រឹមត្រូវ)។");
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "🔄 ទាញពី Sheets";
     }
+}
 
     function resetForm() {
         closeProductDropdown();
