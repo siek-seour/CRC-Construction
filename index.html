@@ -3657,41 +3657,38 @@
         };
     }
 
-    async function saveInv() {
-        const data = collectInvoiceData(true);
-        if (!data) return;
+    async function sendToGoogleSheet(payloadData) {
+  const webAppUrl = "YOUR_WEB_APP_URL"; // <-- ដាក់លីង Web App URL របស់បងនៅទីនេះ 🌐
 
-        const cfg = getSettings();
-        const db = getDB();
-        const existingIndex = db.findIndex(x => x.id === data.id);
-        if (existingIndex > -1) db[existingIndex] = data;
-        else db.push(data);
-        saveDB(db);
-        updatePurchaseCountBadge();
-        renderOrders();
-        renderCRM();
+  try {
+    const response = await fetch(webAppUrl, {
+      method: "POST",
+      headers: {
+        // ប្រើ text/plain ដើម្បីកុំឱ្យជាប់បញ្ហា CORS ជាមួយ Google Apps Script
+        "Content-Type": "text/plain;charset=utf-8",
+      },
+      body: JSON.stringify(payloadData),
+    });
 
-        const btn = document.getElementById('btn-save');
-        btn.disabled = true;
-        btn.innerText = "⏳ កំពុងរក្សាទុក...";
-        const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
+    const text = await response.text();
+    let result;
+    try {
+      result = JSON.parse(text);
+    } catch (e) {
+      throw new Error("ទម្រង់ទិន្នន័យពី Google Sheet មិនត្រឹមត្រូវ៖ " + text.substring(0, 100));
+    }
 
-        let tgStatusMsg = "";
-        try {
-            if (scriptUrl) {
-                const res = await fetch(scriptUrl, {
-                    method: 'POST',
-                    redirect: 'follow',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(data)
-                });
-                const resText = await res.text();
-                let resJson = null;
-                try { resJson = JSON.parse(resText); } catch (e) {}
-                if (!resJson || !resJson.ok) {
-                    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា៖ " + (resJson ? resJson.error : resText.slice(0, 120)));
-                }
-            }
+    if (result.status === "success" || result.result === "success") {
+      alert("✅ បញ្ជូនទៅ Google Sheet បានជោគជ័យ!");
+    } else {
+      // ចាប់យកសារកំហុសឱ្យច្បាស់លាស់ កុំឱ្យចេញ undefined
+      const errMsg = result.message  result.error  JSON.stringify(result);
+      alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + errMsg);
+    }
+  } catch (error) {
+    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + (error.message || error));
+  }
+}
             if (cfg.tgToken && cfg.tgChatId) {
                 const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
                 const tgRes = await sendToTelegramAPI(htmlMsg);
