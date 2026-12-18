@@ -1474,10 +1474,7 @@
                 bottom: 82px;
                 min-width: auto;
             }
-        }
-    </style>
-</head>
-<body>
+      <body>
 
 <div class="sidebar no-print">
     <div class="sidebar-brand">
@@ -2127,8 +2124,7 @@
 </div>
 
 <div id="toast"></div>
-
-<script>
+            <script>
     const DB_KEY = 'crc_construction_db_v2';
     const CFG_KEY = 'crc_construction_cfg_v4';
     const LOGO_KEY = 'crc_custom_logo';
@@ -3659,20 +3655,10 @@
     }
 
     async function saveInv() {
-        const data = async function saveInv() {
-  const url = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
-``
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      ...
-    })
-  });
-  const resJson = await res.json().catch(() => ({}));
-  // បន្តកូដត្រួតពិនិត្យលទ្ធផល…
-}
+        const data = collectInvoiceData(true);
+        if (!data) return;
 
+        const cfg = getSettings();
         const db = getDB();
         const existingIndex = db.findIndex(x => x.id === data.id);
         if (existingIndex > -1) db[existingIndex] = data;
@@ -3683,7 +3669,8 @@
         renderCRM();
 
         const btn = document.getElementById('btn-save');
-        btn.disabled = true; btn.innerText = "⏳ កំពុងរក្សាទុក...";
+        btn.disabled = true;
+        btn.innerText = "⏳ កំពុងរក្សាទុក...";
         const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
 
         let tgStatusMsg = "";
@@ -3718,7 +3705,8 @@
         } catch (err) {
             showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
         } finally {
-            btn.disabled = false; btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
+            btn.disabled = false;
+            btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
         }
     }
 
