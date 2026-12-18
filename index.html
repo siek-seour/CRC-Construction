@@ -3657,63 +3657,34 @@
         };
     }
 
-    async function sendToGoogleSheet(payloadData) {
-  const webAppUrl = "https://script.google.com/macros/s/AKfycbxVG2_6KDIahL90t8KjbP3b_oZXgM1Ti34PXwoeFJ7PVRqKdru2iU9VsV77t0CvjIVPog/exec";
+   async function sendToGoogleSheet(payloadData) {
+        const webAppUrl = "https://script.google.com/macros/s/AKfycbxVG2_6KDIahL90t8KjbP3b_oZXgM1Ti34PXwoeFJ7PVRqKdru2iU9VsV77t0CvjIVPog/exec";
 
-  try {
-    const response = await fetch(webAppUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8",
-      },
-      body: JSON.stringify(payloadData),
-    });
+        try {
+            const response = await fetch(webAppUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8",
+                },
+                body: JSON.stringify(payloadData),
+            });
 
-    const text = await response.text();
-    let result;
-    try {
-      result = JSON.parse(text);
-    } catch (e) {
-      throw new Error("ទម្រង់ទិន្នន័យពី Google Sheet មិនត្រឹមត្រូវ៖ " + text.substring(0, 100));
-    }
-
-    if (result.status === "success" || result.result === "success") {
-      alert("✅ បញ្ជូនទៅ Google Sheet បានជោគជ័យ!");
-    } else {
-      const errMsg = result.message || result.error || JSON.stringify(result);
-      alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + errMsg);
-    }
-  } catch (error) {
-    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + (error.message || error));
-  }
-}
-            if (cfg.tgToken && cfg.tgChatId) {
-                ...
-        } catch (err) {
-            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
-        }
-    }
-            if (cfg.tgToken && cfg.tgChatId) {
-                const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
-                const tgRes = await sendToTelegramAPI(htmlMsg);
-                if (tgRes && tgRes.ok) {
-                    tgStatusMsg = " + ផ្ញើទៅ Telegram ជោគជ័យ!";
-                } else {
-                    alert("⚠️ រក្សាទុក Sheets បានហើយ តែផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgRes.description || "សូមពិនិត្យ Token/Chat ID"));
-                    tgStatusMsg = " (Telegram បរាជ័យ)";
-                }
-            } else {
-                tgStatusMsg = " (មិនទាន់ដាក់ Telegram Token)";
+            const text = await response.text();
+            let result;
+            try {
+                result = JSON.parse(text);
+            } catch (e) {
+                throw new Error("ទម្រង់ទិន្នន័យពី Google Sheet មិនត្រឹមត្រូវ៖ " + text.substring(0, 100));
             }
-            showToast("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
-        } catch (err) {
-            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
+
+            if (result.status === "success" || result.result === "success") {
+                alert("✅ បញ្ជូនទៅ Google Sheet បានជោគជ័យ!");
+            } else {
+                const errMsg = result.message || result.error || JSON.stringify(result);
+                alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + errMsg);
+            }
+        } catch (error) {
+            alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + (error.message || error));
         }
     }
 
