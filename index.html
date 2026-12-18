@@ -3682,7 +3682,7 @@
       alert("✅ បញ្ជូនទៅ Google Sheet បានជោគជ័យ!");
     } else {
       // ចាប់យកសារកំហុសឱ្យច្បាស់លាស់ កុំឱ្យចេញ undefined
-      const errMsg = result.message  result.error  JSON.stringify(result);
+      const errMsg = result.message || result.error || JSON.stringify(result);
       alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា: " + errMsg);
     }
   } catch (error) {
