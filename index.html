@@ -3470,7 +3470,7 @@
         return { row, monthLabel, year, month, staffOrders };
     }
 
-    function buildIndividualPayslipTelegramMessage() {
+  function buildIndividualPayslipTelegramMessage() {
         const { row, monthLabel, year, staffOrders } = getCurrentPayslipData();
         const boostLine = row.qualified
             ? `✅ គ្រប់គោលដៅ 300+ តោន (+$${row.boostAmount.toFixed(2)})`
@@ -3705,7 +3705,7 @@
         const data = collectInvoiceData(true);
         if (!data) return;
 
-        const btn = document.getElementById('btn-save-inv') || document.querySelector('button[onclick*="saveInvoice"]'); || document.querySelector('<button ... onclick="saveInvoice()">💾 រក្សាទុក & ផ្ញើ</button>"]');
+        const btn = document.getElementById('btn-save-inv') || document.querySelector('button[onclick*="saveInvoice"]');
         const originalText = btn ? btn.innerText : "💾 រក្សាទុក & ផ្ញើ";
         if (btn) {
             btn.disabled = true;
