@@ -3659,18 +3659,10 @@
     }
 
     async function saveInv() {
-        const data = collectInvoiceData(true);
-        if (!data) return;
-
-        const cfg = getSettings();
-        const staffList = getStaffList();
-        if (data.seller && !staffList.includes(data.seller)) {
-            staffList.push(data.seller);
-            cfg.staffList = staffList;
-            if (!cfg.staffRates) cfg.staffRates = {};
-            if (cfg.staffRates[data.seller] === undefined) cfg.staffRates[data.seller] = DEFAULT_COMMISSION_RATE;
-            localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-        }
+        const data = isSuccess = resJson && (resJson.ok === true || resJson.status === 'success' || resJson.result === 'success');
+                if (!isSuccess) {
+                    alert("⚠️ បញ្ជូនទៅ Google Sheet មានបញ្ហា៖ " + (resJson && (resJson.error || resJson.message) ? (resJson.error || resJson.message) : resText.slice(0, 150)));
+                }
 
         const db = getDB();
         const existingIndex = db.findIndex(x => x.id === data.id);
