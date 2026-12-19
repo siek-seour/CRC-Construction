@@ -3074,20 +3074,21 @@
             .replace(/`([^`]+)`/g, '<code>$1</code>');
     }
 
-   async function sendToGoogleSheet(invoiceData) {
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycbyPNrZjFr6F3soBH4NfFZHI6YKHLM5XX_7b63NygYmiWg_8j774p0neAVsBt3p_Dl1hRA/exec' };
-  const res = await fetch(GAS_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(invoiceData)
-  });
+  async function sendToGoogleSheet(invoiceData) {
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbyPNrZjFr6F3soBH4NfFZHI6YKHLM5XX_7b63NygYmiWg_8j774p0neAVsBt3p_Dl1hRA/exec';
+  try {
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(invoiceData)
+    });
 
-  return await res.json();
+    return await res.json();
+  } catch (err) {
+    console.error("Google Sheet Error:", err);
+    return { ok: false, description: "មិនអាចភ្ជាប់ទៅ Google Sheet បានទេ (សូមពិនិត្យអ៊ីនធឺណិត ឬ Web App URL)។" };
+  }
 }
-      catch (err) {
-            return { ok: false, description: "មិនអាចភ្ជាប់ទៅ Telegram API បានទេ (សូមពិនិត្យអ៊ីនធឺណិត ឬ Token)។" };
-        }
-    }
 
     function buildTelegramMessage(data) {
         const companyPhones = getCompanyPhonesText();
