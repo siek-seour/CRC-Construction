@@ -3074,25 +3074,17 @@
             .replace(/`([^`]+)`/g, '<code>$1</code>');
     }
 
-    async function sendToTelegramAPI(htmlMessage) {
-        const cfg = getSettings();
-        const token = (cfg.tgToken || '').trim();
-        const chatId = (cfg.tgChatId || '').trim();
-        if (!token || !chatId) {
-            return { ok: false, description: "មិនទាន់បានបញ្ចូល Telegram Bot Token ឬ Chat ID ក្នុងការកំណត់ទេ!" };
-        }
-        try {
-            const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: chatId,
-                    text: htmlMessage,
-                    parse_mode: 'HTML'
-                })
-            });
-            return await res.json();
-        } catch (err) {
+   async function sendToGoogleSheet(invoiceData) {
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbyPNrZjFr6F3soBH4NfFZHI6YKHLM5XX_7b63NygYmiWg_8j774p0neAVsBt3p_Dl1hRA/exec' };
+  const res = await fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(invoiceData)
+  });
+
+  return await res.json();
+}
+      catch (err) {
             return { ok: false, description: "មិនអាចភ្ជាប់ទៅ Telegram API បានទេ (សូមពិនិត្យអ៊ីនធឺណិត ឬ Token)។" };
         }
     }
