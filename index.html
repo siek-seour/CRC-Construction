@@ -3709,7 +3709,7 @@
             statusMsg += " (Google Sheet បរាជ័យ: " + (sheetErr.message || "Error") + ")";
         }
 
-        // 4. ផ្ញើទៅ Telegram (បើមាន Token & Chat ID)
+        // 4. ផ្ញើទៅ Telegram (បើមាន Token & Chat ID)//
         const cfg = getSettings();
         if (cfg && cfg.tgToken && cfg.tgChatId) {
             try {
@@ -3727,7 +3727,7 @@
             }
         } else {
             statusMsg += " (មិនទាន់ដាក់ Telegram Token លើទូរស័ព្ទនេះទេ)";
-        }
+        }//
 
         if (typeof showToast === 'function') {
             showToast("✅ រក្សាទុកជោគជ័យ" + statusMsg);
