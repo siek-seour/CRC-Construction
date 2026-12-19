@@ -3407,43 +3407,43 @@
     }
 
     function copyMonthlyCommissionTelegram() {
-        const plainText = buildMonthlyCommissionTelegramMessage().replace(/\*/g, '');
-        navigator.clipboard.writeText(plainText).then(() => {
-            showToast("📋 បានចម្លងរបាយការណ៍ Commission & Boost ប្រចាំខែ!");
-        });
+  const plaintext = buildMonthlyCommissionTelegramMessage().replace(/\*/g, '');
+  navigator.clipboard.writeText(plaintext).then(() => {
+    showToast("📋 បានចម្លងរបាយការណ៍ Commission & Boost ប្រចាំខែ!");
+  });
+}
+
+async function sendMonthlyCommissionTelegram() {
+  const selectedYear = document.getElementById('report-year-select')?.value || String(new Date().getFullYear());
+  const selectedMonth = document.getElementById('report-month-select')?.value || String(new Date().getMonth());
+  if (!confirm(`តើអ្នកពិតជាចង់ផ្ញើរបាយការណ៍ Commission & Boost ប្រចាំខែ ${selectedMonth}/${selectedYear} ទៅកាន់ Telegram មែនទេ?`)) {
+    return;
+  }
+
+  const btn = document.getElementById('btn-send-monthly-tg');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = "⏳ កំពុងធ្វើ...";
+  }
+
+  try {
+    const htmlMsg = toTgHTMLMessage(buildMonthlyCommissionTelegramMessage());
+    const result = await sendToTelegramAPI(htmlMsg);
+
+    if (result && result.ok) {
+      showToast("✅ បានផ្ញើរបាយការណ៍ទៅ Telegram ជោគជ័យ!");
+    } else {
+      alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ!\n" + (result?.description || "សូមពិនិត្យ Bot Token ឬការតភ្ជាប់"));
     }
-
-   async function sendMonthlyCommissionTelegram() {
-        const selectedYear = document.getElementById('report-year-select')?.value || String(new Date().getFullYear());
-        const selectedMonth = document.getElementById('report-month-select')?.value || String(new Date().getMonth() + 1).padStart(2, '0');
-        if (!confirm(`តើបងពិតជាចង់ផ្ញើរបាយការណ៍ Commission & Boost ប្រចាំខែ ${selectedMonth}/${selectedYear} ទៅកាន់ Telegram មែនទេ?`)) {
-            return;
-        }
-
-        const btn = document.getElementById('btn-send-monthly-tg');
-        btn.disabled = true;
-        btn.innerText = "⏳ កំពុងផ្ញើ...";
-
-        try {
-            const htmlMsg = toTgHTMLMessage(buildMonthlyCommissionTelegramMessage());
-            const result = await sendToTelegramAPI(htmlMsg);
-
-            if (result && result.ok) {
-                showToast("✅ បានផ្ញើរបាយការណ៍ទៅ Telegram ជោគជ័យ!");
-            } else {
-                alert("⚠️ ផ្ញើទៅ Telegram មិនបានសម្រេចទេ៖\n" + (result?.description || "សូមពិនិត្យ Bot Token និង Chat ID"));
-            }
-        } catch (err) {
-            alert("⚠️ មានបញ្ហាក្នុងការផ្ញើទៅ Telegram: " + (err.message || err));
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "✈️ ផ្ញើទៅ Telegram";
-        }
+  } catch (err) {
+    alert("⚠️ មានបញ្ហាក្នុងការផ្ញើ Telegram: " + (err.message || err));
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "🚀 ផ្ញើទៅ Telegram";
     }
-
-    /* ================= PAYSLIP GENERATION, PDF/PRINT & TELEGRAM ================= */
-    let currentPayslipMeta = { staffName: '', year: '', month: '' };
-
+  }
+}
     function getCurrentPayslipData() {
         const db = getDB();
         const { staffName, year, month } = currentPayslipMeta;
