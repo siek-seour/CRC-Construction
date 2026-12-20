@@ -3707,28 +3707,37 @@ async function sendMonthlyCommissionTelegram() {
             statusMsg += " (Google Sheet បរាជ័យ: " + (sheetErr.message || "Error") + ")";
         }
 
-        // 4. ផ្ញើទៅ Telegram (ទោះអត់មាន Token ក្នុងទូរស័ព្ទ ក៏វានៅតែដំណើរការបើមាន Backend/Default)
+      // 4. ផ្ញើទៅ Telegram
         try {
-            const cfg = (typeof getSettings === 'function') ? getSettings() : {};
             const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
             
-            // ករណីទី 1: ផ្ញើផ្ទាល់ពី Frontend (បើមាន Token & Chat ID ក្នុង Settings)
-            if (cfg && cfg.tgToken && cfg.tgChatId) {
-                const tgRes = await sendToTelegramAPI(htmlMsg);
-                if (tgRes && tgRes.ok) {
-                    statusMsg += " + Telegram ជោគជ័យ!";
-                } else {
-                    alert("⚠️ ផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgRes?.description || "សូមពិនិត្យ Token/Chat ID"));
-                    statusMsg += " (Telegram បរាជ័យ)";
-                }
+            // កន្លែងនេះ៖ សូមជំនួសដោយ Telegram Bot Token និង Chat ID របស់បង
+            const BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"; 
+            const CHAT_ID = "YOUR_CHAT_ID_HERE";
+
+            const tgUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            const tgRes = await fetch(tgUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: htmlMsg,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            const tgData = await tgRes.json();
+            if (tgRes.ok && tgData.ok) {
+                statusMsg += " + Telegram ជោគជ័យ!";
             } else {
-                // ករណីទី 2: បើអត់បានដាក់ Token លើទូរស័ព្ទ ឱ្យវាផ្ញើតាម sendToTelegramAPI ផ្ទាល់ ឬ Google Sheet Backend
-                const tgRes = await sendToTelegramAPI(htmlMsg);
-                if (tgRes && tgRes.ok) {
-                    statusMsg += " + Telegram ជោគជ័យ!";
-                } else {
-                    statusMsg += " (មិនទាន់ដាក់ Telegram Token លើទូរស័ព្ទនេះទេ)";
-                }
+                console.error("Telegram API Error:", tgData);
+                alert("⚠️ ផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgData.description || "សូមពិនិត្យ Token/Chat ID"));
+                statusMsg += " (Telegram បរាជ័យ)";
+            }
+        } catch (tgErr) {
+            console.error("Telegram Error:", tgErr);
+            statusMsg += " (Telegram បរាជ័យ)";
+        }
             }
         } catch (tgErr) {
             console.error("Telegram Error:", tgErr);
