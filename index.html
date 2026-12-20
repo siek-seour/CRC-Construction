@@ -3707,11 +3707,13 @@ async function sendMonthlyCommissionTelegram() {
             statusMsg += " (Google Sheet បរាជ័យ: " + (sheetErr.message || "Error") + ")";
         }
 
-        // 4. ផ្ញើទៅ Telegram (បើមាន Token & Chat ID)
-        const cfg = getSettings();
-        if (cfg && cfg.tgToken && cfg.tgChatId) {
-            try {
-                const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
+        // 4. ផ្ញើទៅ Telegram (ទោះអត់មាន Token ក្នុងទូរស័ព្ទ ក៏វានៅតែដំណើរការបើមាន Backend/Default)
+        try {
+            const cfg = (typeof getSettings === 'function') ? getSettings() : {};
+            const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
+            
+            // ករណីទី 1: ផ្ញើផ្ទាល់ពី Frontend (បើមាន Token & Chat ID ក្នុង Settings)
+            if (cfg && cfg.tgToken && cfg.tgChatId) {
                 const tgRes = await sendToTelegramAPI(htmlMsg);
                 if (tgRes && tgRes.ok) {
                     statusMsg += " + Telegram ជោគជ័យ!";
@@ -3719,12 +3721,18 @@ async function sendMonthlyCommissionTelegram() {
                     alert("⚠️ ផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgRes?.description || "សូមពិនិត្យ Token/Chat ID"));
                     statusMsg += " (Telegram បរាជ័យ)";
                 }
-            } catch (tgErr) {
-                console.error("Telegram Error:", tgErr);
-                statusMsg += " (Telegram បរាជ័យ)";
+            } else {
+                // ករណីទី 2: បើអត់បានដាក់ Token លើទូរស័ព្ទ ឱ្យវាផ្ញើតាម sendToTelegramAPI ផ្ទាល់ ឬ Google Sheet Backend
+                const tgRes = await sendToTelegramAPI(htmlMsg);
+                if (tgRes && tgRes.ok) {
+                    statusMsg += " + Telegram ជោគជ័យ!";
+                } else {
+                    statusMsg += " (មិនទាន់ដាក់ Telegram Token លើទូរស័ព្ទនេះទេ)";
+                }
             }
-        } else {
-            statusMsg += " (មិនទាន់ដាក់ Telegram Token លើទូរស័ព្ទនេះទេ)";
+        } catch (tgErr) {
+            console.error("Telegram Error:", tgErr);
+            statusMsg += " (Telegram បរាជ័យ)";
         }
 
         if (typeof showToast === 'function') {
