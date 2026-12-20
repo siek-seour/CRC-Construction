@@ -3874,7 +3874,7 @@ const saveInvoice = saveInv;
         const db = getDB();
         const idx = db.findIndex(x => x.id === id);
         if (idx > -1) {
-            const order = ['បានទូទាត់', 'កក់ប្រាក់', 'ជំពាក់'];
+            const order = ['បានទូទាត់', 'រង់ចាំការទូទាត់', 'ជំពាក់'];
             db[idx].payStatus = order[(order.indexOf(db[idx].payStatus) + 1) % order.length];
             saveDB(db); renderOrders(); renderCRM();
         }
