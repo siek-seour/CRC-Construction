@@ -3726,18 +3726,13 @@ async function sendMonthlyCommissionTelegram() {
                 })
             });
 
-            const tgData = await tgRes.json();
+           const tgData = await tgRes.json();
             if (tgRes.ok && tgData.ok) {
                 statusMsg += " + Telegram ជោគជ័យ!";
             } else {
                 console.error("Telegram API Error:", tgData);
                 alert("⚠️ ផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgData.description || "សូមពិនិត្យ Token/Chat ID"));
                 statusMsg += " (Telegram បរាជ័យ)";
-            }
-        } catch (tgErr) {
-            console.error("Telegram Error:", tgErr);
-            statusMsg += " (Telegram បរាជ័យ)";
-        }
             }
         } catch (tgErr) {
             console.error("Telegram Error:", tgErr);
