@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CRC Construction</title>
-   <link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png">
+   <!-- នៅក្នុង <head> -->
+<title>SSV-Service</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/jpeg" href="image_797bc5.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -2146,13 +2147,13 @@
     const MONTHLY_BOOST_SUBSIDY = 150;
     const DEFAULT_COMMISSION_RATE = 0.50;
 
-    const LOCAL_LOGO_FILE = "425(7).png";
-    const LOCAL_QR_FILE = "photo_2026-10-13_11-09-38.jpg";
-    const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png";
-    const GITHUB_QR_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg";
+   const LOCAL_LOGO_FILE = "image_797bc5.jpg";
+const LOCAL_QR_FILE = "image_797c98.jpg";
+const GITHUB_LOGO_URL = "image_797bc5.jpg";
+const GITHUB_QR_URL = "image_797c98.jpg";
 
-    const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#004e92" stroke="#d4af37" stroke-width="8"/><text x="100" y="95" font-family="Arial" font-size="44" font-weight="bold" fill="#d4af37" text-anchor="middle">CRC</text><text x="100" y="130" font-family="Arial" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">CONSTRUCTION</text></svg>`);
-    const DEFAULT_QR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="12" fill="#f8fafc" stroke="#0056b3" stroke-width="3"/><text x="90" y="96" font-family="Arial" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">KHQR</text></svg>`);
+const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#004e92" stroke="#d4af37" stroke-width="8"/><text x="100" y="95" font-family="Arial" font-size="44" font-weight="bold" fill="#d4af37" text-anchor="middle">SSV</text><text x="100" y="130" font-family="Arial" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">SERVICE</text></svg>`);
+const DEFAULT_QR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="12" fill="#f8fafc" stroke="#0056b3" stroke-width="3"/><text x="90" y="96" font-family="Arial" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">KHQR</text></svg>`);
 
     /* ================= PHONE FORMATTING HELPERS ================= */
     function getCompanyPhonesList() {
