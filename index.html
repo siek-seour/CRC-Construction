@@ -2540,9 +2540,12 @@
                     display: none;
                 }
             }
+                /* nothing is shown before login */
+            body.locked .main-content, body.locked .sidebar, body.locked #payslip-modal, #btnAuthClose { display: none !important; }
+            body.locked .login-overlay { background: linear-gradient(160deg, var(--sidebar-blue), var(--sidebar-dark)); }
         </style>
     </head>
-    <body>
+    <body class="locked">
         <div class="sidebar no-print">
             <div class="sidebar-brand">
                 <div class="logo-wrapper">
@@ -3147,27 +3150,6 @@
                     </div>
 
                     <div class="settings-card">
-                        <h3>✈️ ការតភ្ជាប់ Google Sheets & Telegram</h3>
-                        <div class="form-group" style="margin-bottom: 12px">
-                            <label>Google Apps Script Web App URL៖</label>
-                            <input
-                                type="text"
-                                id="cfg-script-url"
-                                value="https://script.google.com/macros/s/AKfycbyPNrZjFr6F3soBH4NfFZHI6YKHLM5XX_7b63NygYmiWg_8j774p0neAVsBt3p_Dl1hRA/exec"
-                            />
-                        </div>
-                        <div class="form-group" style="margin-bottom: 12px">
-                            <label>Telegram Bot Token៖</label>
-                            <input type="text" id="cfg-tg-token" placeholder="ឧ. 7123456789:AAH..." />
-                        </div>
-                        <div class="form-group" style="margin-bottom: 14px">
-                            <label>Telegram Chat ID / Group ID៖</label>
-                            <input type="text" id="cfg-tg-chatid" placeholder="ឧ. -1001234567890" />
-                        </div>
-                        <button class="btn btn-blue btn-sm" onclick="saveSettings()" data-icon="save">រក្សាទុកការកំណត់</button>
-                    </div>
-
-                    <div class="settings-card">
                         <h3>🖼️ រូបភាព Logo ក្រុមហ៊ុន</h3>
                         <div class="img-preview-box">
                             <img id="preview-logo" data-img="logo" onerror="handleImgError(this, 'logo')" alt="Logo Preview" />
@@ -3361,19 +3343,17 @@
         </div>
 
         <div id="loginModal" class="login-overlay no-print" style="display: none">
-            <form
-                class="login-box"
-                onsubmit="
-                    event.preventDefault();
-                    submitLogin();
-                "
-            >
-                <h3>ចូលគណនី CRC Construction</h3>
-                <input type="text" id="loginUsername" autocomplete="username" placeholder="ឈ្មោះអ្នកប្រើប្រាស់ (Username)" />
+            <form class="login-box" onsubmit="event.preventDefault(); submitAuth();">
+                <h3 id="authTitle">ចូលគណនី CRC Construction</h3>
+                <input type="text" id="regName" class="register-only" autocomplete="name" placeholder="ឈ្មោះពេញ (បង្ហាញក្នុងប្រព័ន្ធ)" />
+                <input type="text" id="loginUsername" autocomplete="username" autocapitalize="none" placeholder="ឈ្មោះអ្នកប្រើប្រាស់ (Username)" />
                 <input type="password" id="loginPassword" autocomplete="current-password" placeholder="ពាក្យសម្ងាត់ (Password)" />
-                <div id="loginError"></div>
+                <input type="password" id="regConfirm" class="register-only" autocomplete="new-password" placeholder="វាយពាក្យសម្ងាត់ម្តងទៀត" />
+                <input type="password" id="regCode" class="register-only" autocomplete="off" placeholder="លេខកូដអ្នកគ្រប់គ្រង" />
+                <div id="loginError" role="alert"></div>
                 <button type="submit" id="btnSubmitLogin" class="btn btn-blue">ចូលប្រើប្រាស់</button>
-                <button type="button" class="btn btn-gray" onclick="closeLoginModal()">បិទ</button>
+                <button type="button" id="btnAuthSwitch" class="btn btn-gold" onclick="setAuthMode(!registerMode)">បង្កើតគណនីថ្មី</button>
+                <button type="button" class="btn btn-gray" onclick="closeLoginModal()" id="btnAuthClose">បិទ</button>
             </form>
         </div>
 
@@ -3389,8 +3369,6 @@
             const MONTHLY_TON_QUOTA = 300;
             const MONTHLY_BOOST_SUBSIDY = 150;
             const DEFAULT_COMMISSION_RATE = 0.5;
-            const TG_DEFAULT_TOKEN = "8892989016:AAHEL68TCon6CNtqYOZKmn7joEcyfC7_hvY";
-            const TG_DEFAULT_CHAT_ID = "-1005724214908";
 
             const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/425(7).png";
             const GITHUB_QR_URL = "https://raw.githubusercontent.com/siek-seour/CRC-Construction/main/photo_2026-10-13_11-09-38.jpg";
@@ -3898,12 +3876,10 @@
             };
 
             function migrateOldConfig() {
-                if (!localStorage.getItem(CFG_KEY) && localStorage.getItem("crc_construction_cfg_v3")) {
-                    const oldCfg = JSON.parse(localStorage.getItem("crc_construction_cfg_v3") || "{}");
-                    oldCfg.scriptUrl = DEFAULT_SCRIPT_URL;
-                    if (oldCfg.phone2 === "081 498 798") oldCfg.phone2 = "081 498 797";
-                    localStorage.setItem(CFG_KEY, JSON.stringify(oldCfg));
-                }
+                const old = localStorage.getItem("crc_construction_cfg_v3");
+                if (!localStorage.getItem(CFG_KEY) && old) localStorage.setItem(CFG_KEY, old);
+                localStorage.removeItem("crc_construction_cfg_v3");
+                localStorage.setItem(CFG_KEY, JSON.stringify(getSettings())); // drops any saved token
             }
 
             function showToast(msg) {
@@ -4032,7 +4008,9 @@
 
             function getSettings() {
                 const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
-                if (!cfg.scriptUrl) cfg.scriptUrl = DEFAULT_SCRIPT_URL;
+                delete cfg.tgToken; // old settings: secrets now live only in Apps Script
+                delete cfg.tgChatId;
+                delete cfg.scriptUrl;
                 if (!cfg.staffRates || typeof cfg.staffRates !== "object") cfg.staffRates = {};
                 return cfg;
             }
@@ -4141,10 +4119,6 @@
 
             function loadSettings() {
                 const cfg = getSettings();
-                document.getElementById("cfg-script-url").value = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
-                if (cfg.tgToken) document.getElementById("cfg-tg-token").value = cfg.tgToken;
-                if (cfg.tgChatId) document.getElementById("cfg-tg-chatid").value = cfg.tgChatId;
-
                 getCompanyPhones().forEach((phone, i) => (document.getElementById("cfg-phone-" + (i + 1)).value = phone));
 
                 refreshPhoneDisplays();
@@ -4161,15 +4135,6 @@
                 localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
                 refreshPhoneDisplays();
                 showToast("✅ បានរក្សាទុកលេខទូរស័ព្ទទាំង ៥ ខ្សែ!");
-            }
-
-            function saveSettings() {
-                const cfg = getSettings();
-                cfg.scriptUrl = document.getElementById("cfg-script-url").value.trim() || DEFAULT_SCRIPT_URL;
-                cfg.tgToken = document.getElementById("cfg-tg-token").value.trim();
-                cfg.tgChatId = document.getElementById("cfg-tg-chatid").value.trim();
-                localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-                showToast("✅ បានរក្សាទុកការកំណត់តភ្ជាប់ជោគជ័យ!");
             }
 
             function getDB() {
@@ -4457,30 +4422,34 @@
                     .replace(/`([^`]+)`/g, "<code>$1</code>");
             }
 
+            /* every request to the server carries the login token */
+            async function api(payload) {
+                const user = currentUser();
+                const res = await fetch(DEFAULT_SCRIPT_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ ...payload, token: user ? user.token : "" }),
+                });
+                const result = await res.json();
+                if (result.code === "auth") {
+                    logout();
+                    throw new Error(result.error);
+                }
+                return result;
+            }
+
             async function sendToGoogleSheet(invoiceData) {
                 try {
-                    const res = await fetch(getSettings().scriptUrl, {
-                        method: "POST",
-                        headers: { "Content-Type": "text/plain;charset=utf-8" },
-                        body: JSON.stringify(invoiceData),
-                    });
-                    return await res.json();
+                    return await api(invoiceData);
                 } catch (err) {
                     console.error("Google Sheet Error:", err);
-                    return { ok: false, description: "មិនអាចភ្ជាប់ទៅ Google Sheet បានទេ (សូមពិនិត្យអ៊ីនធឺណិត ឬ Web App URL)។" };
+                    return { ok: false, description: err.message };
                 }
             }
 
             async function sendToTelegramAPI(htmlMsg) {
-                const cfg = getSettings();
-                const token = cfg.tgToken || TG_DEFAULT_TOKEN;
-                const chatId = cfg.tgChatId || TG_DEFAULT_CHAT_ID;
-                const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ chat_id: chatId, text: htmlMsg, parse_mode: "HTML" }),
-                });
-                return res.json();
+                const result = await api({ action: "sendTelegram", message: htmlMsg });
+                return { ...result, description: result.description || result.error };
             }
 
             function buildTelegramMessage(data) {
@@ -5120,7 +5089,9 @@
                     const sent = result && (result.ok || result.status === "success");
 
                     const localText = savedLocally ? "✅ រក្សាទុកក្នុងម៉ាស៊ីន" : "⚠️ រក្សាទុកក្នុងម៉ាស៊ីនមិនបាន";
-                    if (sent) showToast(localText + " + បានផ្ញើទៅ Google Sheet/Telegram");
+                    if (sent && result.telegram && !result.telegram.ok)
+                        alert(localText + " + Google Sheet\nប៉ុន្តែ Telegram មិនចេញ៖ " + (result.telegram.description || result.telegram.error || ""));
+                    else if (sent) showToast(localText + " + បានផ្ញើទៅ Google Sheet/Telegram");
                     else alert(localText + "\nប៉ុន្តែផ្ញើទៅ Google Sheet/Telegram មិនបាន៖ " + (result?.description || result?.message || ""));
                 } finally {
                     saveButtons.forEach((b) => {
@@ -5131,15 +5102,13 @@
             }
 
             async function syncFromGoogleSheets() {
-                const cfg = getSettings();
-                const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
                 const btn = document.getElementById("btn-sync-sheets");
                 btn.disabled = true;
                 btn.innerText = "⏳ កំពុងទាញ...";
                 try {
-                    const res = await fetch(scriptUrl, { method: "GET", redirect: "follow" });
-                    if (!res.ok) throw new Error("Network response was not ok");
-                    const remoteData = await res.json();
+                    const result = await api({ action: "list" });
+                    if (!result.ok) throw new Error(result.error);
+                    const remoteData = result.invoices;
                     if (Array.isArray(remoteData) && remoteData.length > 0) {
                         const db = getDB();
                         const map = new Map(db.map((item) => [item.id, item]));
@@ -5164,7 +5133,7 @@
                         showToast("ℹ️ មិនមានទិន្នន័យថ្មីពី Google Sheets ទេ!");
                     }
                 } catch (err) {
-                    alert("⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ (សូមពិនិត្យថា Web App ត្រូវបាន Deploy ជា Anyone ហើយ URL ត្រឹមត្រូវ)។");
+                    alert("⚠️ មិនអាចទាញទិន្នន័យពី Google Sheets បានទេ៖ " + err.message);
                 } finally {
                     btn.disabled = false;
                     btn.innerText = "ទាញពី Sheets";
@@ -5853,65 +5822,83 @@
 
             /* ================= LOGIN ================= */
 
+            let registerMode = false;
+
+            function setAuthMode(register) {
+                registerMode = register;
+                document.querySelectorAll(".register-only").forEach((el) => {
+                    el.style.display = register ? "" : "none";
+                    el.value = "";
+                });
+                document.getElementById("authTitle").innerText = register ? "បង្កើតគណនីថ្មី" : "ចូលគណនី CRC Construction";
+                document.getElementById("btnSubmitLogin").innerText = register ? "បង្កើតគណនី" : "ចូលប្រើប្រាស់";
+                document.getElementById("btnAuthSwitch").innerText = register ? "មានគណនីហើយ? ចូលប្រើ" : "បង្កើតគណនីថ្មី";
+                document.getElementById("loginPassword").autocomplete = register ? "new-password" : "current-password";
+                document.getElementById("loginError").innerText = "";
+            }
+
             function openLoginModal() {
-                const modal = document.getElementById("loginModal");
-                const errorBox = document.getElementById("loginError");
-                if (modal) modal.style.display = "flex";
-                if (errorBox) errorBox.innerText = "";
+                setAuthMode(false);
+                document.getElementById("loginPassword").value = "";
+                document.getElementById("loginModal").style.display = "flex";
             }
 
             function closeLoginModal() {
-                const modal = document.getElementById("loginModal");
-                if (modal) modal.style.display = "none";
+                document.getElementById("loginModal").style.display = "none";
             }
 
-            async function submitLogin() {
-                const username = document.getElementById("loginUsername")?.value.trim();
-                const password = document.getElementById("loginPassword")?.value.trim();
+            async function submitAuth() {
+                const value = (id) => document.getElementById(id).value.trim();
                 const errorBox = document.getElementById("loginError");
                 const btn = document.getElementById("btnSubmitLogin");
+                const register = registerMode;
+                const data = {
+                    action: register ? "register" : "login",
+                    username: value("loginUsername").toLowerCase(),
+                    password: value("loginPassword"),
+                };
 
-                if (!username || !password) {
-                    if (errorBox) errorBox.innerText = "សូមបំពេញឈ្មោះ និងពាក្យសម្ងាត់!";
-                    return;
+                let problem = "";
+                if (!data.username || !data.password) problem = "សូមបំពេញឈ្មោះ និងពាក្យសម្ងាត់!";
+                if (register) {
+                    data.name = value("regName");
+                    data.code = value("regCode");
+                    if (!data.name || !data.code) problem = "សូមបំពេញព័ត៌មានទាំងអស់!";
+                    else if (!/^[a-z0-9._-]{3,30}$/.test(data.username))
+                        problem = "Username ត្រូវមាន ៣-៣០ តួ (អក្សរអង់គ្លេស លេខ . _ -)";
+                    else if (data.password.length < 6) problem = "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួ";
+                    else if (data.password !== value("regConfirm")) problem = "ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ";
                 }
+                errorBox.innerText = problem;
+                if (problem) return;
 
-                if (btn) {
-                    btn.innerText = "កំពុងផ្ទៀងផ្ទាត់...";
-                    btn.disabled = true;
-                }
-
+                btn.disabled = true;
+                btn.innerText = "⏳ សូមរង់ចាំ...";
                 try {
                     const response = await fetch(DEFAULT_SCRIPT_URL, {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "text/plain;charset=utf-8",
-                        },
-                        redirect: "follow",
-                        body: JSON.stringify({
-                            action: "login",
-                            username: username,
-                            password: password,
-                        }),
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(data),
                     });
-
                     const result = await response.json();
-
-                    if (result.status === "success") {
+                    if (result.status === "success" && result.token) {
                         localStorage.setItem("crc_user", JSON.stringify(result));
                         updateUI();
                         closeLoginModal();
+                        showToast(register ? "✅ បានបង្កើតគណនីជោគជ័យ!" : "✅ បានចូលគណនី!");
                     } else {
-                        if (errorBox) errorBox.innerText = result.message || "ឈ្មោះ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!";
+                        errorBox.innerText =
+                            result.message ||
+                            (register
+                                ? "បង្កើតគណនីមិនបាន (សូមពិនិត្យថា បាន Update Apps Script ហើយ)"
+                                : "ឈ្មោះ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!");
                     }
                 } catch (err) {
-                    console.error("Login Error:", err);
-                    if (errorBox) errorBox.innerText = "មានបញ្ហាក្នុងការភ្ជាប់ទៅ Server!";
+                    console.error("Auth Error:", err);
+                    errorBox.innerText = "មានបញ្ហាក្នុងការភ្ជាប់ទៅ Server!";
                 } finally {
-                    if (btn) {
-                        btn.innerText = "ចូលប្រើប្រាស់";
-                        btn.disabled = false;
-                    }
+                    btn.disabled = false;
+                    btn.innerText = registerMode ? "បង្កើតគណនី" : "ចូលប្រើប្រាស់";
                 }
             }
 
@@ -5920,30 +5907,24 @@
                 updateUI();
             }
 
-            function updateUI() {
-                let user = null;
+            function currentUser() {
                 try {
-                    user = JSON.parse(localStorage.getItem("crc_user"));
+                    const user = JSON.parse(localStorage.getItem("crc_user"));
+                    return user && user.token ? user : null;
                 } catch (e) {
-                    user = null;
+                    return null;
                 }
+            }
 
-                const loginBtn = document.getElementById("loginBtn");
-                const userGreeting = document.getElementById("userGreeting");
-                const logoutBtn = document.getElementById("logoutBtn");
-
-                if (user && user.name) {
-                    if (loginBtn) loginBtn.style.display = "none";
-                    if (userGreeting) {
-                        userGreeting.style.display = "inline";
-                        userGreeting.innerText = "👤 " + user.name;
-                    }
-                    if (logoutBtn) logoutBtn.style.display = "inline";
-                } else {
-                    if (loginBtn) loginBtn.style.display = "inline";
-                    if (userGreeting) userGreeting.style.display = "none";
-                    if (logoutBtn) logoutBtn.style.display = "none";
-                }
+            function updateUI() {
+                const user = currentUser();
+                document.body.classList.toggle("locked", !user);
+                document.getElementById("loginBtn").style.display = user ? "none" : "";
+                document.getElementById("userGreeting").style.display = user ? "" : "none";
+                document.getElementById("logoutBtn").style.display = user ? "" : "none";
+                document.getElementById("userGreeting").innerText = user ? "👤 " + user.name : "";
+                if (user) closeLoginModal();
+                else openLoginModal();
             }
 
             // ពិនិត្យស្ថានភាព Login ពេលបើកវេបសាយ
