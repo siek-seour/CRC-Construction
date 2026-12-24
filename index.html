@@ -1733,7 +1733,7 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
                     </div>
                     <div class="inv-meta-row">
                         <strong>កាលបរិច្ឆេទ៖</strong>
-                        <input type="date" id="inv-date">
+                        <input type="date" id="inv-date" onchange="onInvDateChange()">
                     </div>
                     <div class="inv-meta-row">
                         <strong>រោងចក្រ/ប្រភព៖</strong>
@@ -2738,7 +2738,7 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
 
     window.onload = function() {
         document.querySelectorAll('img[data-img]').forEach(img => img.src = img.dataset.img === 'logo' ? LOCAL_LOGO_FILE : LOCAL_QR_FILE);
-        document.getElementById('inv-date').valueAsDate = new Date();
+        document.getElementById('inv-date').value = localToday();
         initProvinceSelectors();
         initReportMonthSelector();
         migrateOldConfig();
@@ -3043,9 +3043,21 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
         sel.innerHTML = sortedYears.map(y => `<option value="${y}" ${y === prev ? 'selected' : ''}>ឆ្នាំ ${y}</option>`).join('');
     }
 
+    function localToday() {
+        const d = new Date();
+        return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    function onInvDateChange() {
+        const current = document.getElementById('inv-no').innerText;
+        if (getDB().some(o => o.id === current)) return; // a saved invoice keeps its number
+        generateInvNo();
+        updatePurchaseCountBadge();
+    }
+
     function generateInvNo() {
         const db = getDB();
-        const year = String(new Date().getFullYear());
+        const year = (document.getElementById('inv-date').value || localToday()).slice(0, 4);
         let maxNum = 0;
         db.forEach(item => {
             const parts = (item.id || '').split('-');
@@ -3134,14 +3146,16 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
                 <select class="item-unit" onchange="calc()">
                     <option value="តោន" ${unit==='តោន'?'selected':''}>តោន</option>
                     <option value="បាវ" ${unit==='បាវ'?'selected':''}>បាវ</option>
+                    <option value="គីឡូ" ${unit==='គីឡូ'?'selected':''}>គីឡូ</option>
                     <option value="ដើម" ${unit==='ដើម'?'selected':''}>ដើម</option>
+                    <option value="ជើង" ${unit==='ជើង'?'selected':''}>ជើង</option>
                     <option value="សន្លឹក" ${unit==='សន្លឹក'?'selected':''}>សន្លឹក</option>
                     <option value="ដុំ" ${unit==='ដុំ'?'selected':''}>ដុំ</option>
                     <option value="ម៉ែត្រ" ${unit==='ម៉ែត្រ'?'selected':''}>ម៉ែត្រ</option>
                 </select>
             </td>
-            <td><input type="number" class="item-qty text-right" value="${qty}" min="0" step="any" oninput="calc()"></td>
-            <td><input type="number" class="item-price text-right" value="${price}" min="0" step="any" oninput="calc()"></td>
+            <td><input type="text" inputmode="decimal" class="item-qty text-right" value="${qty}" onfocus="this.select()" oninput="cleanDecimal(this); calc()"></td>
+            <td><input type="text" inputmode="decimal" class="item-price text-right" value="${fmtPrice(price)}" onfocus="this.select()" onchange="this.value = fmtPrice(this.value)" oninput="cleanDecimal(this); calc()"></td>
             <td class="text-right"><span class="item-sum">$${(qty * price).toFixed(2)}</span></td>
             <td class="text-center no-print"><button class="btn btn-red btn-sm" onclick="removeRow(this)" data-icon="close" aria-label="លុបជួរ"></button></td>
         `;
@@ -3161,7 +3175,7 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
         for (let i = db.length - 1; i >= 0; i--) {
             const found = (db[i].items || []).find(it => it.desc.toLowerCase() === desc.toLowerCase());
             if (found && found.price > 0) {
-                priceInput.value = found.price;
+                priceInput.value = fmtPrice(found.price);
                 tr.querySelector('.item-unit').value = found.unit;
                 calc();
                 break;
@@ -3199,7 +3213,15 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
         calc();
     }
 
+    function fmtPrice(n) { return (Number(n) || 0).toFixed(4).replace(/0{1,2}$/, ''); }
+
     function fmtTons(n) { return String(Math.round((Number(n) || 0) * 100) / 100); }
+
+    function cleanDecimal(input) {
+        const parts = input.value.replace(/[,\u060C\uFF0C]/g, '.').replace(/[^0-9.]/g, '').split('.');
+        const value = parts.length > 1 ? parts[0] + '.' + parts.slice(1).join('') : parts[0];
+        if (value !== input.value) input.value = value;
+    }
 
     function calc() {
         let subTotal = 0, totalTons = 0;
@@ -3215,6 +3237,7 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
             const isSteel = desc.includes('ដែក') || desc.includes('ស័ង្កសី');
             if (unit === 'តោន' && !isSteel) totalTons += q;
             else if (unit === 'បាវ' && isCementKeyword) totalTons += (q * 0.05);
+            else if (unit === 'គីឡូ' && isCementKeyword && !isSteel) totalTons += (q / 1000);
         });
 
         const isUpfront = document.getElementById('upfront-discount-chk')?.checked || false;
@@ -3297,7 +3320,7 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
         if (data.phone) msg += `📞 *ទូរស័ព្ទអតិថិជន៖* ${data.phone}\n`;
         if (data.address) msg += `📍 *ទីតាំង៖* ${data.address}\n`;
         msg += `💳 *ស្ថានភាព៖* ${data.payStatus}\n━━━━━━━━━━━━━━━━━━━━\n📦 *មុខទំនិញ៖*\n`;
-        data.items.forEach((item, idx) => msg += `${idx + 1}. ${item.desc}\n   └ ${item.qty} ${item.unit} × $${item.price.toFixed(2)} = *$${item.total.toFixed(2)}*\n`);
+        data.items.forEach((item, idx) => msg += `${idx + 1}. ${item.desc}\n   └ ${item.qty} ${item.unit} × $${fmtPrice(item.price)} = *$${item.total.toFixed(2)}*\n`);
         msg += `━━━━━━━━━━━━━━━━━━━━\n`;
         if (data.discount > 0) {
             msg += data.isUpfront
@@ -3354,7 +3377,7 @@ body { -webkit-tap-highlight-color: transparent; line-height: 1.5; }
                         <td><strong>${desc || '-'}</strong></td>
                         <td style="text-align:center;">${unit}</td>
                         <td style="text-align:right;">${qty}</td>
-                        <td style="text-align:right;">$${price.toFixed(2)}</td>
+                        <td style="text-align:right;">$${fmtPrice(price)}</td>
                         <td style="text-align:right;"><strong>$${(qty * price).toFixed(2)}</strong></td>
                     </tr>
                 `;
@@ -3987,7 +4010,7 @@ const saveInvoice = saveInv;
         document.getElementById('discount').value = '0';
         document.getElementById('deposit-amount').value = '0';
         document.getElementById('pay-status').value = 'បានទូទាត់';
-        document.getElementById('inv-date').valueAsDate = new Date();
+        document.getElementById('inv-date').value = localToday();
         document.getElementById('items-body').innerHTML = '';
         addRow();
         generateInvNo();
@@ -4089,8 +4112,8 @@ const saveInvoice = saveInv;
 
     function duplicateOrder(id) {
         editOrder(id);
+        document.getElementById('inv-date').value = localToday();
         generateInvNo();
-        document.getElementById('inv-date').valueAsDate = new Date();
         document.getElementById('deposit-amount').value = 0;
         updatePurchaseCountBadge();
         calc();
@@ -4112,6 +4135,7 @@ const saveInvoice = saveInv;
             const qty = Number(i.qty) || 0;
             if (i.unit === 'តោន' && !isSteel) tons += qty;
             else if (i.unit === 'បាវ' && !isSteel) tons += qty * 0.05;
+            else if (i.unit === 'គីឡូ' && !isSteel && desc.includes('ស៊ីម៉ង់ត៍')) tons += qty / 1000;
         });
         return tons;
     }
@@ -4199,7 +4223,7 @@ const saveInvoice = saveInv;
                 (o.items || []).forEach(i => {
                     const descLower = (i.desc || '').toLowerCase();
                     const qty = Number(i.qty) || 0;
-                    let qtyInTons = i.unit === 'តោន' ? qty : (i.unit === 'បាវ' ? qty * 0.05 : 0);
+                    let qtyInTons = i.unit === 'តោន' ? qty : (i.unit === 'បាវ' ? qty * 0.05 : (i.unit === 'គីឡូ' ? qty / 1000 : 0));
                     if (descLower.includes('ជីបម៉ុង') || descLower.includes('អូដ្ឋ') || descLower.includes('vចម្រុះ')) brands.chipmong += qtyInTons;
                     else if (descLower.includes('ថៃប៊ុនរ៉ុង') || descLower.includes('តោ')) brands.tbr += qtyInTons;
                     else if (descLower.includes('ខនស៍')) brands.conch += qtyInTons;
