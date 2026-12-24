@@ -3899,7 +3899,9 @@ async function sendMonthlyCommissionTelegram() {
 
     let statusMsg = "";
 
-    try {
+   try {
+        let statusMsg = "";
+
         // 2. រក្សាទុកក្នុងម៉ាស៊ីន (LocalStorage) — ដាក់ try/catch ការពារករណីទូរស័ព្ទពេញ Memory ឬ Block LocalStorage
         try {
             const db = getDB();
@@ -3916,7 +3918,7 @@ async function sendMonthlyCommissionTelegram() {
             console.warn("LocalStorage warning:", localErr);
         }
 
-        // 3. បញ្ជូនទៅ Google Sheet (ដាក់ try/catch ដាច់ដោយឡែក ដើម្បីកុំឱ្យបរាជ័យ Sheet ធ្វើឱ្យអត់ផ្ញើ Telegram)
+        // 3. បញ្ជូនទៅ Google Sheet
         try {
             const sheetRes = await sendToGoogleSheet(data);
             statusMsg += (sheetRes && sheetRes.ok) ? " + Google Sheet ជោគជ័យ!" : " (Google Sheet បរាជ័យ)";
@@ -3925,8 +3927,10 @@ async function sendMonthlyCommissionTelegram() {
             statusMsg += " (Google Sheet បរាជ័យ: " + (sheetErr.message || "Error") + ")";
         }
 
-     let tgStatusMsg = "";
+        // 4. បញ្ជូនទៅ Telegram តាមរយៈ Google Apps Script (បើមាន scriptUrl)
         try {
+            const cfg = getSettings();
+            const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
             if (scriptUrl) {
                 data.telegramMessage = toTgHTMLMessage(buildTelegramMessage(data));
 
@@ -3936,17 +3940,17 @@ async function sendMonthlyCommissionTelegram() {
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(data)
                 });
-                tgStatusMsg = " + បញ្ជូនទៅ Google Sheet & Telegram!";
+                statusMsg += " + Telegram!";
             }
-            showToast("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
-        } catch (err) {
-            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
+        } catch (tgErr) {
+            console.error("Telegram Error:", tgErr);
+            statusMsg += " (Telegram បរាជ័យ)";
         }
 
         if (typeof showToast === 'function') {
-            showToast("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
+            showToast("✅ រក្សាទុកជោគជ័យ" + statusMsg);
         } else {
-            alert("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
+            alert("✅ រក្សាទុកជោគជ័យ" + statusMsg);
         }
     } catch (err) {
         alert("⚠️ កើតបញ្ហាក្នុងការរក្សាទុក៖ " + (err.message || err));
@@ -3993,7 +3997,6 @@ async function syncFromGoogleSheets() {
         btn.innerText = "ទាញពី Sheets";
     }
 }
-
     function resetForm() {
         closeProductDropdown();
         document.getElementById('cust-name').value = '';
