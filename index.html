@@ -3942,7 +3942,13 @@ async function sendMonthlyCommissionTelegram() {
         } catch (err) {
             showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
         } finally {
-            btn.disabled = false; btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
+          } catch (err) {
+    showToast("✅ រក្សាទុកមានបញ្ហា៖ " + err.message);
+} finally {
+    const btn = document.getElementById('saveBtn'); // ប្តូរ 'saveBtn' ទៅតាម ID ជាក់ស្តែងនៅក្នុង HTML របស់បង
+    btn.disabled = false;
+    btn.innerText = "💾 រក្សាទុក & ផ្ដើម";
+}
         }
 
         if (typeof showToast === 'function') {
