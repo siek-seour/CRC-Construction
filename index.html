@@ -3925,22 +3925,24 @@ async function sendMonthlyCommissionTelegram() {
             statusMsg += " (Google Sheet បរាជ័យ: " + (sheetErr.message || "Error") + ")";
         }
 
-      // 4. ផ្ញើទៅ Telegram
+      let tgStatusMsg = "";
         try {
-            const htmlMsg = toTgHTMLMessage(buildTelegramMessage(data));
-            
-            const tgData = await sendToTelegramAPI(htmlMsg);
+            if (scriptUrl) {
+                data.telegramMessage = toTgHTMLMessage(buildTelegramMessage(data));
 
-            if (tgData.ok) {
-                statusMsg += " + Telegram ជោគជ័យ!";
-            } else {
-                console.error("Telegram API Error:", tgData);
-                alert("⚠️ ផ្ញើទៅ Telegram មិនចេញទេ៖\n" + (tgData.description || "សូមពិនិត្យ Token/Chat ID"));
-                statusMsg += " (Telegram បរាជ័យ)";
+                await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(data)
+                });
+                tgStatusMsg = " + បញ្ជូនទៅ Google Sheet & Telegram!";
             }
-        } catch (tgErr) {
-            console.error("Telegram Error:", tgErr);
-            statusMsg += " (Telegram បរាជ័យ)";
+            showToast("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
+        } catch (err) {
+            showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
+        } finally {
+            btn.disabled = false; btn.innerText = "💾 រក្សាទុក & ផ្ញើ";
         }
 
         if (typeof showToast === 'function') {
