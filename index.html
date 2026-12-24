@@ -3925,7 +3925,7 @@ async function sendMonthlyCommissionTelegram() {
             statusMsg += " (Google Sheet បរាជ័យ: " + (sheetErr.message || "Error") + ")";
         }
 
-      let tgStatusMsg = "";
+     let tgStatusMsg = "";
         try {
             if (scriptUrl) {
                 data.telegramMessage = toTgHTMLMessage(buildTelegramMessage(data));
@@ -3941,20 +3941,12 @@ async function sendMonthlyCommissionTelegram() {
             showToast("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
         } catch (err) {
             showToast("✅ រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ!");
-        } finally {
-          } catch (err) {
-    showToast("✅ រក្សាទុកមានបញ្ហា៖ " + err.message);
-} finally {
-    const btn = document.getElementById('saveBtn'); // ប្តូរ 'saveBtn' ទៅតាម ID ជាក់ស្តែងនៅក្នុង HTML របស់បង
-    btn.disabled = false;
-    btn.innerText = "💾 រក្សាទុក & ផ្ដើម";
-}
         }
 
         if (typeof showToast === 'function') {
-            showToast("✅ រក្សាទុកជោគជ័យ" + statusMsg);
+            showToast("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
         } else {
-            alert("✅ រក្សាទុកជោគជ័យ" + statusMsg);
+            alert("✅ រក្សាទុកជោគជ័យ" + tgStatusMsg);
         }
     } catch (err) {
         alert("⚠️ កើតបញ្ហាក្នុងការរក្សាទុក៖ " + (err.message || err));
@@ -3965,7 +3957,7 @@ async function sendMonthlyCommissionTelegram() {
 }
 const saveInvoice = saveInv;
 
-    async function syncFromGoogleSheets() {
+async function syncFromGoogleSheets() {
     const cfg = getSettings();
     const scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
     const btn = document.getElementById('btn-sync-sheets');
@@ -3975,7 +3967,6 @@ const saveInvoice = saveInv;
         const res = await fetch(scriptUrl, { method: 'GET', redirect: 'follow' });
         if (!res.ok) throw new Error('Network response was not ok');
         const remoteData = await res.json();
-
         if (Array.isArray(remoteData) && remoteData.length > 0) {
             const db = getDB();
             const map = new Map(db.map(item => [item.id, item]));
