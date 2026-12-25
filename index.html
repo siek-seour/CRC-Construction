@@ -2572,6 +2572,12 @@
             .form-error, #forgotError { color: var(--danger-red); font-size: 13px; }
             .hint { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
             .link-btn { background: none; border: 0; padding: 6px; font: inherit; font-size: 13px; font-weight: 700; color: var(--primary-blue); cursor: pointer; }
+
+            .btn-account { white-space: nowrap; }
+            @media (max-width: 480px) {
+                #bioBtn, #logoutBtn { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px; }
+                #userGreeting { display: none !important; }
+            }
         </style>
     </head>
     <body class="locked">
@@ -2623,6 +2629,7 @@
                 <div class="account">
                     <button type="button" id="loginBtn" class="btn-account" onclick="openLoginModal()">🔐 ចូលគណនី</button>
                     <span id="userGreeting" style="display: none"></span>
+                    <button type="button" id="bioBtn" class="btn-account" onclick="toggleBio()" style="display: none"></button>
                     <button type="button" id="logoutBtn" class="btn-account" onclick="logout()" style="display: none">ចាកចេញ</button>
                 </div>
             </header>
@@ -3393,6 +3400,7 @@
                 <div class="pw"><input type="password" id="loginPassword" autocomplete="current-password" placeholder="ពាក្យសម្ងាត់ (Password)" /><button type="button" class="eye" onclick="togglePassword(this)" aria-label="បង្ហាញពាក្យសម្ងាត់"></button></div>
                 <div id="loginError" role="alert"></div>
                 <button type="submit" id="btnSubmitLogin" class="btn btn-blue">ចូលប្រើប្រាស់</button>
+                <button type="button" class="btn btn-gray" id="btnBioLogin" onclick="bioLogin()" style="display: none"></button>
                 <button type="button" class="link-btn" onclick="showForgot(true)">ភ្លេចពាក្យសម្ងាត់?</button>
                 <button type="button" class="btn btn-gold" id="btnShowRegister" onclick="showRegister(true)">បង្កើតគណនីថ្មី</button>
                 <button type="button" class="btn btn-gray" onclick="closeLoginModal()" id="btnAuthClose">បិទ</button>
@@ -4508,6 +4516,7 @@
                     throw new Error("Apps Script មិនបានបញ្ជូន JSON ត្រឡប់មកវិញ។ សូមពិនិត្យ Deployment និង Execute as: Me / Who has access: Anyone។");
                 }
                 if (result.code === "auth") {
+                    if (getBio()?.user.token === user?.token) setBio(null); // Session ផុតកំណត់
                     logout();
                     throw new Error(result.error);
                 }
@@ -6185,10 +6194,109 @@
                 document.getElementById("userGreeting").innerText = user ? "👤 " + user.name : "";
                 if (user) closeLoginModal();
                 else openLoginModal();
+                updateBioButtons(user);
             }
 
             // ពិនិត្យស្ថានភាព Login ពេលបើកវេបសាយ
-            window.addEventListener("DOMContentLoaded", updateUI);
+            /* ================= FINGERPRINT (WebAuthn) ================= */
+            const bytes = (n) => crypto.getRandomValues(new Uint8Array(n));
+
+            function getBio() {
+                try {
+                    const bio = JSON.parse(localStorage.getItem("crc_bio"));
+                    return bio && bio.id && bio.user ? bio : null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function setBio(bio) {
+                if (bio) localStorage.setItem("crc_bio", JSON.stringify(bio));
+                else localStorage.removeItem("crc_bio");
+            }
+
+            function bioSupported() {
+                return !!(window.PublicKeyCredential && navigator.credentials);
+            }
+
+            function updateBioButtons(user) {
+                const bio = getBio();
+                // រក្សា Session ចុងក្រោយសម្រាប់ចូលដោយក្រយៅដៃ
+                if (user && bio && bio.user.username === user.username) setBio({ ...bio, user });
+                const toggle = document.getElementById("bioBtn");
+                toggle.style.display = user && bioSupported() ? "" : "none";
+                const on = !!(user && bio && bio.user.username === user.username);
+                toggle.innerText = on ? "👆 ✓" : "👆";
+                toggle.setAttribute("aria-label", "ចូលដោយក្រយៅដៃ");
+                toggle.title = "ចូលដោយក្រយៅដៃ";
+                const login = document.getElementById("btnBioLogin");
+                login.style.display = bio && bioSupported() ? "" : "none";
+                login.innerText = bio ? `👆 ចូលដោយក្រយៅដៃ (${bio.user.name})` : "";
+            }
+
+            async function toggleBio() {
+                const user = currentUser();
+                if (!user) return;
+                if (getBio()?.user.username === user.username) {
+                    if (confirm("បិទការចូលដោយក្រយៅដៃលើឧបករណ៍នេះ?")) setBio(null);
+                    return updateBioButtons(user);
+                }
+                try {
+                    const credential = await navigator.credentials.create({
+                        publicKey: {
+                            challenge: bytes(32),
+                            rp: { name: "CRC Construction" },
+                            user: { id: bytes(16), name: user.username, displayName: user.name },
+                            pubKeyCredParams: [
+                                { type: "public-key", alg: -7 },
+                                { type: "public-key", alg: -257 },
+                            ],
+                            authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+                            timeout: 60000,
+                        },
+                    });
+                    setBio({ id: btoa(String.fromCharCode(...new Uint8Array(credential.rawId))), user });
+                    sessionStorage.setItem("crc_unlocked", "1");
+                    updateBioButtons(user);
+                    showToast("✅ បានបើកការចូលដោយក្រយៅដៃ");
+                } catch (err) {
+                    console.error("Bio Setup Error:", err);
+                    alert("⚠️ មិនអាចបើកក្រយៅដៃបានទេ។ សូមពិនិត្យថាទូរស័ព្ទបានកំណត់ក្រយៅដៃ ឬលេខកូដអេក្រង់រួចហើយ។");
+                }
+            }
+
+            async function bioLogin() {
+                const bio = getBio();
+                if (!bio) return;
+                try {
+                    await navigator.credentials.get({
+                        publicKey: {
+                            challenge: bytes(32),
+                            allowCredentials: [{ type: "public-key", id: Uint8Array.from(atob(bio.id), (c) => c.charCodeAt(0)) }],
+                            userVerification: "required",
+                            timeout: 60000,
+                        },
+                    });
+                } catch (err) {
+                    console.error("Bio Login Error:", err);
+                    document.getElementById("loginError").innerText = "ស្គែនមិនបានសម្រេច សូមសាកម្តងទៀត ឬប្រើពាក្យសម្ងាត់";
+                    return;
+                }
+                sessionStorage.setItem("crc_unlocked", "1");
+                localStorage.setItem("crc_user", JSON.stringify(bio.user));
+                updateUI();
+                try {
+                    await api({ action: "list" }); // ពិនិត្យថា Session នៅប្រើបាន
+                } catch (err) {
+                    console.error("Session Check:", err);
+                }
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                // បើបានបើកក្រយៅដៃ ត្រូវស្គែនម្តងទៀតពេលបើក App ថ្មី
+                if (getBio() && bioSupported() && !sessionStorage.getItem("crc_unlocked")) localStorage.removeItem("crc_user");
+                updateUI();
+            });
         </script>
         <!-- logo + KHQR images (long data, no need to edit) -->
     <script>
