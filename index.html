@@ -2543,6 +2543,35 @@
                 /* nothing is shown before login */
             body.locked .main-content, body.locked .sidebar, body.locked #payslip-modal, #btnAuthClose { display: none !important; }
             body.locked .login-overlay { background: linear-gradient(160deg, var(--sidebar-blue), var(--sidebar-dark)); }
+
+            /* password eye */
+            .pw { position: relative; }
+            .pw input { width: 100%; padding-right: 48px !important; }
+            .eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: none; cursor: pointer; color: var(--text-muted); }
+            .eye::before { content: ""; display: block; width: 22px; height: 22px; margin: auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M2%2012s3.5-7%2010-7%2010%207%2010%207-3.5%207-10%207S2%2012%202%2012z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27M3%203l18%2018%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M2%2012s3.5-7%2010-7%2010%207%2010%207-3.5%207-10%207S2%2012%202%2012z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27M3%203l18%2018%27/%3E%3C/svg%3E") center / contain no-repeat; }
+            .eye.on { color: var(--primary-blue); }
+            .eye.on::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M2%2012s3.5-7%2010-7%2010%207%2010%207-3.5%207-10%207S2%2012%202%2012z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M2%2012s3.5-7%2010-7%2010%207%2010%207-3.5%207-10%207S2%2012%202%2012z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3C/svg%3E"); }
+            .login-overlay { overflow-y: auto; }
+            .login-box { margin: auto; }
+
+            /* admin only */
+            body:not(.is-admin) .sidebar li[onclick*="tab-settings"],
+            body:not(.is-admin) #tab-settings,
+            body:not(.is-admin) #orders-tbody [data-icon="trash"] { display: none !important; }
+            .admin-card { grid-column: 1 / -1; }
+            .user-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+            .user-form input, .user-form select { padding: 9px 10px; border: 1px solid var(--border-gray); font: inherit; min-width: 0; }
+            .user-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+            .staff-tag .user-actions button { font-size: 12px; font-weight: 700; }
+            .staff-tag .user-actions .btn-gold { color: #78350f; }
+            .staff-tag .user-actions .btn-gray { color: #1e293b; }
+            .staff-tag .user-actions .btn-red { color: #b91c1c; }
+            #user-list .staff-tag { flex-wrap: wrap; }
+
+            #forgotStep2 { display: flex; flex-direction: column; gap: 10px; }
+            .form-error, #forgotError { color: var(--danger-red); font-size: 13px; }
+            .hint { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+            .link-btn { background: none; border: 0; padding: 6px; font: inherit; font-size: 13px; font-weight: 700; color: var(--primary-blue); cursor: pointer; }
         </style>
     </head>
     <body class="locked">
@@ -3089,6 +3118,21 @@
             <div id="tab-settings" class="card-container hidden">
                 <h2 style="margin-top: 0; color: var(--primary-blue)">⚙️ កំណត់បញ្ជីបុគ្គលិក អត្រា Commission លេខទូរស័ព្ទ និងការតភ្ជាប់</h2>
                 <div class="settings-grid">
+                    <div class="settings-card admin-card">
+                        <h3>🛡️ Admin៖ គ្រប់គ្រងគណនី</h3>
+                        <div class="user-form">
+                            <input type="text" id="new-user-name" placeholder="ឈ្មោះពេញ" autocomplete="off" />
+                            <input type="text" id="new-user-username" placeholder="Username ឧ. sale1" autocomplete="off" autocapitalize="none" />
+                            <input type="text" id="new-user-password" placeholder="ពាក្យសម្ងាត់ (៦ តួឡើង)" autocomplete="off" />
+                            <input type="email" id="new-user-email" placeholder="Email (សម្រាប់ភ្លេចពាក្យសម្ងាត់)" autocomplete="off" />
+                            <select id="new-user-role">
+                                <option value="staff">Staff (បុគ្គលិក)</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                            <button type="button" class="btn btn-blue btn-sm" onclick="addUser()" data-icon="plus">បង្កើតគណនី</button>
+                        </div>
+                        <div class="staff-tag-list" id="user-list"></div>
+                    </div>
                     <div class="settings-card">
                         <h3>👥 បញ្ជីបុគ្គលិកលក់ & Commission ($/តោន)</h3>
                         <div style="display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap">
@@ -3343,17 +3387,41 @@
         </div>
 
         <div id="loginModal" class="login-overlay no-print" style="display: none">
-            <form class="login-box" onsubmit="event.preventDefault(); submitAuth();">
+            <form class="login-box" onsubmit="event.preventDefault(); submitLogin();">
                 <h3 id="authTitle">ចូលគណនី CRC Construction</h3>
-                <input type="text" id="regName" class="register-only" autocomplete="name" placeholder="ឈ្មោះពេញ (បង្ហាញក្នុងប្រព័ន្ធ)" />
                 <input type="text" id="loginUsername" autocomplete="username" autocapitalize="none" placeholder="ឈ្មោះអ្នកប្រើប្រាស់ (Username)" />
-                <input type="password" id="loginPassword" autocomplete="current-password" placeholder="ពាក្យសម្ងាត់ (Password)" />
-                <input type="password" id="regConfirm" class="register-only" autocomplete="new-password" placeholder="វាយពាក្យសម្ងាត់ម្តងទៀត" />
-                <input type="password" id="regCode" class="register-only" autocomplete="off" placeholder="លេខកូដអ្នកគ្រប់គ្រង" />
+                <div class="pw"><input type="password" id="loginPassword" autocomplete="current-password" placeholder="ពាក្យសម្ងាត់ (Password)" /><button type="button" class="eye" onclick="togglePassword(this)" aria-label="បង្ហាញពាក្យសម្ងាត់"></button></div>
                 <div id="loginError" role="alert"></div>
                 <button type="submit" id="btnSubmitLogin" class="btn btn-blue">ចូលប្រើប្រាស់</button>
-                <button type="button" id="btnAuthSwitch" class="btn btn-gold" onclick="setAuthMode(!registerMode)">បង្កើតគណនីថ្មី</button>
+                <button type="button" class="link-btn" onclick="showForgot(true)">ភ្លេចពាក្យសម្ងាត់?</button>
+                <button type="button" class="btn btn-gold" id="btnShowRegister" onclick="showRegister(true)">បង្កើតគណនីថ្មី</button>
                 <button type="button" class="btn btn-gray" onclick="closeLoginModal()" id="btnAuthClose">បិទ</button>
+            </form>
+            <form class="login-box" id="registerForm" style="display: none" onsubmit="event.preventDefault(); submitRegister();">
+                <h3>បង្កើតគណនីថ្មី</h3>
+                <small class="hint">បំពេញព័ត៌មានខាងក្រោម រួចរង់ចាំ Admin អនុម័ត ទើបចូលប្រើបាន។</small>
+                <input type="text" id="regName" autocomplete="name" placeholder="ឈ្មោះពេញ ឧ. សុខ ដារា" />
+                <input type="text" id="regUsername" autocomplete="username" autocapitalize="none" placeholder="Username ឧ. dara (អក្សរអង់គ្លេស គ្មានដកឃ្លា)" />
+                <input type="email" id="regEmail" autocomplete="email" placeholder="Email ឧ. dara@gmail.com" />
+                <div class="pw"><input type="password" id="regPassword" autocomplete="new-password" placeholder="ពាក្យសម្ងាត់ (៦ តួឡើង)" /><button type="button" class="eye" onclick="togglePassword(this)" aria-label="បង្ហាញពាក្យសម្ងាត់"></button></div>
+                <div class="pw"><input type="password" id="regConfirm" autocomplete="new-password" placeholder="វាយពាក្យសម្ងាត់ម្តងទៀត" /><button type="button" class="eye" onclick="togglePassword(this)" aria-label="បង្ហាញពាក្យសម្ងាត់"></button></div>
+                <div id="regError" class="form-error" role="alert"></div>
+                <button type="submit" id="btnRegister" class="btn btn-blue">បង្កើតគណនី</button>
+                <button type="button" class="link-btn" onclick="showRegister(false)">← ត្រឡប់ទៅ Login</button>
+            </form>
+            <form class="login-box" id="forgotForm" style="display: none" onsubmit="event.preventDefault(); submitForgot();">
+                <h3>ភ្លេចពាក្យសម្ងាត់</h3>
+                <small class="hint" id="forgotHint"></small>
+                <input type="text" id="forgotUsername" autocomplete="username" autocapitalize="none" placeholder="Username របស់អ្នក" />
+                <div id="forgotStep2">
+                    <input type="text" id="forgotCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="លេខកូដ ៦ ខ្ទង់ ពី Email" />
+                    <div class="pw"><input type="password" id="forgotPassword" autocomplete="new-password" placeholder="ពាក្យសម្ងាត់ថ្មី (៦ តួឡើង)" /><button type="button" class="eye" onclick="togglePassword(this)" aria-label="បង្ហាញពាក្យសម្ងាត់"></button></div>
+                    <div class="pw"><input type="password" id="forgotConfirm" autocomplete="new-password" placeholder="វាយពាក្យសម្ងាត់ថ្មីម្តងទៀត" /><button type="button" class="eye" onclick="togglePassword(this)" aria-label="បង្ហាញពាក្យសម្ងាត់"></button></div>
+                </div>
+                <div id="forgotError" role="alert"></div>
+                <button type="submit" id="btnForgot" class="btn btn-blue"></button>
+                <button type="button" class="link-btn" id="btnResend" onclick="showForgot(true)">ស្នើលេខកូដម្តងទៀត</button>
+                <button type="button" class="link-btn" onclick="showForgot(false)">← ត្រឡប់ទៅ Login</button>
             </form>
         </div>
 
@@ -4240,6 +4308,7 @@
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 if (tabId === "tab-orders") renderOrders();
                 if (tabId === "tab-crm") renderCRM();
+                if (tabId === "tab-settings" && isAdmin()) manageUsers({ action: "listUsers" });
             }
 
             function addRow(itemData = null) {
@@ -5285,12 +5354,18 @@
                 calc();
             }
 
-            function deleteOrder(id) {
-                if (confirm(`លុបវិក្កយបត្រលេខ ${id}?`)) {
-                    saveDB(getDB().filter((x) => x.id !== id));
-                    renderOrders();
-                    renderCRM();
+            async function deleteOrder(id) {
+                if (!isAdmin() || !confirm(`លុបវិក្កយបត្រលេខ ${id}?`)) return;
+                try {
+                    const result = await api({ action: "delete", id });
+                    if (!result.ok && result.error !== "id not found") return alert("⚠️ លុបមិនបាន៖ " + result.error);
+                } catch (err) {
+                    return alert("⚠️ លុបមិនបាន៖ " + err.message);
                 }
+                saveDB(getDB().filter((x) => x.id !== id));
+                renderOrders();
+                renderCRM();
+                showToast(`🗑️ បានលុប ${id}`);
             }
 
             function getNetTotal(order) {
@@ -5829,53 +5904,53 @@
 
             /* ================= LOGIN ================= */
 
-            let registerMode = false;
-
-            function setAuthMode(register) {
-                registerMode = register;
-                document.querySelectorAll(".register-only").forEach((el) => {
-                    el.style.display = register ? "" : "none";
-                    el.value = "";
-                });
-                document.getElementById("authTitle").innerText = register ? "បង្កើតគណនីថ្មី" : "ចូលគណនី CRC Construction";
-                document.getElementById("btnSubmitLogin").innerText = register ? "បង្កើតគណនី" : "ចូលប្រើប្រាស់";
-                document.getElementById("btnAuthSwitch").innerText = register ? "មានគណនីហើយ? ចូលប្រើ" : "បង្កើតគណនីថ្មី";
-                document.getElementById("loginPassword").autocomplete = register ? "new-password" : "current-password";
-                document.getElementById("loginError").innerText = "";
+            function togglePassword(button) {
+                const input = button.previousElementSibling;
+                const show = input.type === "password";
+                input.type = show ? "text" : "password";
+                button.classList.toggle("on", show);
+                button.setAttribute("aria-label", show ? "លាក់ពាក្យសម្ងាត់" : "បង្ហាញពាក្យសម្ងាត់");
             }
 
-            function openLoginModal() {
-                setAuthMode(false);
-                document.getElementById("loginPassword").value = "";
-                document.getElementById("loginModal").style.display = "flex";
+            /* ================= FORGOT PASSWORD ================= */
+            let codeSent = false;
+
+            function forgotStep(sent, hint) {
+                codeSent = sent;
+                const byId = (id) => document.getElementById(id);
+                byId("forgotStep2").style.display = sent ? "flex" : "none";
+                byId("btnResend").style.display = sent ? "" : "none";
+                byId("forgotUsername").readOnly = sent;
+                byId("btnForgot").innerText = sent ? "ប្តូរពាក្យសម្ងាត់" : "ផ្ញើលេខកូដ";
+                byId("forgotHint").innerText = hint || "វាយ Username រួចយើងផ្ញើលេខកូដទៅ Email របស់គណនី។ បើគ្មាន Email សូមទាក់ទង Admin។";
+                byId("forgotError").innerText = "";
             }
 
-            function closeLoginModal() {
-                document.getElementById("loginModal").style.display = "none";
+            function showRegister(show) {
+                const form = document.getElementById("registerForm");
+                document.querySelector("#loginModal form").style.display = show ? "none" : "";
+                form.style.display = show ? "" : "none";
+                form.reset();
+                form.querySelectorAll(".pw input").forEach((input) => (input.type = "password"));
+                form.querySelectorAll(".eye").forEach((eye) => eye.classList.remove("on"));
+                document.getElementById("regError").innerText = "";
             }
 
-            async function submitAuth() {
+            async function submitRegister() {
                 const value = (id) => document.getElementById(id).value.trim();
-                const errorBox = document.getElementById("loginError");
-                const btn = document.getElementById("btnSubmitLogin");
-                const register = registerMode;
+                const errorBox = document.getElementById("regError");
+                const btn = document.getElementById("btnRegister");
                 const data = {
-                    action: register ? "register" : "login",
-                    username: value("loginUsername").toLowerCase(),
-                    password: value("loginPassword"),
+                    action: "register",
+                    name: value("regName"),
+                    username: value("regUsername").toLowerCase(),
+                    email: value("regEmail"),
+                    password: value("regPassword"),
                 };
-
                 let problem = "";
-                if (!data.username || !data.password) problem = "សូមបំពេញឈ្មោះ និងពាក្យសម្ងាត់!";
-                if (register) {
-                    data.name = value("regName");
-                    data.code = value("regCode");
-                    if (!data.name || !data.code) problem = "សូមបំពេញព័ត៌មានទាំងអស់!";
-                    else if (!/^[a-z0-9._-]{3,30}$/.test(data.username))
-                        problem = "Username ត្រូវមាន ៣-៣០ តួ (អក្សរអង់គ្លេស លេខ . _ -)";
-                    else if (data.password.length < 6) problem = "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួ";
-                    else if (data.password !== value("regConfirm")) problem = "ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ";
-                }
+                if (!data.name || !data.username || !data.email) problem = "សូមបំពេញព័ត៌មានឲ្យគ្រប់";
+                else if (data.password.length < 6) problem = "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួ";
+                else if (data.password !== value("regConfirm")) problem = "ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ";
                 errorBox.innerText = problem;
                 if (problem) return;
 
@@ -5888,25 +5963,200 @@
                         body: JSON.stringify(data),
                     });
                     const result = await response.json();
-                    if (result.status === "success" && result.token) {
-                        localStorage.setItem("crc_user", JSON.stringify(result));
-                        updateUI();
-                        closeLoginModal();
-                        showToast(register ? "✅ បានបង្កើតគណនីជោគជ័យ!" : "✅ បានចូលគណនី!");
+                    if (result.status === "success") {
+                        showRegister(false);
+                        document.getElementById("loginUsername").value = data.username;
+                        showToast(result.message);
                     } else {
-                        errorBox.innerText =
-                            result.message ||
-                            (register
-                                ? "បង្កើតគណនីមិនបាន (សូមពិនិត្យថា បាន Update Apps Script ហើយ)"
-                                : "ឈ្មោះ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!");
+                        errorBox.innerText = result.message || "មិនទាន់អាចប្រើបាន (សូម Update Apps Script)";
                     }
                 } catch (err) {
-                    console.error("Auth Error:", err);
+                    console.error("Register Error:", err);
                     errorBox.innerText = "មានបញ្ហាក្នុងការភ្ជាប់ទៅ Server!";
                 } finally {
                     btn.disabled = false;
-                    btn.innerText = registerMode ? "បង្កើតគណនី" : "ចូលប្រើប្រាស់";
+                    btn.innerText = "បង្កើតគណនី";
                 }
+            }
+
+            function showForgot(show) {
+                const forgot = document.getElementById("forgotForm");
+                document.querySelector("#loginModal form").style.display = show ? "none" : "";
+                forgot.style.display = show ? "" : "none";
+                if (!show) return;
+                ["forgotCode", "forgotPassword", "forgotConfirm"].forEach((id) => (document.getElementById(id).value = ""));
+                document.getElementById("forgotUsername").value = document.getElementById("loginUsername").value.trim();
+                forgotStep(false);
+            }
+
+            async function submitForgot() {
+                const value = (id) => document.getElementById(id).value.trim();
+                const errorBox = document.getElementById("forgotError");
+                const btn = document.getElementById("btnForgot");
+                const username = value("forgotUsername").toLowerCase();
+                const password = value("forgotPassword");
+                let problem = "";
+                if (!username) problem = "សូមបញ្ចូល Username";
+                else if (codeSent && value("forgotCode").length !== 6) problem = "សូមបញ្ចូលលេខកូដ ៦ ខ្ទង់";
+                else if (codeSent && password.length < 6) problem = "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួ";
+                else if (codeSent && password !== value("forgotConfirm")) problem = "ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ";
+                errorBox.innerText = problem;
+                if (problem) return;
+
+                btn.disabled = true;
+                btn.innerText = "⏳ សូមរង់ចាំ...";
+                try {
+                    const payload = codeSent
+                        ? { action: "confirmReset", username, code: value("forgotCode"), password }
+                        : { action: "requestReset", username };
+                    const response = await fetch(DEFAULT_SCRIPT_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(payload),
+                    });
+                    const result = await response.json();
+                    if (result.status !== "success") {
+                        errorBox.innerText = result.message || "មិនទាន់អាចប្រើបាន (សូម Update Apps Script)";
+                    } else if (!codeSent) {
+                        forgotStep(true, result.message);
+                    } else if (result.token) {
+                        localStorage.setItem("crc_user", JSON.stringify({ ...result, username }));
+                        showForgot(false);
+                        updateUI();
+                        showToast("✅ បានប្តូរពាក្យសម្ងាត់ និងចូលគណនី!");
+                    }
+                } catch (err) {
+                    console.error("Reset Error:", err);
+                    errorBox.innerText = "មានបញ្ហាក្នុងការភ្ជាប់ទៅ Server!";
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = codeSent ? "ប្តូរពាក្យសម្ងាត់" : "ផ្ញើលេខកូដ";
+                }
+            }
+
+            function openLoginModal() {
+                showRegister(false);
+                showForgot(false);
+                const password = document.getElementById("loginPassword");
+                password.value = "";
+                password.type = "password";
+                password.nextElementSibling.classList.remove("on");
+                document.getElementById("loginError").innerText = "";
+                document.getElementById("loginModal").style.display = "flex";
+            }
+
+            function closeLoginModal() {
+                document.getElementById("loginModal").style.display = "none";
+            }
+
+            async function submitLogin() {
+                const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+                const password = document.getElementById("loginPassword").value.trim();
+                const errorBox = document.getElementById("loginError");
+                const btn = document.getElementById("btnSubmitLogin");
+                errorBox.innerText = username && password ? "" : "សូមបំពេញឈ្មោះ និងពាក្យសម្ងាត់!";
+                if (!username || !password) return;
+
+                btn.disabled = true;
+                btn.innerText = "⏳ សូមរង់ចាំ...";
+                try {
+                    const response = await fetch(DEFAULT_SCRIPT_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action: "login", username, password }),
+                    });
+                    const result = await response.json();
+                    if (result.status === "success" && result.token) {
+                        localStorage.setItem("crc_user", JSON.stringify({ ...result, username }));
+                        updateUI();
+                        showToast("✅ បានចូលគណនី!");
+                    } else {
+                        errorBox.innerText = result.message || "ឈ្មោះ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!";
+                    }
+                } catch (err) {
+                    console.error("Login Error:", err);
+                    errorBox.innerText = "មានបញ្ហាក្នុងការភ្ជាប់ទៅ Server!";
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = "ចូលប្រើប្រាស់";
+                }
+            }
+
+            /* ================= ADMIN: USER MANAGEMENT ================= */
+            function isAdmin() {
+                return String(currentUser()?.role || "").toLowerCase() === "admin";
+            }
+
+            async function manageUsers(payload, successText) {
+                try {
+                    const result = await api(payload);
+                    if (!result.ok) return alert("⚠️ " + result.error);
+                    if (result.token) localStorage.setItem("crc_user", JSON.stringify({ ...currentUser(), token: result.token }));
+                    renderUsers(result.users);
+                    if (successText) showToast(successText);
+                    return true;
+                } catch (err) {
+                    alert("⚠️ មិនអាចភ្ជាប់ទៅ Server៖ " + err.message);
+                }
+            }
+
+            function renderUsers(users) {
+                const list = document.getElementById("user-list");
+                list.innerHTML = "";
+                users.forEach((user) => {
+                    const row = document.createElement("div");
+                    row.className = "staff-tag";
+                    const label = document.createElement("span");
+                    label.innerText = `${user.role === "admin" ? "🛡️" : user.role === "pending" ? "⏳ រង់ចាំអនុម័ត៖" : "👤"} ${user.name} (${user.username})` + (user.email ? ` · ${user.email}` : " · គ្មាន Email");
+                    const actions = document.createElement("span");
+                    actions.className = "user-actions";
+                    const add = (text, css, onclick) => {
+                        const b = document.createElement("button");
+                        b.type = "button";
+                        b.className = "btn btn-xs " + css;
+                        b.innerText = text;
+                        b.onclick = onclick;
+                        actions.appendChild(b);
+                    };
+                    const target = { username: user.username };
+                    add("ប្តូរពាក្យសម្ងាត់", "btn-gold", () => {
+                        const password = prompt(`ពាក្យសម្ងាត់ថ្មីសម្រាប់ ${user.username} (យ៉ាងតិច ៦ តួ)`);
+                        if (password) manageUsers({ ...target, action: "resetPassword", password }, "✅ បានប្តូរពាក្យសម្ងាត់");
+                    });
+                    add("ដាក់ Email", "btn-gray", () => {
+                        const email = prompt(`Email របស់ ${user.username}`, user.email);
+                        if (email !== null) manageUsers({ ...target, action: "setEmail", email: email.trim() }, "✅ បានរក្សាទុក Email");
+                    });
+                    if (user.username.toLowerCase() !== currentUser().username) {
+                        const pending = user.role === "pending";
+                        const next = pending || user.role === "admin" ? "staff" : "admin";
+                        add(pending ? "✅ អនុម័ត" : next === "admin" ? "ដាក់ជា Admin" : "ដាក់ជា Staff", "btn-gray", () => {
+                            if (confirm(`ប្តូរសិទ្ធិ ${user.username} ទៅជា ${next}?`))
+                                manageUsers({ ...target, action: "setRole", role: next }, "✅ បានប្តូរសិទ្ធិ");
+                        });
+                        add("លុប", "btn-red", () => {
+                            if (confirm(`លុបគណនី ${user.username}?`)) manageUsers({ ...target, action: "deleteUser" }, "✅ បានលុបគណនី");
+                        });
+                    }
+                    row.append(label, actions);
+                    list.appendChild(row);
+                });
+            }
+
+            async function addUser() {
+                const field = (id) => document.getElementById(id);
+                const ok = await manageUsers(
+                    {
+                        action: "addUser",
+                        name: field("new-user-name").value.trim(),
+                        username: field("new-user-username").value.trim().toLowerCase(),
+                        password: field("new-user-password").value.trim(),
+                        role: field("new-user-role").value,
+                        email: field("new-user-email").value.trim(),
+                    },
+                    "✅ បានបង្កើតគណនី",
+                );
+                if (ok) ["new-user-name", "new-user-username", "new-user-password", "new-user-email"].forEach((id) => (field(id).value = ""));
             }
 
             function logout() {
@@ -5926,6 +6176,9 @@
             function updateUI() {
                 const user = currentUser();
                 document.body.classList.toggle("locked", !user);
+                document.body.classList.toggle("is-admin", isAdmin());
+                if (!isAdmin() && !document.getElementById("tab-settings").classList.contains("hidden"))
+                    showTab("tab-invoice", document.querySelector(".sidebar li"));
                 document.getElementById("loginBtn").style.display = user ? "none" : "";
                 document.getElementById("userGreeting").style.display = user ? "" : "none";
                 document.getElementById("logoutBtn").style.display = user ? "" : "none";
