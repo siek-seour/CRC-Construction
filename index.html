@@ -2578,6 +2578,8 @@
                 #bioBtn, #logoutBtn { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px; }
                 #userGreeting { display: none !important; }
             }
+
+            #user-list .staff-tag.highlight { border: 2px solid var(--primary-blue); background: #eaf2fd; }
         </style>
     </head>
     <body class="locked">
@@ -6149,6 +6151,10 @@
                     }
                     row.append(label, actions);
                     list.appendChild(row);
+                    if (user.username.toLowerCase() === approveTarget) {
+                        row.classList.add("highlight");
+                        setTimeout(() => row.scrollIntoView({ block: "center" }), 300);
+                    }
                 });
             }
 
@@ -6195,6 +6201,23 @@
                 if (user) closeLoginModal();
                 else openLoginModal();
                 updateBioButtons(user);
+                openApproval(user);
+            }
+
+            /* ================= APPROVE FROM TELEGRAM LINK ================= */
+            let approveTarget = "";
+
+            function openApproval(user) {
+                const username = new URLSearchParams(location.search).get("approve");
+                if (!username) return;
+                if (!user) {
+                    document.getElementById("loginError").innerText = "សូមចូលគណនី Admin ដើម្បីអនុម័ត " + username;
+                    return;
+                }
+                if (!isAdmin()) return showToast("⚠️ មានតែ Admin ទេដែលអនុម័តបាន");
+                history.replaceState(null, "", location.pathname);
+                approveTarget = username.toLowerCase();
+                showTab("tab-settings", document.querySelectorAll(".sidebar li")[3]);
             }
 
             // ពិនិត្យស្ថានភាព Login ពេលបើកវេបសាយ
