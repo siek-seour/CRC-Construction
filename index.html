@@ -2583,7 +2583,7 @@
 
             .report-open { width: 100%; margin-bottom: 14px; }
             .report-overlay { position: fixed; inset: 0; z-index: 900; background: rgba(0, 25, 55, 0.6); display: flex; overflow-y: auto; padding: 16px; }
-            .report-box { margin: auto; width: min(440px, 100%); background: #fff; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+            .report-box { margin: auto; width: min(520px, 100%); background: #fff; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
             .report-box h3 { margin: 0; color: var(--primary-blue); }
             .report-box label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; }
             .report-box input, .report-box select, .report-box textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border-gray); border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
@@ -2617,6 +2617,13 @@
                 .app-ico { width: 50px; height: 50px; font-size: 22px; }
                 .app-tile { font-size: 11px; }
             }
+
+            .lead-head { font-weight: 700; color: var(--primary-blue); font-size: 14px; }
+            #lead-rows { display: flex; flex-direction: column; gap: 10px; }
+            .lead-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px; border: 1px solid var(--border-gray); border-left: 4px solid var(--primary-blue); border-radius: 12px; background: #f8fafc; }
+            .lead-card input, .lead-card select { font-size: 13px !important; min-width: 0; }
+            .lead-remove { grid-column: 1 / -1; justify-self: end; background: none; border: 0; color: var(--danger-red); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+            #sec-leads { scroll-margin-top: 80px; }
         </style>
     </head>
     <body class="locked">
@@ -2966,6 +2973,7 @@
                 <div class="app-grid">
                     <button type="button" class="app-tile" onclick="openDailyReport()"><span class="app-ico c1">📝</span><span>របាយការណ៍ប្រចាំថ្ងៃ</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-types').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c2">👥</span><span>ប្រភេទអតិថិជន</span></button>
+                    <button type="button" class="app-tile" onclick="loadLeads()"><span class="app-ico c3">📇</span><span>ព័ត៌មានអតិថិជន</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-quota').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c3">🎯</span><span>គោលដៅប្រចាំខែ</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-months').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c4">🗓️</span><span>លក់ប្រចាំខែ</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-province').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c5">📍</span><span>តាមខេត្ត</span></button>
@@ -2993,6 +3001,18 @@
                     </div>
                     <div class="crm-stat-box" style="border-left-color: var(--danger-red)">
                         <small>ប្រាក់ជំពាក់/នៅខ្វះសរុប (Unpaid)</small><strong id="stat-unpaid" style="color: var(--danger-red)">$0.00</strong>
+                    </div>
+                </div>
+
+                <div id="sec-leads" style="display: none">
+                    <h3 style="color: var(--primary-blue); margin: 20px 0 10px">📇 តារាងព័ត៌មានអតិថិជន</h3>
+                    <div class="table-responsive" style="margin-bottom: 24px">
+                        <table class="type-table">
+                            <thead>
+                                <tr><th>ឈ្មោះ</th><th>លេខទូរស័ព្ទ</th><th>ទីតាំង</th><th>ប្រភេទ</th><th>ចំណាប់អារម្មណ៍</th><th>ចាប់អារម្មណ៍លើ</th><th>ថ្ងៃ</th><th>បុគ្គលិក</th></tr>
+                            </thead>
+                            <tbody id="lead-tbody"></tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -3472,7 +3492,10 @@
                 <label>កាលបរិច្ឆេទ <input type="date" id="report-date" onchange="updateReportSummary()" /></label>
                 <label>វិក្កយបត្ររបស់អ្នកលក់ <select id="report-seller" onchange="updateReportSummary()"></select></label>
                 <div id="report-summary"></div>
-                <label>ការងារបានធ្វើ * <textarea id="report-work" rows="3" maxlength="800" placeholder="ឧ. ជួបអតិថិជន ៣ នាក់ ដឹកស៊ីម៉ង់ត៍ ២ ជើង"></textarea></label>
+                <div class="lead-head">👥 ព័ត៌មានអតិថិជនដែលបានជួប</div>
+                <div id="lead-rows"></div>
+                <button type="button" class="btn btn-gold btn-sm" onclick="addLeadRow()">➕ បន្ថែមអតិថិជន</button>
+                <label>ការងារផ្សេងៗ <textarea id="report-work" rows="3" maxlength="800" placeholder="ឧ. ជួបអតិថិជន ៣ នាក់ ដឹកស៊ីម៉ង់ត៍ ២ ជើង"></textarea></label>
                 <label>បញ្ហា <textarea id="report-problem" rows="2" maxlength="800" placeholder="បើគ្មាន ទុកទទេ"></textarea></label>
                 <label>ផែនការថ្ងៃស្អែក <textarea id="report-plan" rows="2" maxlength="800"></textarea></label>
                 <div id="report-error" role="alert"></div>
@@ -6340,6 +6363,9 @@
 
             function logout() {
                 closeDailyReport();
+                document.getElementById("lead-rows").innerHTML = "";
+                document.getElementById("lead-tbody").innerHTML = "";
+                document.getElementById("sec-leads").style.display = "none";
                 localStorage.removeItem("crc_user");
                 updateUI();
             }
@@ -6385,6 +6411,7 @@
                 byId("report-summary").innerText = "⏳ កំពុងទាញទិន្នន័យ...";
                 byId("btn-send-report").disabled = true;
                 byId("reportModal").style.display = "flex";
+                if (!byId("lead-rows").children.length) addLeadRow();
                 try {
                     const result = await api({ action: "list" });
                     reportRows = result.invoices || [];
@@ -6393,6 +6420,61 @@
                 } catch (err) {
                     byId("report-summary").innerText = "";
                     byId("report-error").innerText = "មិនអាចទាញទិន្នន័យពី Server បានទេ";
+                }
+            }
+
+            const LEVELS = ["🔥 ខ្លាំង", "🙂 មធ្យម", "❄️ តិច"];
+
+            function addLeadRow() {
+                const box = document.getElementById("lead-rows");
+                if (box.children.length >= 20) return showToast("⚠️ ច្រើនបំផុត ២០ នាក់ក្នុងមួយរបាយការណ៍");
+                const card = document.createElement("div");
+                card.className = "lead-card";
+                const options = (list) => list.map((v) => `<option>${v}</option>`).join("");
+                card.innerHTML = `
+                    <input data-k="name" placeholder="ឈ្មោះ *" maxlength="120" />
+                    <input data-k="phone" type="tel" placeholder="លេខទូរស័ព្ទ" maxlength="40" />
+                    <input data-k="location" placeholder="ទីតាំង" maxlength="120" />
+                    <select data-k="type" aria-label="ប្រភេទ">${options(CUSTOMER_TYPES.map((t) => t[0]))}</select>
+                    <select data-k="level" aria-label="ចំណាប់អារម្មណ៍">${options(LEVELS)}</select>
+                    <input data-k="product" placeholder="ចាប់អារម្មណ៍លើ ឧ. ស៊ីម៉ង់ត៍" maxlength="120" />
+                    <button type="button" class="lead-remove">✕ លុបចេញ</button>`;
+                card.querySelector('[data-k="level"]').value = LEVELS[1];
+                card.querySelector(".lead-remove").onclick = () => card.remove();
+                box.appendChild(card);
+            }
+
+            function readLeads() {
+                return [...document.querySelectorAll("#lead-rows .lead-card")].map((card) =>
+                    Object.fromEntries([...card.querySelectorAll("[data-k]")].map((el) => [el.dataset.k, el.value.trim()])),
+                );
+            }
+
+            async function loadLeads() {
+                const section = document.getElementById("sec-leads");
+                const body = document.getElementById("lead-tbody");
+                const message = (text) => {
+                    body.innerHTML = "";
+                    const td = body.insertRow().insertCell();
+                    td.colSpan = 8;
+                    td.textContent = text;
+                };
+                section.style.display = "";
+                message("⏳ កំពុងទាញទិន្នន័យ...");
+                section.scrollIntoView({ behavior: "smooth" });
+                try {
+                    const result = await api({ action: "listLeads" });
+                    if (!result.leads) return message("សូម Update Apps Script ជាមុនសិន");
+                    if (!result.leads.length) return message("មិនទាន់មានព័ត៌មានអតិថិជន");
+                    body.innerHTML = "";
+                    result.leads.forEach((lead) => {
+                        const tr = body.insertRow();
+                        ["name", "phone", "location", "type", "level", "product", "date", "staff"].forEach(
+                            (key) => (tr.insertCell().textContent = lead[key] || "-"),
+                        );
+                    });
+                } catch (err) {
+                    message("មិនអាចទាញទិន្នន័យពី Server បានទេ");
                 }
             }
 
@@ -6421,8 +6503,12 @@
                 const value = (id) => document.getElementById(id).value.trim();
                 const errorBox = document.getElementById("report-error");
                 const btn = document.getElementById("btn-send-report");
-                errorBox.innerText = value("report-work") ? "" : "សូមសរសេរការងារដែលបានធ្វើ";
-                if (!value("report-work") || btn.disabled) return;
+                const leads = readLeads().filter((c) => c.name || c.phone || c.location || c.product);
+                let problemText = "";
+                if (leads.some((c) => !c.name)) problemText = "សូមបញ្ចូលឈ្មោះអតិថិជនឲ្យគ្រប់";
+                else if (!leads.length && !value("report-work")) problemText = "សូមបញ្ចូលអតិថិជន ឬសរសេរការងារដែលបានធ្វើ";
+                errorBox.innerText = problemText;
+                if (problemText || btn.disabled) return;
                 btn.disabled = true;
                 btn.innerText = "⏳ កំពុងផ្ញើ...";
                 try {
@@ -6433,11 +6519,17 @@
                         work: value("report-work"),
                         problem: value("report-problem"),
                         plan: value("report-plan"),
+                        customers: leads,
                     });
                     if (!result.ok) {
                         errorBox.innerText = result.error || "ផ្ញើមិនបាន";
                         return;
                     }
+                    if (leads.length && result.customers !== leads.length) {
+                        errorBox.innerText = "អតិថិជនមិនទាន់បានរក្សាទុកទេ — សូម Update Apps Script";
+                        return;
+                    }
+                    document.getElementById("lead-rows").innerHTML = "";
                     ["report-work", "report-problem", "report-plan"].forEach((id) => (document.getElementById(id).value = ""));
                     closeDailyReport();
                     showToast(result.telegram ? "✅ បានផ្ញើរបាយការណ៍" : "✅ បានរក្សាទុក (Telegram មិនបានផ្ញើ)");
