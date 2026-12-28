@@ -2591,6 +2591,32 @@
             #report-error { color: var(--danger-red); font-size: 13px; }
 
             #nav-daily-report { color: var(--gold-accent); font-weight: 700; }
+
+            /* app-style function buttons */
+            .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+            .app-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; color: inherit; line-height: 1.5; }
+            .app-ico { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 10px rgba(0, 43, 84, 0.18); transition: transform 0.1s; }
+            .app-tile:active .app-ico, .type-tile:active { transform: scale(0.92); }
+            .c1 { background: #dbeafe; } .c2 { background: #ede9fe; } .c3 { background: #fee2e2; } .c4 { background: #dcfce7; }
+            .c5 { background: #ffedd5; } .c6 { background: #cffafe; } .c7 { background: #d1fae5; } .c8 { background: #e0f2fe; }
+            .type-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+            .type-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border: 2px solid var(--border-gray); border-radius: 14px; background: #fff; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; }
+            .type-tile.active { border-color: var(--primary-blue); background: #eaf2fd; color: var(--primary-blue); }
+            .type-ico { font-size: 22px; }
+            .type-tile strong { font-size: 16px; }
+            .type-table td { white-space: nowrap; }
+            @media (max-width: 480px) {
+                .type-summary th:nth-child(2), .type-summary td:nth-child(2) { display: none; }
+                .type-summary th, .type-summary td { padding: 7px 4px !important; font-size: 11px; }
+                .type-summary { min-width: 0 !important; width: 100%; }
+            }
+            .type-total td { font-weight: 700; background: #eaf2fd; }
+            #sec-types, #sec-quota, #sec-months, #sec-province, #sec-staff { scroll-margin-top: 80px; }
+            @media (max-width: 480px) {
+                .type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+                .app-ico { width: 50px; height: 50px; font-size: 22px; }
+                .app-tile { font-size: 11px; }
+            }
         </style>
     </head>
     <body class="locked">
@@ -2937,7 +2963,16 @@
 
             <!-- TAB 3: CRM & FINANCIAL ANALYTICS -->
             <div id="tab-crm" class="card-container hidden">
-                <button type="button" class="btn btn-blue report-open" onclick="openDailyReport()">📝 ធ្វើរបាយការណ៍ប្រចាំថ្ងៃ</button>
+                <div class="app-grid">
+                    <button type="button" class="app-tile" onclick="openDailyReport()"><span class="app-ico c1">📝</span><span>របាយការណ៍ប្រចាំថ្ងៃ</span></button>
+                    <button type="button" class="app-tile" onclick="document.getElementById('sec-types').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c2">👥</span><span>ប្រភេទអតិថិជន</span></button>
+                    <button type="button" class="app-tile" onclick="document.getElementById('sec-quota').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c3">🎯</span><span>គោលដៅប្រចាំខែ</span></button>
+                    <button type="button" class="app-tile" onclick="document.getElementById('sec-months').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c4">🗓️</span><span>លក់ប្រចាំខែ</span></button>
+                    <button type="button" class="app-tile" onclick="document.getElementById('sec-province').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c5">📍</span><span>តាមខេត្ត</span></button>
+                    <button type="button" class="app-tile" onclick="document.getElementById('sec-staff').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c6">👨‍💼</span><span>តាមបុគ្គលិក</span></button>
+                    <button type="button" class="app-tile" onclick="exportCRMExcel()"><span class="app-ico c7">📥</span><span>ទាញ Excel</span></button>
+                    <button type="button" class="app-tile" onclick="if (confirm('ផ្ញើរបាយការណ៍ប្រចាំខែទៅ Telegram Group?')) sendMonthlyCommissionTelegram()"><span class="app-ico c8">✈️</span><span>ផ្ញើ Telegram</span></button>
+                </div>
                 <div class="search-bar">
                     <h2 style="margin: 0; color: var(--primary-blue)">📊 របាយការណ៍ហិរញ្ញវត្ថុ និងអតិថិជន (CRM)</h2>
                     <div class="search-controls">
@@ -2961,7 +2996,28 @@
                     </div>
                 </div>
 
-                <div class="quota-section-header">
+                <div id="sec-types">
+                    <h3 style="color: var(--primary-blue); margin: 20px 0 10px">👥 ព័ត៌មានតាមប្រភេទអតិថិជន (<span class="selected-year-label">2026</span>)</h3>
+                    <div class="type-grid" id="type-tiles"></div>
+                    <div class="table-responsive" style="margin-bottom: 12px">
+                        <table class="type-table type-summary">
+                            <thead>
+                                <tr><th>ប្រភេទ</th><th class="text-center">អតិថិជន</th><th class="text-center">វិក្កយបត្រ</th><th class="text-right">តោន</th><th class="text-right">លក់ ($)</th><th class="text-right">ជំពាក់ ($)</th></tr>
+                            </thead>
+                            <tbody id="type-summary-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-responsive" style="margin-bottom: 24px">
+                        <table class="type-table">
+                            <thead>
+                                <tr><th>ឈ្មោះអតិថិជន</th><th>លេខទូរស័ព្ទ</th><th class="text-center">វិក្កយបត្រ</th><th class="text-right">តោន</th><th class="text-right">ទិញ ($)</th><th class="text-right">ជំពាក់ ($)</th></tr>
+                            </thead>
+                            <tbody id="type-customer-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="quota-section-header" id="sec-quota">
                     <h3>🎯 គោលដៅប្រចាំខែ (300+ តោន) Commission & ប្រាក់ឧបត្ថម្ភ Boost $150</h3>
                     <div class="quota-controls-right">
                         <select id="report-month-select" onchange="renderCRM()"></select>
@@ -3051,7 +3107,7 @@
                     </div>
                 </div>
 
-                <h3 style="color: var(--primary-blue); margin: 20px 0 10px">
+                <h3 id="sec-months" style="color: var(--primary-blue); margin: 20px 0 10px">
                     🗓️ របាយការណ៍លក់ប្រចាំខែទាំង ១២ ខែ (<span class="selected-year-label">2026</span>)
                 </h3>
                 <div class="table-responsive" style="margin-bottom: 24px">
@@ -3085,7 +3141,7 @@
                     </div>
                 </div>
 
-                <h3 style="color: var(--primary-blue); margin-bottom: 10px">📍 របាយការណ៍លក់តាមរាជធានី-ខេត្ត (Sales by Province)</h3>
+                <h3 id="sec-province" style="color: var(--primary-blue); margin-bottom: 10px">📍 របាយការណ៍លក់តាមរាជធានី-ខេត្ត (Sales by Province)</h3>
                 <div class="table-responsive" style="margin-bottom: 26px">
                     <table>
                         <thead>
@@ -3101,7 +3157,7 @@
                     </table>
                 </div>
 
-                <h3 style="color: var(--primary-blue); margin-bottom: 10px">👨‍💼 របាយការណ៍លក់តាមបុគ្គលិកម្នាក់ៗ (Sales Team Performance)</h3>
+                <h3 id="sec-staff" style="color: var(--primary-blue); margin-bottom: 10px">👨‍💼 របាយការណ៍លក់តាមបុគ្គលិកម្នាក់ៗ (Sales Team Performance)</h3>
                 <div class="table-responsive" style="margin-bottom: 26px">
                     <table>
                         <thead>
@@ -5472,6 +5528,83 @@
                     });
             }
 
+            /* ================= CUSTOMER TYPES ================= */
+            const CUSTOMER_TYPES = [
+                ["ដេប៉ូលក់សម្ភារៈសំណង់", "🏪", "ដេប៉ូ"],
+                ["អ្នកម៉ៅការសំណង់", "👷", "អ្នកម៉ៅការ"],
+                ["អ្នកសាងសង់ / ម្ចាស់ការដ្ឋាន", "🏗️", "ម្ចាស់ការដ្ឋាន"],
+                ["អតិថិជនទូទៅ", "🧑", "ទូទៅ"],
+            ];
+            let chosenType = "";
+
+            function fillRow(tbody, cells) {
+                const tr = tbody.insertRow();
+                cells.forEach((value, i) => {
+                    const td = tr.insertCell();
+                    td.textContent = value;
+                    if (i > 1) td.className = "text-right";
+                });
+                return tr;
+            }
+
+            function renderCustomerTypes(db, year) {
+                const known = CUSTOMER_TYPES.map((t) => t[0]);
+                const typeOf = (o) => (known.includes(o.customerType) ? o.customerType : "អតិថិជនទូទៅ");
+                const orders = db.filter((o) => String(o.date || "").startsWith(year));
+                const total = (rows) => ({
+                    customers: new Set(rows.map((o) => String(o.customer || "").trim())).size,
+                    count: rows.length,
+                    tons: rows.reduce((n, o) => n + calcOrderTons(o), 0),
+                    sales: rows.reduce((n, o) => n + getNetTotal(o), 0),
+                    unpaid: rows.reduce((n, o) => n + (isUnpaid(o) ? Number(o.grandTotal) || 0 : 0), 0),
+                });
+
+                const tiles = document.getElementById("type-tiles");
+                tiles.innerHTML = "";
+                [["", "👥", "ទាំងអស់"], ...CUSTOMER_TYPES].forEach(([type, icon, label]) => {
+                    const count = total(orders.filter((o) => !type || typeOf(o) === type)).customers;
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "type-tile" + (type === chosenType ? " active" : "");
+                    b.innerHTML = `<span class="type-ico">${icon}</span><span>${label}</span><strong>${count}</strong>`;
+                    b.onclick = () => {
+                        chosenType = type;
+                        renderCustomerTypes(db, year);
+                    };
+                    tiles.appendChild(b);
+                });
+
+                const summary = document.getElementById("type-summary-tbody");
+                summary.innerHTML = "";
+                const addSummary = (label, t) => {
+                    const tr = fillRow(summary, [label, t.customers, t.count, fmtTons(t.tons), "$" + t.sales.toFixed(2), "$" + t.unpaid.toFixed(2)]);
+                    tr.cells[1].className = tr.cells[2].className = "text-center";
+                    return tr;
+                };
+                CUSTOMER_TYPES.forEach(([type, icon, label]) => addSummary(`${icon} ${label}`, total(orders.filter((o) => typeOf(o) === type))));
+                addSummary("សរុប", total(orders)).className = "type-total";
+
+                const groups = {};
+                orders
+                    .filter((o) => !chosenType || typeOf(o) === chosenType)
+                    .forEach((o) => (groups[String(o.customer || "").trim()] ||= []).push(o));
+                const list = document.getElementById("type-customer-tbody");
+                list.innerHTML = "";
+                Object.entries(groups)
+                    .map(([name, rows]) => ({ name, phone: rows.map((o) => o.phone).filter(Boolean).pop() || "-", ...total(rows) }))
+                    .sort((a, b) => b.sales - a.sales)
+                    .forEach((c) => {
+                        const tr = fillRow(list, [c.name, c.phone, c.count, fmtTons(c.tons), "$" + c.sales.toFixed(2), "$" + c.unpaid.toFixed(2)]);
+                        tr.cells[2].className = "text-center";
+                    });
+                if (!list.rows.length) {
+                    const td = list.insertRow().insertCell();
+                    td.colSpan = 6;
+                    td.className = "text-center";
+                    td.textContent = "មិនទាន់មានអតិថិជន";
+                }
+            }
+
             function renderCRM() {
                 const db = getDB();
                 const selectedYear = document.getElementById("report-year-select")?.value || String(new Date().getFullYear());
@@ -5566,6 +5699,8 @@
                     if (o.address) custMap[key].address = o.address;
                     custMap[key].unpaid += orderUnpaid;
                 });
+
+                renderCustomerTypes(db, selectedYear);
 
                 const quotaRows = getMonthlyStaffQuotaRows(db, selectedYear, selectedMonth);
                 const totalMonthInvoices = quotaRows.reduce((acc, r) => acc + r.count, 0);
