@@ -2580,6 +2580,15 @@
             }
 
             #user-list .staff-tag.highlight { border: 2px solid var(--primary-blue); background: #eaf2fd; }
+
+            .report-open { width: 100%; margin-bottom: 14px; }
+            .report-overlay { position: fixed; inset: 0; z-index: 900; background: rgba(0, 25, 55, 0.6); display: flex; overflow-y: auto; padding: 16px; }
+            .report-box { margin: auto; width: min(440px, 100%); background: #fff; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+            .report-box h3 { margin: 0; color: var(--primary-blue); }
+            .report-box label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; }
+            .report-box input, .report-box select, .report-box textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border-gray); border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
+            #report-summary { background: #eaf2fd; border-radius: 8px; padding: 10px; font-size: 14px; font-weight: 700; white-space: pre-wrap; }
+            #report-error { color: var(--danger-red); font-size: 13px; }
         </style>
     </head>
     <body class="locked">
@@ -2923,6 +2932,7 @@
 
             <!-- TAB 3: CRM & FINANCIAL ANALYTICS -->
             <div id="tab-crm" class="card-container hidden">
+                <button type="button" class="btn btn-blue report-open" onclick="openDailyReport()">📝 ធ្វើរបាយការណ៍ប្រចាំថ្ងៃ</button>
                 <div class="search-bar">
                     <h2 style="margin: 0; color: var(--primary-blue)">📊 របាយការណ៍ហិរញ្ញវត្ថុ និងអតិថិជន (CRM)</h2>
                     <div class="search-controls">
@@ -3395,6 +3405,20 @@
             </div>
         </div>
 
+        <div id="reportModal" class="report-overlay no-print" style="display: none">
+            <form class="report-box" onsubmit="event.preventDefault(); sendDailyReport();">
+                <h3>📝 របាយការណ៍ប្រចាំថ្ងៃ</h3>
+                <label>កាលបរិច្ឆេទ <input type="date" id="report-date" onchange="updateReportSummary()" /></label>
+                <label>វិក្កយបត្ររបស់អ្នកលក់ <select id="report-seller" onchange="updateReportSummary()"></select></label>
+                <div id="report-summary"></div>
+                <label>ការងារបានធ្វើ * <textarea id="report-work" rows="3" maxlength="800" placeholder="ឧ. ជួបអតិថិជន ៣ នាក់ ដឹកស៊ីម៉ង់ត៍ ២ ជើង"></textarea></label>
+                <label>បញ្ហា <textarea id="report-problem" rows="2" maxlength="800" placeholder="បើគ្មាន ទុកទទេ"></textarea></label>
+                <label>ផែនការថ្ងៃស្អែក <textarea id="report-plan" rows="2" maxlength="800"></textarea></label>
+                <div id="report-error" role="alert"></div>
+                <button type="submit" id="btn-send-report" class="btn btn-blue">ផ្ញើរបាយការណ៍</button>
+                <button type="button" class="btn btn-gray" onclick="closeDailyReport()">បិទ</button>
+            </form>
+        </div>
         <div id="loginModal" class="login-overlay no-print" style="display: none">
             <form class="login-box" onsubmit="event.preventDefault(); submitLogin();">
                 <h3 id="authTitle">ចូលគណនី CRC Construction</h3>
@@ -6175,6 +6199,7 @@
             }
 
             function logout() {
+                closeDailyReport();
                 localStorage.removeItem("crc_user");
                 updateUI();
             }
@@ -6202,6 +6227,86 @@
                 else openLoginModal();
                 updateBioButtons(user);
                 openApproval(user);
+            }
+
+            /* ================= STAFF DAILY REPORT ================= */
+            let reportRows = [];
+
+            function localDate() {
+                const now = new Date();
+                return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            }
+
+            async function openDailyReport() {
+                const byId = (id) => document.getElementById(id);
+                byId("report-date").value = localDate();
+                byId("report-error").innerText = "";
+                byId("report-seller").innerHTML = "";
+                byId("report-summary").innerText = "⏳ កំពុងទាញទិន្នន័យ...";
+                byId("btn-send-report").disabled = true;
+                byId("reportModal").style.display = "flex";
+                try {
+                    const result = await api({ action: "list" });
+                    reportRows = result.invoices || [];
+                    updateReportSummary();
+                    byId("btn-send-report").disabled = false;
+                } catch (err) {
+                    byId("report-summary").innerText = "";
+                    byId("report-error").innerText = "មិនអាចទាញទិន្នន័យពី Server បានទេ";
+                }
+            }
+
+            function closeDailyReport() {
+                document.getElementById("reportModal").style.display = "none";
+            }
+
+            function updateReportSummary() {
+                const date = document.getElementById("report-date").value;
+                const select = document.getElementById("report-seller");
+                const ofDay = reportRows.filter((o) => String(o.date).slice(0, 10) === date);
+                const sellers = [...new Set(ofDay.map((o) => String(o.seller || "").trim()).filter(Boolean))];
+                const me = currentUser()?.name;
+                const chosen = select.options.length ? select.value : sellers.includes(me) ? me : "";
+                select.innerHTML = "";
+                select.add(new Option("ទាំងអស់", ""));
+                sellers.forEach((s) => select.add(new Option(s, s)));
+                select.value = sellers.includes(chosen) ? chosen : "";
+                const rows = ofDay.filter((o) => !select.value || String(o.seller).trim() === select.value);
+                const sum = (key) => rows.reduce((n, o) => n + (Number(o[key]) || 0), 0);
+                document.getElementById("report-summary").innerText =
+                    `🧾 វិក្កយបត្រ ${rows.length}   ⚖️ ${fmtTons(sum("totalTons"))} តោន   💵 $${sum("netTotal").toFixed(2)}`;
+            }
+
+            async function sendDailyReport() {
+                const value = (id) => document.getElementById(id).value.trim();
+                const errorBox = document.getElementById("report-error");
+                const btn = document.getElementById("btn-send-report");
+                errorBox.innerText = value("report-work") ? "" : "សូមសរសេរការងារដែលបានធ្វើ";
+                if (!value("report-work") || btn.disabled) return;
+                btn.disabled = true;
+                btn.innerText = "⏳ កំពុងផ្ញើ...";
+                try {
+                    const result = await api({
+                        action: "dailyReport",
+                        date: value("report-date"),
+                        seller: value("report-seller"),
+                        work: value("report-work"),
+                        problem: value("report-problem"),
+                        plan: value("report-plan"),
+                    });
+                    if (!result.ok) {
+                        errorBox.innerText = result.error || "ផ្ញើមិនបាន";
+                        return;
+                    }
+                    ["report-work", "report-problem", "report-plan"].forEach((id) => (document.getElementById(id).value = ""));
+                    closeDailyReport();
+                    showToast(result.telegram ? "✅ បានផ្ញើរបាយការណ៍" : "✅ បានរក្សាទុក (Telegram មិនបានផ្ញើ)");
+                } catch (err) {
+                    errorBox.innerText = "មានបញ្ហាក្នុងការភ្ជាប់ទៅ Server!";
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = "ផ្ញើរបាយការណ៍";
+                }
             }
 
             /* ================= APPROVE FROM TELEGRAM LINK ================= */
