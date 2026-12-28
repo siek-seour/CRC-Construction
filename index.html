@@ -2624,6 +2624,9 @@
             .lead-card input, .lead-card select { font-size: 13px !important; min-width: 0; }
             .lead-remove { grid-column: 1 / -1; justify-self: end; background: none; border: 0; color: var(--danger-red); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
             #sec-leads { scroll-margin-top: 80px; }
+
+            .lead-filter { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            @media (max-width: 480px) { .lead-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         </style>
     </head>
     <body class="locked">
@@ -3005,11 +3008,12 @@
                 </div>
 
                 <div id="sec-leads" style="display: none">
-                    <h3 style="color: var(--primary-blue); margin: 20px 0 10px">📇 តារាងព័ត៌មានអតិថិជន</h3>
+                    <h3 style="color: var(--primary-blue); margin: 20px 0 10px">📇 តារាងអតិថិជនបានទំនាក់ទំនង</h3>
+                    <div class="type-grid lead-filter" id="lead-tiles"></div>
                     <div class="table-responsive" style="margin-bottom: 24px">
                         <table class="type-table">
                             <thead>
-                                <tr><th>ឈ្មោះ</th><th>លេខទូរស័ព្ទ</th><th>ទីតាំង</th><th>ប្រភេទ</th><th>ចំណាប់អារម្មណ៍</th><th>ចាប់អារម្មណ៍លើ</th><th>ថ្ងៃ</th><th>បុគ្គលិក</th></tr>
+                                <tr><th>ឈ្មោះ</th><th>លេខទូរស័ព្ទ</th><th>ទីតាំង</th><th>អាជីវកម្ម</th><th>ប្រភេទអតិថិជន</th><th>ចាប់អារម្មណ៍លើ</th><th>ថ្ងៃ</th><th>បុគ្គលិក</th></tr>
                             </thead>
                             <tbody id="lead-tbody"></tbody>
                         </table>
@@ -3492,7 +3496,7 @@
                 <label>កាលបរិច្ឆេទ <input type="date" id="report-date" onchange="updateReportSummary()" /></label>
                 <label>វិក្កយបត្ររបស់អ្នកលក់ <select id="report-seller" onchange="updateReportSummary()"></select></label>
                 <div id="report-summary"></div>
-                <div class="lead-head">👥 ព័ត៌មានអតិថិជនដែលបានជួប</div>
+                <div class="lead-head">👥 ព័ត៌មានអតិថិជនបានទំនាក់ទំនង</div>
                 <div id="lead-rows"></div>
                 <button type="button" class="btn btn-gold btn-sm" onclick="addLeadRow()">➕ បន្ថែមអតិថិជន</button>
                 <label>ការងារផ្សេងៗ <textarea id="report-work" rows="3" maxlength="800" placeholder="ឧ. ជួបអតិថិជន ៣ នាក់ ដឹកស៊ីម៉ង់ត៍ ២ ជើង"></textarea></label>
@@ -6423,7 +6427,9 @@
                 }
             }
 
-            const LEVELS = ["🔥 ខ្លាំង", "🙂 មធ្យម", "❄️ តិច"];
+            const LEVELS = ["🎯 គោលដៅ", "❓ សួរព័ត៌មាន", "💲 ចង់ដឹងតម្លៃ", "⚔️ ដៃគូប្រជែង", "🚫 រំខាន"];
+            let leadList = [];
+            let leadFilter = "";
 
             function addLeadRow() {
                 const box = document.getElementById("lead-rows");
@@ -6435,11 +6441,11 @@
                     <input data-k="name" placeholder="ឈ្មោះ *" maxlength="120" />
                     <input data-k="phone" type="tel" placeholder="លេខទូរស័ព្ទ" maxlength="40" />
                     <input data-k="location" placeholder="ទីតាំង" maxlength="120" />
-                    <select data-k="type" aria-label="ប្រភេទ">${options(CUSTOMER_TYPES.map((t) => t[0]))}</select>
-                    <select data-k="level" aria-label="ចំណាប់អារម្មណ៍">${options(LEVELS)}</select>
+                    <select data-k="type" aria-label="ប្រភេទអាជីវកម្ម">${options(CUSTOMER_TYPES.map((t) => t[0]))}</select>
+                    <select data-k="level" aria-label="ប្រភេទអតិថិជន">${options(LEVELS)}</select>
                     <input data-k="product" placeholder="ចាប់អារម្មណ៍លើ ឧ. ស៊ីម៉ង់ត៍" maxlength="120" />
                     <button type="button" class="lead-remove">✕ លុបចេញ</button>`;
-                card.querySelector('[data-k="level"]').value = LEVELS[1];
+                card.querySelector('[data-k="level"]').value = LEVELS[1]; // លំនាំដើម៖ សួរព័ត៌មាន
                 card.querySelector(".lead-remove").onclick = () => card.remove();
                 box.appendChild(card);
             }
@@ -6448,6 +6454,38 @@
                 return [...document.querySelectorAll("#lead-rows .lead-card")].map((card) =>
                     Object.fromEntries([...card.querySelectorAll("[data-k]")].map((el) => [el.dataset.k, el.value.trim()])),
                 );
+            }
+
+            function renderLeads() {
+                const tiles = document.getElementById("lead-tiles");
+                tiles.innerHTML = "";
+                ["", ...LEVELS].forEach((level) => {
+                    const [icon, ...words] = (level || "👥 ទាំងអស់").split(" ");
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "type-tile" + (level === leadFilter ? " active" : "");
+                    b.innerHTML = `<span class="type-ico">${icon}</span><span>${words.join(" ")}</span><strong>${leadList.filter((l) => !level || l.level === level).length}</strong>`;
+                    b.onclick = () => {
+                        leadFilter = level;
+                        renderLeads();
+                    };
+                    tiles.appendChild(b);
+                });
+
+                const body = document.getElementById("lead-tbody");
+                body.innerHTML = "";
+                const shown = leadList.filter((l) => !leadFilter || l.level === leadFilter);
+                shown.forEach((lead) => {
+                    const tr = body.insertRow();
+                    ["name", "phone", "location", "type", "level", "product", "date", "staff"].forEach(
+                        (key) => (tr.insertCell().textContent = lead[key] || "-"),
+                    );
+                });
+                if (!shown.length) {
+                    const td = body.insertRow().insertCell();
+                    td.colSpan = 8;
+                    td.textContent = "មិនទាន់មានអតិថិជនក្នុងប្រភេទនេះ";
+                }
             }
 
             async function loadLeads() {
@@ -6461,18 +6499,14 @@
                 };
                 section.style.display = "";
                 message("⏳ កំពុងទាញទិន្នន័យ...");
+                document.getElementById("lead-tiles").innerHTML = "";
                 section.scrollIntoView({ behavior: "smooth" });
                 try {
                     const result = await api({ action: "listLeads" });
                     if (!result.leads) return message("សូម Update Apps Script ជាមុនសិន");
                     if (!result.leads.length) return message("មិនទាន់មានព័ត៌មានអតិថិជន");
-                    body.innerHTML = "";
-                    result.leads.forEach((lead) => {
-                        const tr = body.insertRow();
-                        ["name", "phone", "location", "type", "level", "product", "date", "staff"].forEach(
-                            (key) => (tr.insertCell().textContent = lead[key] || "-"),
-                        );
-                    });
+                    leadList = result.leads;
+                    renderLeads();
                 } catch (err) {
                     message("មិនអាចទាញទិន្នន័យពី Server បានទេ");
                 }
