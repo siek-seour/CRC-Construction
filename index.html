@@ -2589,6 +2589,8 @@
             .report-box input, .report-box select, .report-box textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border-gray); border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
             #report-summary { background: #eaf2fd; border-radius: 8px; padding: 10px; font-size: 14px; font-weight: 700; white-space: pre-wrap; }
             #report-error { color: var(--danger-red); font-size: 13px; }
+
+            #nav-daily-report { color: var(--gold-accent); font-weight: 700; }
         </style>
     </head>
     <body class="locked">
@@ -2615,6 +2617,9 @@
                 </li>
                 <li onclick="showTab('tab-settings', this)">
                     <span class="menu-left"><i class="nav-ico" data-icon="gear"></i><span>ការកំណត់</span></span>
+                </li>
+                <li id="nav-daily-report" onclick="openDailyReport()">
+                    <span class="menu-left"><i class="nav-ico" data-icon="send"></i><span>ផ្ញើរបាយការណ៍</span></span>
                 </li>
             </ul>
             <div class="sidebar-footer">
