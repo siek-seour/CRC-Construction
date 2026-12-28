@@ -2628,6 +2628,7 @@
             #lead-rows { display: flex; flex-direction: column; gap: 10px; }
             .lead-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px; border: 1px solid var(--border-gray); border-left: 4px solid var(--primary-blue); border-radius: 12px; background: #f8fafc; }
             .lead-card input, .lead-card select { font-size: 13px !important; min-width: 0; }
+            .lead-product { grid-column: 1 / -1; }
             .lead-remove { grid-column: 1 / -1; justify-self: end; background: none; border: 0; color: var(--danger-red); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
             #sec-leads { scroll-margin-top: 80px; }
 
@@ -6446,20 +6447,35 @@
                 card.innerHTML = `
                     <input data-k="name" placeholder="ឈ្មោះ *" maxlength="120" />
                     <input data-k="phone" type="tel" placeholder="លេខទូរស័ព្ទ" maxlength="40" />
-                    <input data-k="location" placeholder="ទីតាំង" maxlength="120" />
+                    <select data-p="province" aria-label="ខេត្ត/រាជធានី">
+                        <option value="">-- ខេត្ត/រាជធានី --</option>${options(CAMBODIA_PROVINCES)}
+                    </select>
+                    <select data-p="district" aria-label="ស្រុក/ខណ្ឌ"></select>
                     <select data-k="type" aria-label="ប្រភេទអាជីវកម្ម">${options(CUSTOMER_TYPES.map((t) => t[0]))}</select>
                     <select data-k="level" aria-label="ប្រភេទអតិថិជន">${options(LEVELS)}</select>
-                    <input data-k="product" placeholder="ចាប់អារម្មណ៍លើ ឧ. ស៊ីម៉ង់ត៍" maxlength="120" />
+                    <select data-k="product" class="lead-product" aria-label="ឈ្មោះទំនិញ">
+                        <option value="">-- ឈ្មោះទំនិញចាប់អារម្មណ៍ --</option>
+                        ${PRODUCT_CATALOG.map((c) => `<optgroup label="${c.category}">${options(c.items.map((i) => i.name))}</optgroup>`).join("")}
+                        <option>ផ្សេងៗ</option>
+                    </select>
                     <button type="button" class="lead-remove">✕ លុបចេញ</button>`;
                 card.querySelector('[data-k="level"]').value = LEVELS[1]; // លំនាំដើម៖ សួរព័ត៌មាន
+                const province = card.querySelector('[data-p="province"]');
+                const district = card.querySelector('[data-p="district"]');
+                const fillDistricts = () => {
+                    district.innerHTML = `<option value="">-- ស្រុក/ខណ្ឌ --</option>` + options(CAMBODIA_DISTRICTS[province.value] || []);
+                };
+                province.onchange = fillDistricts;
+                fillDistricts();
                 card.querySelector(".lead-remove").onclick = () => card.remove();
                 box.appendChild(card);
             }
 
             function readLeads() {
-                return [...document.querySelectorAll("#lead-rows .lead-card")].map((card) =>
-                    Object.fromEntries([...card.querySelectorAll("[data-k]")].map((el) => [el.dataset.k, el.value.trim()])),
-                );
+                return [...document.querySelectorAll("#lead-rows .lead-card")].map((card) => ({
+                    ...Object.fromEntries([...card.querySelectorAll("[data-k]")].map((el) => [el.dataset.k, el.value.trim()])),
+                    location: ['[data-p="district"]', '[data-p="province"]'].map((q) => card.querySelector(q).value).filter(Boolean).join(", "),
+                }));
             }
 
             function renderLeads() {
