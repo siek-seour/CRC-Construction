@@ -1,12 +1,16 @@
 {
   "name": "CRC Construction",
-  "short_name": "CRC",
+  "short_name":
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#002b54",
   "icons": [
-    { "src": "425(7).png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "425(7).png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
