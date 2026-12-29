@@ -7,6 +7,11 @@
   "background_color": "#ffffff",
   "theme_color": "#002b54",
   "icons": [
-    { "src": "425(7).png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "https://raw.githubusercontent.com/siek-seour/CRC-Construction/c7cd7a09571f82f8a66c8c320ea922a8f70e89c7/425%287%29.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
