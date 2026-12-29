@@ -2565,6 +2565,7 @@
             body:not(.is-admin) #tab-settings,
             body:not(.is-admin) #orders-tbody [data-icon="trash"] { display: none !important; }
             .admin-card { grid-column: 1 / -1; }
+            body:not(.is-admin) .admin-btn, body:not(.is-admin) #btn-send-payslip-tg { display: none !important; }
             .user-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
             .user-form input, .user-form select { padding: 9px 10px; border: 1px solid var(--border-gray); font: inherit; min-width: 0; }
             .user-actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -2989,7 +2990,7 @@
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-province').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c5">📍</span><span>តាមខេត្ត</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-staff').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c6">👨‍💼</span><span>តាមបុគ្គលិក</span></button>
                     <button type="button" class="app-tile" onclick="exportCRMExcel()"><span class="app-ico c7">📥</span><span>ទាញ Excel</span></button>
-                    <button type="button" class="app-tile" onclick="if (confirm('ផ្ញើរបាយការណ៍ប្រចាំខែទៅ Telegram Group?')) sendMonthlyCommissionTelegram()"><span class="app-ico c8">✈️</span><span>ផ្ញើ Telegram</span></button>
+                    <button type="button" class="app-tile admin-btn" onclick="if (confirm('ផ្ញើរបាយការណ៍ប្រចាំខែទៅ Telegram Group?')) sendMonthlyCommissionTelegram()"><span class="app-ico c8">✈️</span><span>ផ្ញើ Telegram</span></button>
                 </div>
                 <div class="search-bar">
                     <h2 style="margin: 0; color: var(--primary-blue)">📊 របាយការណ៍ហិរញ្ញវត្ថុ និងអតិថិជន (CRM)</h2>
@@ -3053,7 +3054,7 @@
                     <div class="quota-controls-right">
                         <select id="report-month-select" onchange="renderCRM()"></select>
                         <button
-                            class="btn btn-gray btn-sm"
+                            class="btn btn-gray btn-sm admin-btn"
                             onclick="copyMonthlyCommissionTelegram()"
                             title="ចម្លងរបាយការណ៍ប្រចាំខែ"
                             data-icon="copy"
@@ -3061,7 +3062,7 @@
                             ចម្លង
                         </button>
                         <button
-                            class="btn btn-telegram btn-sm"
+                            class="btn btn-telegram btn-sm admin-btn"
                             id="btn-send-monthly-tg"
                             onclick="sendMonthlyCommissionTelegram()"
                             title="ផ្ញើទៅ Telegram Bot ដោយស្វ័យប្រវត្តិ"
@@ -4436,7 +4437,10 @@
                 document.getElementById("app-title").innerText = titles[tabId] || "CRC";
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 if (tabId === "tab-orders") renderOrders();
-                if (tabId === "tab-crm") renderCRM();
+                if (tabId === "tab-crm") {
+                    renderCRM();
+                    if (currentUser() && !isAdmin()) refreshOwnReport();
+                }
                 if (tabId === "tab-settings" && isAdmin()) manageUsers({ action: "listUsers" });
             }
 
@@ -5522,7 +5526,8 @@
 
             function getMonthlyStaffQuotaRows(db, selectedYear, selectedMonth) {
                 const prefix = `${selectedYear}-${selectedMonth}`;
-                const configuredStaff = getStaffList();
+                db = reportOrders(db);
+                const configuredStaff = isAdmin() ? getStaffList() : getStaffList().filter(isMine);
                 const quotaMap = {};
 
                 configuredStaff.forEach((name) => {
@@ -5639,8 +5644,43 @@
                 }
             }
 
+            /* បុគ្គលិកឃើញតែទិន្នន័យផ្ទាល់ខ្លួន (ផ្ទៀងឈ្មោះអ្នកលក់ជាមួយឈ្មោះគណនី) */
+            function isMine(sellerName) {
+                const norm = (v) => String(v || "").toLowerCase().replace(/\s+/g, "");
+                const user = currentUser();
+                const seller = norm(sellerName);
+                return !!user && !!seller && (seller === norm(user.name) || seller === norm(user.username));
+            }
+
+            function reportOrders(db) {
+                return isAdmin() ? db : db.filter((o) => isMine(o.seller));
+            }
+
+            async function refreshOwnReport() {
+                try {
+                    const result = await api({ action: "list" });
+                    if (!result.ok || !Array.isArray(result.invoices)) return;
+                    const map = new Map(getDB().map((item) => [item.id, item]));
+                    result.invoices.forEach((item) => {
+                        if (!item || !item.id) return;
+                        if (typeof item.items === "string") {
+                            try {
+                                item.items = JSON.parse(item.items);
+                            } catch (e) {
+                                item.items = [];
+                            }
+                        }
+                        map.set(item.id, item);
+                    });
+                    saveDB(Array.from(map.values()));
+                    renderCRM();
+                } catch (err) {
+                    console.warn("own report:", err);
+                }
+            }
+
             function renderCRM() {
-                const db = getDB();
+                const db = reportOrders(getDB());
                 const selectedYear = document.getElementById("report-year-select")?.value || String(new Date().getFullYear());
                 const selectedMonth =
                     document.getElementById("report-month-select")?.value || String(new Date().getMonth() + 1).padStart(2, "0");
@@ -5938,7 +5978,7 @@
             }
 
             function exportCRMExcel() {
-                const db = getDB();
+                const db = reportOrders(getDB());
                 if (!db.length) return alert("មិនទាន់មានទិន្នន័យ!");
                 const selectedYear = document.getElementById("report-year-select")?.value || String(new Date().getFullYear());
                 const selectedMonth =
@@ -6403,6 +6443,12 @@
                 if (user) closeLoginModal();
                 else openLoginModal();
                 updateBioButtons(user);
+                const seller = document.getElementById("salesperson-name");
+                if (user && !isAdmin() && !seller.value.trim()) {
+                    seller.value = user.name;
+                    syncSellerSignature();
+                }
+                if (!document.getElementById("tab-crm").classList.contains("hidden")) renderCRM();
                 openApproval(user);
             }
 
