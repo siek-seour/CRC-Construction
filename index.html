@@ -2984,6 +2984,7 @@
                 <div class="app-grid">
                     <button type="button" class="app-tile" onclick="openDailyReport()"><span class="app-ico c1">📝</span><span>របាយការណ៍ប្រចាំថ្ងៃ</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-types').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c2">👥</span><span>ប្រភេទអតិថិជន</span></button>
+                    <button type="button" class="app-tile" onclick="loadReports()"><span class="app-ico c2">📄</span><span>របាយការណ៍បានផ្ញើ</span></button>
                     <button type="button" class="app-tile" onclick="loadLeads()"><span class="app-ico c3">📇</span><span>ព័ត៌មានអតិថិជន</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-quota').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c3">🎯</span><span>គោលដៅប្រចាំខែ</span></button>
                     <button type="button" class="app-tile" onclick="document.getElementById('sec-months').scrollIntoView({ behavior: 'smooth' })"><span class="app-ico c4">🗓️</span><span>លក់ប្រចាំខែ</span></button>
@@ -3013,6 +3014,11 @@
                     <div class="crm-stat-box" style="border-left-color: var(--danger-red)">
                         <small>ប្រាក់ជំពាក់/នៅខ្វះសរុប (Unpaid)</small><strong id="stat-unpaid" style="color: var(--danger-red)">$0.00</strong>
                     </div>
+                </div>
+
+                <div id="sec-reports" style="display: none">
+                    <h3 style="color: var(--primary-blue); margin: 20px 0 10px">📄 របាយការណ៍ដែលបានផ្ញើ</h3>
+                    <div id="report-history"></div>
                 </div>
 
                 <div id="sec-leads" style="display: none">
@@ -6417,6 +6423,7 @@
                 document.getElementById("lead-rows").innerHTML = "";
                 document.getElementById("lead-tbody").innerHTML = "";
                 document.getElementById("sec-leads").style.display = "none";
+                document.getElementById("sec-reports").style.display = "none";
                 localStorage.removeItem("crc_user");
                 updateUI();
             }
@@ -6553,6 +6560,42 @@
                     const td = body.insertRow().insertCell();
                     td.colSpan = 8;
                     td.textContent = "មិនទាន់មានអតិថិជនក្នុងប្រភេទនេះ";
+                }
+            }
+
+            async function loadReports() {
+                const section = document.getElementById("sec-reports");
+                const box = document.getElementById("report-history");
+                const line = (parent, text, style) => {
+                    const el = document.createElement("div");
+                    el.textContent = text;
+                    el.style.cssText = style || "white-space:pre-wrap;margin-top:4px";
+                    parent.appendChild(el);
+                };
+                const message = (text) => {
+                    box.innerHTML = "";
+                    line(box, text);
+                };
+                section.style.display = "";
+                message("⏳ កំពុងទាញទិន្នន័យ...");
+                section.scrollIntoView({ behavior: "smooth" });
+                try {
+                    const result = await api({ action: "listReports" });
+                    if (!result.reports) return message("សូម Update Apps Script ជាមុនសិន");
+                    if (!result.reports.length) return message("មិនទាន់មានរបាយការណ៍");
+                    box.innerHTML = "";
+                    result.reports.forEach((r) => {
+                        const card = document.createElement("div");
+                        card.style.cssText = "border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;color:#0f172a;overflow-wrap:anywhere";
+                        line(card, `📅 ${r.date}  👤 ${r.staff}`, "font-weight:700");
+                        line(card, `🧾 ${r.count} វិក្កយបត្រ  ⚖️ ${r.tons} តោន  💵 $${Number(r.total).toFixed(2)}`);
+                        if (r.work) line(card, "✅ ការងារបានធ្វើ៖ " + r.work);
+                        if (r.problem) line(card, "⚠️ បញ្ហា៖ " + r.problem);
+                        if (r.plan) line(card, "📅 ផែនការថ្ងៃស្អែក៖ " + r.plan);
+                        box.appendChild(card);
+                    });
+                } catch (err) {
+                    message("⚠️ មិនអាចទាញទិន្នន័យ៖ " + err.message);
                 }
             }
 
