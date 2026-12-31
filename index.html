@@ -2567,11 +2567,19 @@
             .admin-card { grid-column: 1 / -1; }
             .price-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
             .price-bar > input { flex: 1 1 200px; min-width: 0; padding: 9px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+            .price-box { border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+            .price-box h3 { margin: 0 0 10px; border: 0; padding: 0; }
+            .price-bar > select { flex: 1 1 160px; min-width: 0; padding: 9px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+            .big-total, #pm-total { text-align: center; font-size: 28px; font-weight: 800; color: #15803d; padding: 8px; overflow-wrap: anywhere; }
+            .big-total small, #pm-total small { display: block; font-size: 12px; font-weight: 400; color: #64748b; }
+            #b-rows { max-height: 360px; overflow-y: auto; margin-bottom: 10px; }
+            .bulk-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+            .bulk-head { font-weight: 700; }
+            .bulk-row input { width: 100%; min-width: 0; padding: 7px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+            .bulk-row b { text-align: right; overflow-wrap: anywhere; }
             .price-hint { display: block; color: #64748b; margin-bottom: 6px; }
             body:not(.is-admin) .admin-only-block { display: none !important; }
             #pm-photo img { display: block; width: 100%; max-height: 240px; object-fit: contain; border-radius: 12px; }
-            #pm-total { text-align: center; font-size: 28px; font-weight: 800; color: #15803d; padding: 8px; overflow-wrap: anywhere; }
-            #pm-total small { display: block; font-size: 12px; font-weight: 400; color: #64748b; }
             #pm-sum { font-weight: 800; text-align: right; margin: 6px 0; }
             .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
             .price-cat { grid-column: 1 / -1; font-weight: 700; margin-top: 8px; }
@@ -2714,6 +2722,31 @@
             <!-- TAB: PRICES -->
             <div id="tab-prices" class="card-container hidden">
                 <h2 style="margin-top: 0; color: var(--primary-blue)">🏷️ ប្រអប់ទំនិញ</h2>
+                <div class="price-box">
+                    <h3>🔎 ពិនិត្យតម្លៃសរុប</h3>
+                    <div class="price-bar">
+                        <select id="q-product" aria-label="ទំនិញ" onchange="showQuote()"></select>
+                        <select id="q-province" aria-label="ខេត្ត/រាជធានី" onchange="fillDistricts('q-province', 'q-district'); showQuote()"></select>
+                        <select id="q-district" aria-label="ស្រុក/ខណ្ឌ" onchange="showQuote()"></select>
+                    </div>
+                    <div id="q-total" class="big-total"></div>
+                </div>
+
+                <div class="price-box admin-only-block">
+                    <h3>🛡️ Admin៖ រៀបចំតម្លៃទុកមុន</h3>
+                    <div class="price-bar">
+                        <select id="b-product" aria-label="ទំនិញ" onchange="renderBulk()"></select>
+                        <select id="b-area" aria-label="តំបន់" onchange="renderBulk()"></select>
+                        <select id="b-unit" aria-label="ឯកតា"></select>
+                        <input id="b-cost" type="text" inputmode="decimal" placeholder="💵 ថ្លៃដើមរួម ($)" oninput="sumBulk()" />
+                        <input id="b-profit" type="text" inputmode="decimal" placeholder="📈 ចំណេញរួម ($) មិនចាំបាច់" oninput="sumBulk()" />
+                    </div>
+                    <small class="price-hint">វាយថ្លៃដើមរួមម្តង រួចវាយតែថ្លៃដឹកតាមទីតាំង។ ជួរទទេមិនត្រូវបានរក្សាទុកទេ។</small>
+                    <div class="bulk-row bulk-head"><span>ទីតាំង</span><span>ថ្លៃដើម</span><span>ថ្លៃដឹក</span><span>សរុប</span></div>
+                    <div id="b-rows"></div>
+                    <button type="button" class="btn btn-blue" id="b-save" onclick="saveBulk()">💾 រក្សាទុកតម្លៃទាំងអស់</button>
+                </div>
+
                 <div class="price-bar">
                     <input id="price-search" type="search" placeholder="🔍 ស្វែងរកទំនិញ" oninput="renderPrices()" />
                     <button type="button" class="btn btn-blue admin-btn" onclick="openProduct('')">➕ ទំនិញថ្មី</button>
@@ -4560,6 +4593,8 @@
                     localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
                 } catch (e) {}
                 renderPrices();
+                /* កុំលុបតម្លៃដែល admin កំពុងវាយ */
+                if (![...document.querySelectorAll("#b-rows input")].some((i) => i.value !== i.defaultValue)) renderBulk();
                 refreshAutoPrices();
             }
 
@@ -4598,6 +4633,127 @@
                 return extra.length ? [...PRODUCT_CATALOG, { category: "➕ ទំនិញបន្ថែម", items: extra.map((name) => ({ name, unit: "តោន" })) }] : PRODUCT_CATALOG;
             }
 
+            /* ---------- ពិនិត្យតម្លៃ (គ្រប់គ្នា) ---------- */
+            function initQuoteAndBulk() {
+                const names = catalogGroups().flatMap((g) => g.items.map((i) => i.name));
+                ["q-product", "b-product"].forEach((id) => {
+                    const select = byId(id),
+                        chosen = select.value;
+                    if (select.options.length === names.length) return;
+                    select.innerHTML = "";
+                    names.forEach((n) => select.add(new Option(n, n)));
+                    if (names.includes(chosen)) select.value = chosen;
+                });
+                if (byId("q-province").options.length) return;
+                byId("q-province").add(new Option("-- ជ្រើសរើសខេត្ត/រាជធានី --", ""));
+                byId("b-area").add(new Option("🇰🇭 ទូទាំងប្រទេស + ២៥ ខេត្ត/រាជធានី", ""));
+                CAMBODIA_PROVINCES.forEach((p) => {
+                    byId("q-province").add(new Option(p, p));
+                    byId("b-area").add(new Option("ស្រុក/ខណ្ឌក្នុង " + p, p));
+                });
+                ["តោន", "បាវ", "គីឡូ", "ដើម", "ជើង", "សន្លឹក", "ដុំ", "ម៉ែត្រ"].forEach((u) => byId("b-unit").add(new Option(u, u)));
+                fillDistricts("q-province", "q-district");
+                renderBulk();
+            }
+
+            function showQuote() {
+                const found = findPrice(byId("q-product").value, byId("q-province").value, byId("q-district").value);
+                const total = byId("q-total");
+                total.textContent = found ? `$${fmtPrice(found.price)} / ${found.unit}` : "—";
+                const note = document.createElement("small");
+                note.textContent = found ? "តម្លៃសរុប (" + (found.district || found.province || "ទូទាំងប្រទេស") + ")" : "មិនទាន់កំណត់តម្លៃ";
+                total.appendChild(note);
+            }
+
+            /* ---------- Admin៖ រៀបចំតម្លៃច្រើនទីតាំង ---------- */
+            const numberOf = (input) => Number(input.value.replace(/,/g, "").trim() || 0);
+
+            function renderBulk() {
+                const box = byId("b-rows");
+                box.innerHTML = "";
+                if (!isAdmin()) return;
+                const product = byId("b-product").value;
+                const area = byId("b-area").value;
+                const places = area
+                    ? CAMBODIA_DISTRICTS[area].map((d) => ({ province: area, district: d, label: d }))
+                    : [{ province: "", district: "", label: "🇰🇭 ទូទាំងប្រទេស" }, ...CAMBODIA_PROVINCES.map((p) => ({ province: p, district: "", label: p }))];
+                const saved = catalog.prices.filter((p) => p.product === product);
+                places.forEach((place) => {
+                    const found = saved.find((p) => p.province === place.province && p.district === place.district);
+                    const row = document.createElement("div");
+                    row.className = "bulk-row";
+                    row.dataset.province = place.province;
+                    row.dataset.district = place.district;
+                    row.dataset.profit = found?.profit || "";
+                    const label = document.createElement("span");
+                    label.textContent = place.label;
+                    row.appendChild(label);
+                    ["cost", "transport"].forEach((key) => {
+                        const input = document.createElement("input");
+                        input.type = "text";
+                        input.inputMode = "decimal";
+                        input.dataset.k = key;
+                        input.setAttribute("aria-label", `${place.label} ${key}`);
+                        input.value = found ? (found[key] ?? "") : "";
+                        input.defaultValue = input.value;
+                        input.oninput = sumBulk;
+                        row.appendChild(input);
+                    });
+                    row.appendChild(document.createElement("b"));
+                    box.appendChild(row);
+                });
+                if (saved.length) byId("b-unit").value = saved[0].unit;
+                sumBulk();
+            }
+
+            function bulkValues(row) {
+                const [cost, transport] = row.querySelectorAll("input");
+                const used = cost.value.trim() !== "" || transport.value.trim() !== "";
+                return {
+                    used,
+                    province: row.dataset.province,
+                    district: row.dataset.district,
+                    cost: cost.value.trim() ? numberOf(cost) : numberOf(byId("b-cost")),
+                    transport: numberOf(transport),
+                    profit: byId("b-profit").value.trim() ? numberOf(byId("b-profit")) : Number(row.dataset.profit || 0),
+                };
+            }
+
+            function sumBulk() {
+                const shared = byId("b-cost").value.trim();
+                document.querySelectorAll("#b-rows .bulk-row").forEach((row) => {
+                    row.querySelector("input").placeholder = shared;
+                    const v = bulkValues(row);
+                    const sum = v.cost + v.transport + v.profit;
+                    row.querySelector("b").textContent = v.used && v.cost > 0 && Number.isFinite(sum) ? "$" + sum.toFixed(2) : "—";
+                });
+            }
+
+            async function saveBulk() {
+                if (!isAdmin()) return;
+                const rows = [...document.querySelectorAll("#b-rows .bulk-row")];
+                /* រក្សាទុកតែជួរដែលបានវាយ ឬប្តូរតម្លៃ (ថ្លៃដើមរួម និងចំណេញរួម ប៉ះជួរដែលមានស្រាប់) */
+                const changed = rows.filter((row) => {
+                    const inputs = [...row.querySelectorAll("input")];
+                    const used = bulkValues(row).used;
+                    return used && (inputs.some((i) => i.value !== i.defaultValue) || byId("b-profit").value.trim() !== "");
+                });
+                const items = changed.map(bulkValues).map(({ used, ...item }) => item);
+                if (!items.length) return alert("⚠️ សូមវាយថ្លៃដឹក ឬថ្លៃដើមយ៉ាងតិចមួយជួរ");
+                if (items.some((i) => !(i.cost > 0 && i.transport >= 0 && i.profit >= 0))) return alert("⚠️ សូមវាយថ្លៃដើមរួម ហើយតម្លៃត្រូវជាលេខ");
+                const button = byId("b-save");
+                button.disabled = true;
+                try {
+                    await catalogRequest({ action: "savePrices", product: byId("b-product").value, unit: byId("b-unit").value, items });
+                    renderBulk();
+                    showToast(`✅ បានរក្សាទុក ${items.length} ទីតាំង`);
+                } catch (err) {
+                    alert("⚠️ " + err.message + "\n(បើទើបតែដាក់មុខងារនេះ សូម Update Apps Script)");
+                } finally {
+                    button.disabled = false;
+                }
+            }
+
             let openName = "";
             const byId = (id) => document.getElementById(id);
             const amount = (id) => Number(byId(id).value.replace(/,/g, "").trim() || 0);
@@ -4612,6 +4768,8 @@
             }
 
             function renderPrices() {
+                initQuoteAndBulk();
+                showQuote();
                 const query = byId("price-search").value.trim().toLowerCase();
                 const grid = byId("price-grid");
                 grid.innerHTML = "";
@@ -6787,6 +6945,7 @@
                 }
                 if (!document.getElementById("tab-crm").classList.contains("hidden")) renderCRM();
                 hideCostsFromStaff();
+                if (byId("q-province").options.length) renderBulk();
                 if (user) loadCatalog();
                 openApproval(user);
             }
