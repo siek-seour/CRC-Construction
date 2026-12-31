@@ -2565,6 +2565,18 @@
             body:not(.is-admin) #tab-settings,
             body:not(.is-admin) #orders-tbody [data-icon="trash"] { display: none !important; }
             .admin-card { grid-column: 1 / -1; }
+            .price-bar, .price-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+            .price-bar > *, .price-form > * { flex: 1 1 160px; min-width: 0; padding: 9px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+            .price-form { border: 2px dashed #94a3b8; border-radius: 14px; padding: 12px; }
+            .price-form > h3 { flex: 1 1 100%; border: 0; padding: 0; margin: 0; }
+            .price-form > button { border: 0; }
+            body:not(.is-admin) .price-form { display: none; }
+            .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+            .price-cat { grid-column: 1 / -1; font-weight: 700; margin-top: 8px; }
+            .price-card { border: 1px solid #cbd5e1; border-radius: 14px; padding: 8px; background: #fff; color: #0f172a; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+            .price-card img, .price-card .no-img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+            .price-card .amount { font-size: 18px; font-weight: 800; color: #15803d; }
+            .price-card small { display: block; color: #64748b; }
             body:not(.is-admin) .admin-btn, body:not(.is-admin) #btn-send-payslip-tg { display: none !important; }
             .user-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
             .user-form input, .user-form select { padding: 9px 10px; border: 1px solid var(--border-gray); font: inherit; min-width: 0; }
@@ -2659,6 +2671,9 @@
                 <li onclick="showTab('tab-crm', this)">
                     <span class="menu-left"><i class="nav-ico" data-icon="chart"></i><span>របាយការណ៍</span></span>
                 </li>
+                <li onclick="showTab('tab-prices', this)">
+                    <span class="menu-left"><i class="nav-ico" data-icon="list"></i><span>តម្លៃ</span></span>
+                </li>
                 <li onclick="showTab('tab-settings', this)">
                     <span class="menu-left"><i class="nav-ico" data-icon="gear"></i><span>ការកំណត់</span></span>
                 </li>
@@ -2693,6 +2708,29 @@
                     <button type="button" id="logoutBtn" class="btn-account" onclick="logout()" style="display: none">ចាកចេញ</button>
                 </div>
             </header>
+
+            <!-- TAB: PRICES -->
+            <div id="tab-prices" class="card-container hidden">
+                <h2 style="margin-top: 0; color: var(--primary-blue)">🏷️ តម្លៃទំនិញតាមទីតាំង</h2>
+                <div class="price-bar">
+                    <select id="price-province" aria-label="ខេត្ត/រាជធានី" onchange="fillDistricts('price-province', 'price-district'); renderPrices()"></select>
+                    <select id="price-district" aria-label="ស្រុក/ខណ្ឌ" onchange="renderPrices()"></select>
+                    <input id="price-search" type="search" placeholder="🔍 ស្វែងរកទំនិញ" oninput="renderPrices()" />
+                </div>
+                <div class="price-form">
+                    <h3>🛡️ Admin៖ កំណត់តម្លៃ និងរូប</h3>
+                    <input id="pf-product" list="pf-products" placeholder="ទំនិញ (រើស ឬវាយថ្មី)" />
+                    <datalist id="pf-products"></datalist>
+                    <select id="pf-province" aria-label="ខេត្ត" onchange="fillDistricts('pf-province', 'pf-district')"></select>
+                    <select id="pf-district" aria-label="ស្រុក"></select>
+                    <input id="pf-price" type="text" inputmode="decimal" placeholder="តម្លៃ ($)" />
+                    <select id="pf-unit" aria-label="ឯកតា"></select>
+                    <input id="pf-image" type="file" accept="image/*" aria-label="រូបទំនិញ" />
+                    <button type="button" class="btn btn-blue" id="pf-save" onclick="saveCatalog()">💾 រក្សាទុក</button>
+                    <button type="button" class="btn btn-red" onclick="deleteCatalogPrice()">🗑️ លុបតម្លៃទីតាំងនេះ</button>
+                </div>
+                <div id="price-grid" class="price-grid"></div>
+            </div>
 
             <!-- TAB 1: CREATE / EDIT INVOICE -->
             <div id="tab-invoice" class="card-container">
@@ -4439,10 +4477,14 @@
                 document.getElementById(tabId).classList.remove("hidden");
                 document.querySelectorAll(".sidebar li").forEach((li) => li.classList.remove("active"));
                 if (el) el.classList.add("active");
-                const titles = { "tab-invoice": "វិក្កយបត្រថ្មី", "tab-orders": "បញ្ជីវិក្កយបត្រ", "tab-crm": "របាយការណ៍", "tab-settings": "ការកំណត់" };
+                const titles = { "tab-invoice": "វិក្កយបត្រថ្មី", "tab-orders": "បញ្ជីវិក្កយបត្រ", "tab-crm": "របាយការណ៍", "tab-settings": "ការកំណត់", "tab-prices": "តម្លៃទំនិញ" };
                 document.getElementById("app-title").innerText = titles[tabId] || "CRC";
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 if (tabId === "tab-orders") renderOrders();
+                if (tabId === "tab-prices") {
+                    renderPrices();
+                    loadCatalog();
+                }
                 if (tabId === "tab-crm") {
                     renderCRM();
                     if (currentUser() && !isAdmin()) refreshOwnReport();
@@ -4493,12 +4535,220 @@
                 calc();
             }
 
+            /* ================= PRICES BY LOCATION ================= */
+            const CATALOG_KEY = "crc_catalog";
+            let catalog = { prices: [], images: {} };
+            try {
+                catalog = JSON.parse(localStorage.getItem(CATALOG_KEY)) || catalog;
+            } catch (e) {}
+
+            function applyCatalog(result) {
+                catalog = { prices: result.prices || [], images: result.images || {} };
+                try {
+                    localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
+                } catch (e) {}
+                renderPrices();
+                refreshAutoPrices();
+            }
+
+            async function loadCatalog() {
+                try {
+                    const result = await api({ action: "listCatalog" });
+                    if (result.ok && result.prices) applyCatalog(result);
+                    else if (!document.getElementById("tab-prices").classList.contains("hidden")) showToast("⚠️ សូម Update Apps Script ជាមុនសិន");
+                } catch (err) {
+                    console.warn("catalog:", err);
+                }
+            }
+
+            /* ស្រុក → ខេត្ត → ទូទាំងប្រទេស */
+            function findPrice(product, province, district) {
+                const name = String(product).trim().toLowerCase();
+                const list = catalog.prices.filter((p) => p.product.toLowerCase() === name);
+                return (
+                    (district && list.find((p) => p.province === province && p.district === district)) ||
+                    (province && list.find((p) => p.province === province && !p.district)) ||
+                    list.find((p) => !p.province)
+                );
+            }
+
+            function fillDistricts(provinceId, districtId) {
+                const select = document.getElementById(districtId);
+                const province = document.getElementById(provinceId).value;
+                select.innerHTML = "";
+                select.add(new Option(province ? "ស្រុក/ខណ្ឌទាំងអស់" : "--", ""));
+                (CAMBODIA_DISTRICTS[province] || []).forEach((d) => select.add(new Option(d, d)));
+            }
+
+            function catalogGroups() {
+                const known = new Set(PRODUCT_CATALOG.flatMap((c) => c.items.map((i) => i.name)));
+                const extra = [...new Set([...catalog.prices.map((p) => p.product), ...Object.keys(catalog.images)])].filter((n) => !known.has(n));
+                return extra.length ? [...PRODUCT_CATALOG, { category: "➕ ទំនិញបន្ថែម", items: extra.map((name) => ({ name, unit: "តោន" })) }] : PRODUCT_CATALOG;
+            }
+
+            function initPriceTab() {
+                ["price-province", "pf-province"].forEach((id) => {
+                    const select = document.getElementById(id);
+                    if (select.options.length) return;
+                    select.add(new Option("🇰🇭 ទូទាំងប្រទេស", ""));
+                    CAMBODIA_PROVINCES.forEach((p) => select.add(new Option(p, p)));
+                    fillDistricts(id, id.replace("province", "district"));
+                });
+                const unit = document.getElementById("pf-unit");
+                if (!unit.options.length) ["តោន", "បាវ", "គីឡូ", "ដើម", "ជើង", "សន្លឹក", "ដុំ", "ម៉ែត្រ"].forEach((u) => unit.add(new Option(u, u)));
+            }
+
+            function renderPrices() {
+                initPriceTab();
+                const province = document.getElementById("price-province").value;
+                const district = document.getElementById("price-district").value;
+                const query = document.getElementById("price-search").value.trim().toLowerCase();
+                const grid = document.getElementById("price-grid");
+                const names = document.getElementById("pf-products");
+                grid.innerHTML = "";
+                names.innerHTML = "";
+                const add = (parent, tag, text, cls) => {
+                    const el = document.createElement(tag);
+                    if (text) el.textContent = text;
+                    if (cls) el.className = cls;
+                    parent.appendChild(el);
+                    return el;
+                };
+                catalogGroups().forEach((group) => {
+                    group.items.forEach((item) => names.appendChild(new Option("", item.name)));
+                    const items = group.items.filter((i) => !query || i.name.toLowerCase().includes(query) || group.category.toLowerCase().includes(query));
+                    if (!items.length) return;
+                    add(grid, "div", group.category, "price-cat");
+                    items.forEach((item) => {
+                        const card = add(grid, "div", "", "price-card");
+                        const image = catalog.images[item.name];
+                        if (image) {
+                            const img = add(card, "img");
+                            img.src = image;
+                            img.alt = item.name;
+                        } else add(card, "div", "📦", "no-img");
+                        add(card, "strong", item.name);
+                        const found = findPrice(item.name, province, district);
+                        add(card, "div", found ? `$${fmtPrice(found.price)} / ${found.unit}` : "—", "amount");
+                        add(card, "small", !found ? "មិនទាន់កំណត់តម្លៃ" : found.district || found.province || "ទូទាំងប្រទេស");
+                        card.onclick = () => {
+                            if (!isAdmin()) return;
+                            document.getElementById("pf-product").value = item.name;
+                            document.getElementById("pf-province").value = province;
+                            fillDistricts("pf-province", "pf-district");
+                            document.getElementById("pf-district").value = district;
+                            document.getElementById("pf-price").value = found ? found.price : "";
+                            document.getElementById("pf-unit").value = found ? found.unit : item.unit;
+                            document.querySelector(".price-form").scrollIntoView({ behavior: "smooth" });
+                        };
+                    });
+                });
+            }
+
+            function shrinkImage(file) {
+                return new Promise((resolve, reject) => {
+                    const img = new Image();
+                    const url = URL.createObjectURL(file);
+                    img.onload = () => {
+                        let size = 400,
+                            data;
+                        do {
+                            const scale = Math.min(1, size / Math.max(img.width, img.height));
+                            const canvas = document.createElement("canvas");
+                            canvas.width = Math.max(1, Math.round(img.width * scale));
+                            canvas.height = Math.max(1, Math.round(img.height * scale));
+                            const ctx = canvas.getContext("2d");
+                            ctx.fillStyle = "#fff";
+                            ctx.fillRect(0, 0, canvas.width, canvas.height);
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            data = canvas.toDataURL("image/jpeg", 0.7);
+                            size -= 80;
+                        } while (data.length > 44000 && size >= 80);
+                        URL.revokeObjectURL(url);
+                        resolve(data);
+                    };
+                    img.onerror = () => reject(new Error("មិនអាចអានរូបនេះបានទេ"));
+                    img.src = url;
+                });
+            }
+
+            async function catalogRequest(payload) {
+                const result = await api(payload);
+                if (!result.ok || !result.prices) throw new Error(result.error || "សូម Update Apps Script ជាមុនសិន");
+                applyCatalog(result);
+            }
+
+            async function saveCatalog() {
+                const value = (id) => document.getElementById(id).value.trim();
+                const product = value("pf-product");
+                const price = value("pf-price").replace(/,/g, "");
+                const file = document.getElementById("pf-image").files[0];
+                if (!product) return alert("⚠️ សូមជ្រើសរើសទំនិញ");
+                if (!price && !file) return alert("⚠️ សូមបញ្ចូលតម្លៃ ឬជ្រើសរូប");
+                const button = document.getElementById("pf-save");
+                button.disabled = true;
+                try {
+                    if (file) await catalogRequest({ action: "saveImage", product, image: await shrinkImage(file) });
+                    if (price)
+                        await catalogRequest({ action: "savePrice", product, price, unit: value("pf-unit"), province: value("pf-province"), district: value("pf-district") });
+                    document.getElementById("pf-image").value = "";
+                    showToast("✅ បានរក្សាទុក");
+                } catch (err) {
+                    alert("⚠️ " + err.message);
+                } finally {
+                    button.disabled = false;
+                }
+            }
+
+            async function deleteCatalogPrice() {
+                const value = (id) => document.getElementById(id).value.trim();
+                const product = value("pf-product");
+                if (!product || !confirm(`លុបតម្លៃ ${product} (${value("pf-district") || value("pf-province") || "ទូទាំងប្រទេស"})?`)) return;
+                try {
+                    await catalogRequest({ action: "deletePrice", product, province: value("pf-province"), district: value("pf-district") });
+                    showToast("✅ បានលុប");
+                } catch (err) {
+                    alert("⚠️ " + err.message);
+                }
+            }
+
+            /* បំពេញតម្លៃក្នុងវិក្កយបត្រតាមទីតាំងអតិថិជន */
+            function applyCatalogPrice(tr) {
+                const found = findPrice(
+                    tr.querySelector(".item-desc").value,
+                    document.getElementById("cust-province").value,
+                    document.getElementById("cust-district").value,
+                );
+                if (!found) return false;
+                tr.querySelector(".item-price").value = fmtPrice(found.price);
+                tr.querySelector(".item-unit").value = found.unit;
+                tr.dataset.auto = "1";
+                calc();
+                return true;
+            }
+
+            function refreshAutoPrices() {
+                document.querySelectorAll('#items-body tr[data-auto="1"]').forEach(applyCatalogPrice);
+            }
+
+            document.addEventListener("input", (e) => {
+                if (e.target.matches(".item-price")) delete e.target.closest("tr").dataset.auto;
+            });
+            document.addEventListener("change", (e) => {
+                if (e.target.id === "cust-district" || e.target.id === "cust-province") refreshAutoPrices();
+            });
+
             function autoFillLastPrice(inputEl) {
                 const desc = inputEl.value.trim();
                 if (!desc) return;
                 const tr = inputEl.closest("tr");
                 const priceInput = tr.querySelector(".item-price");
-                if (parseFloat(priceInput.value) > 0) return;
+                if (parseFloat(priceInput.value) > 0 && tr.dataset.auto !== "1") return;
+                if (applyCatalogPrice(tr)) return;
+                if (tr.dataset.auto === "1") {
+                    priceInput.value = fmtPrice(0);
+                    delete tr.dataset.auto;
+                }
 
                 const db = getDB();
                 for (let i = db.length - 1; i >= 0; i--) {
@@ -6456,6 +6706,7 @@
                     syncSellerSignature();
                 }
                 if (!document.getElementById("tab-crm").classList.contains("hidden")) renderCRM();
+                if (user) loadCatalog();
                 openApproval(user);
             }
 
