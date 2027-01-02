@@ -2577,6 +2577,12 @@
             .bulk-head { font-weight: 700; }
             .bulk-row input { width: 100%; min-width: 0; padding: 7px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
             .bulk-row b { text-align: right; overflow-wrap: anywhere; }
+            .buy-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+            .buy-form label { display: block; min-width: 0; font-weight: 600; font-size: 14px; }
+            .buy-form input, .buy-form select { width: 100%; min-width: 0; box-sizing: border-box; margin-top: 4px; padding: 9px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+            .buy-form .wide { grid-column: 1 / -1; }
+            .po-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; color: #0f172a; overflow-wrap: anywhere; }
+            .po-card button { margin: 8px 8px 0 0; }
             .price-hint { display: block; color: #64748b; margin-bottom: 6px; }
             body:not(.is-admin) .admin-only-block { display: none !important; }
             #pm-photo img { display: block; width: 100%; max-height: 240px; object-fit: contain; border-radius: 12px; }
@@ -2657,6 +2663,13 @@
 
             .lead-filter { grid-template-columns: repeat(6, minmax(0, 1fr)); }
             @media (max-width: 480px) { .lead-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media screen and (max-width: 768px) {
+                body.is-admin .sidebar ul li, .sidebar ul li { flex: 1 1 0 !important; min-width: 0 !important; padding-left: 1px !important; padding-right: 1px !important; margin-left: 0 !important; margin-right: 0 !important; }
+                .sidebar ul { gap: 0 !important; }
+                .sidebar ul li span { font-size: 9.5px !important; overflow-wrap: anywhere; }
+                .sidebar ul li { position: relative; }
+                #nav-po-count { position: absolute; top: 2px; right: 2px; }
+            }
         </style>
     </head>
     <body class="locked">
@@ -2680,6 +2693,10 @@
                 </li>
                 <li onclick="showTab('tab-crm', this)">
                     <span class="menu-left"><i class="nav-ico" data-icon="chart"></i><span>របាយការណ៍</span></span>
+                </li>
+                <li id="nav-buy" onclick="showTab('tab-buy', this)">
+                    <span class="menu-left"><i class="nav-ico" data-icon="send"></i><span>កម្ម៉ង់</span></span>
+                    <span class="badge" id="nav-po-count" style="display: none">0</span>
                 </li>
                 <li onclick="showTab('tab-prices', this)">
                     <span class="menu-left"><i class="nav-ico" data-icon="list"></i><span>ទំនិញ</span></span>
@@ -2718,6 +2735,26 @@
                     <button type="button" id="logoutBtn" class="btn-account" onclick="logout()" style="display: none">ចាកចេញ</button>
                 </div>
             </header>
+
+            <!-- TAB: ORDER REQUESTS -->
+            <div id="tab-buy" class="card-container hidden">
+                <h2 style="margin-top: 0; color: var(--primary-blue)">🛒 បញ្ជាទិញ</h2>
+                <form class="price-box buy-form" onsubmit="event.preventDefault(); submitOrder();">
+                    <label>ទំនិញ <select id="po-product" required onchange="showOrderTotal()"></select></label>
+                    <label>ឈ្មោះអតិថិជន <input id="po-customer" required maxlength="100" /></label>
+                    <label>លេខទូរស័ព្ទ <input id="po-phone" type="tel" required maxlength="30" /></label>
+                    <label>ប្រភេទអតិថិជន <select id="po-type"></select></label>
+                    <label>រាជធានី / ខេត្ត <select id="po-province" required onchange="fillDistricts('po-province', 'po-district'); showOrderTotal()"></select></label>
+                    <label>ក្រុង / ស្រុក / ខណ្ឌ <select id="po-district" onchange="showOrderTotal()"></select></label>
+                    <label>ទីតាំងលម្អិត / ការដ្ឋាន <input id="po-commune" maxlength="200" /></label>
+                    <label>ចំនួន <input id="po-qty" type="text" inputmode="decimal" required oninput="showOrderTotal()" /></label>
+                    <label class="wide">ចំណាំ <input id="po-note" maxlength="300" /></label>
+                    <div id="po-total" class="big-total wide"></div>
+                    <button type="submit" class="btn btn-blue wide" id="po-send">📨 ផ្ញើការបញ្ជាទិញទៅ Admin</button>
+                </form>
+                <h3 id="po-list-title">📋 បញ្ជីការបញ្ជាទិញ</h3>
+                <div id="po-list"></div>
+            </div>
 
             <!-- TAB: PRICES -->
             <div id="tab-prices" class="card-container hidden">
@@ -4523,12 +4560,21 @@
                 document.getElementById(tabId).classList.remove("hidden");
                 document.querySelectorAll(".sidebar li").forEach((li) => li.classList.remove("active"));
                 if (el) el.classList.add("active");
-                const titles = { "tab-invoice": "វិក្កយបត្រថ្មី", "tab-orders": "បញ្ជីវិក្កយបត្រ", "tab-crm": "របាយការណ៍", "tab-settings": "ការកំណត់", "tab-prices": "ប្រអប់ទំនិញ" };
+                const titles = { "tab-invoice": "វិក្កយបត្រថ្មី", "tab-orders": "បញ្ជីវិក្កយបត្រ", "tab-crm": "របាយការណ៍", "tab-settings": "ការកំណត់", "tab-prices": "ប្រអប់ទំនិញ", "tab-buy": "បញ្ជាទិញ" };
                 document.getElementById("app-title").innerText = titles[tabId] || "CRC";
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 if (tabId === "tab-orders") {
                     renderOrders();
                     autoSync();
+                }
+                if (tabId === "tab-buy") {
+                    initOrderForm();
+                    showOrderTotal();
+                    loadCatalog().then(() => {
+                        initOrderForm();
+                        showOrderTotal();
+                    });
+                    loadOrders();
                 }
                 if (tabId === "tab-prices") {
                     renderPrices();
@@ -4635,6 +4681,150 @@
                 const known = new Set(PRODUCT_CATALOG.flatMap((c) => c.items.map((i) => i.name)));
                 const extra = [...new Set([...catalog.prices.map((p) => p.product), ...Object.keys(catalog.images)])].filter((n) => !known.has(n));
                 return extra.length ? [...PRODUCT_CATALOG, { category: "➕ ទំនិញបន្ថែម", items: extra.map((name) => ({ name, unit: "តោន" })) }] : PRODUCT_CATALOG;
+            }
+
+            /* ================= ORDER REQUESTS ================= */
+            let orders = [];
+            let orderRequestId = "";
+
+            function initOrderForm() {
+                const product = byId("po-product"),
+                    chosen = product.value;
+                const names = catalogGroups().flatMap((g) => g.items.map((i) => i.name));
+                if (product.options.length !== names.length + 1) {
+                    product.innerHTML = "";
+                    product.add(new Option("-- ជ្រើសរើសទំនិញ --", ""));
+                    names.forEach((n) => product.add(new Option(n, n)));
+                    if (names.includes(chosen)) product.value = chosen;
+                }
+                if (byId("po-province").options.length) return;
+                byId("po-province").add(new Option("-- ជ្រើសរើស --", ""));
+                CAMBODIA_PROVINCES.forEach((p) => byId("po-province").add(new Option(p, p)));
+                fillDistricts("po-province", "po-district");
+                [...byId("cust-type").options].forEach((o) => byId("po-type").add(new Option(o.text, o.value)));
+            }
+
+            function showOrderTotal() {
+                const found = findPrice(byId("po-product").value, byId("po-province").value, byId("po-district").value);
+                const qty = amount("po-qty");
+                const total = byId("po-total");
+                total.textContent = found && byId("po-province").value && qty > 0 ? "$" + (found.price * qty).toFixed(2) : "—";
+                const note = document.createElement("small");
+                note.textContent = !byId("po-product").value
+                    ? "ជ្រើសរើសទំនិញ ទីតាំង និងចំនួន"
+                    : found ? `តម្លៃ $${fmtPrice(found.price)} / ${found.unit}` : "មិនទាន់មានតម្លៃ សូមទាក់ទង Admin";
+                total.appendChild(note);
+            }
+
+            function renderOrderList() {
+                const box = byId("po-list");
+                const waiting = orders.filter((o) => o.status === "pending").length;
+                byId("nav-po-count").textContent = waiting;
+                byId("nav-po-count").style.display = waiting ? "" : "none";
+                box.innerHTML = "";
+                const line = (parent, text, style) => {
+                    const el = document.createElement("div");
+                    el.textContent = text;
+                    if (style) el.style.cssText = style;
+                    parent.appendChild(el);
+                };
+                if (!orders.length) return line(box, "មិនទាន់មានការបញ្ជាទិញ");
+                const states = { pending: "⏳ រង់ចាំ Admin អនុម័ត", approved: "✅ បានអនុម័ត", rejected: "❌ បានបដិសេធ" };
+                orders.forEach((o) => {
+                    const card = document.createElement("div");
+                    card.className = "po-card";
+                    line(card, `${o.id} · ${states[o.status] || o.status} ${o.invoiceId || ""}`, "font-weight:700");
+                    line(card, `👤 ${o.staff} · ${o.time}`);
+                    line(card, `🏢 ${o.customer} · ${o.phone}`);
+                    line(card, "📍 " + [o.commune, o.district, o.province].filter(Boolean).join(", "));
+                    line(card, `📦 ${o.product} × ${o.qty} ${o.unit} @ $${fmtPrice(o.price)}`);
+                    line(card, `💰 $${Number(o.total).toFixed(2)}`, "font-weight:800;color:#15803d");
+                    if (o.note) line(card, "📝 " + o.note);
+                    if (o.reason) line(card, "មូលហេតុ៖ " + o.reason);
+                    if (isAdmin() && o.status === "pending") {
+                        [["✅ អនុម័ត និងចេញវិក្កយបត្រ", "btn btn-blue", true], ["❌ បដិសេធ", "btn btn-red", false]].forEach(([text, cls, approve]) => {
+                            const button = document.createElement("button");
+                            button.type = "button";
+                            button.className = cls;
+                            button.textContent = text;
+                            button.onclick = () => decideOrder(o, approve, button);
+                            card.appendChild(button);
+                        });
+                    }
+                    box.appendChild(card);
+                });
+            }
+
+            async function orderApi(payload) {
+                const result = await api(payload);
+                if (!result.ok || !result.orders) throw new Error(result.error || "សូម Update Apps Script ជាមុនសិន");
+                orders = result.orders;
+                renderOrderList();
+                return result;
+            }
+
+            async function loadOrders() {
+                if (!currentUser()) return;
+                try {
+                    await orderApi({ action: "listOrders" });
+                } catch (err) {
+                    console.warn("orders:", err);
+                    if (!byId("tab-buy").classList.contains("hidden")) byId("po-list").textContent = "⚠️ " + err.message;
+                }
+            }
+
+            async function submitOrder() {
+                const button = byId("po-send");
+                if (button.disabled) return;
+                const value = (id) => byId(id).value.trim();
+                const qty = amount("po-qty");
+                if (!(qty > 0)) return alert("⚠️ សូមវាយចំនួនជាលេខ");
+                button.disabled = true;
+                /* លេខសម្គាល់ដដែលពេលផ្ញើម្តងទៀត ដើម្បីកុំឲ្យស្ទួន */
+                orderRequestId = orderRequestId || Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+                try {
+                    await orderApi({
+                        action: "createOrder",
+                        requestId: orderRequestId,
+                        product: value("po-product"),
+                        customer: value("po-customer"),
+                        customerType: value("po-type"),
+                        phone: value("po-phone"),
+                        province: value("po-province"),
+                        district: value("po-district"),
+                        commune: value("po-commune"),
+                        note: value("po-note"),
+                        qty,
+                    });
+                    orderRequestId = "";
+                    ["po-customer", "po-phone", "po-commune", "po-qty", "po-note"].forEach((id) => (byId(id).value = ""));
+                    showOrderTotal();
+                    showToast("✅ បានផ្ញើការបញ្ជាទិញទៅ Admin");
+                } catch (err) {
+                    alert("⚠️ " + err.message);
+                } finally {
+                    button.disabled = false;
+                }
+            }
+
+            async function decideOrder(order, approve, button) {
+                let reason = "";
+                if (approve) {
+                    if (!confirm(`អនុម័ត ${order.id} ($${Number(order.total).toFixed(2)}) ហើយចេញវិក្កយបត្រ?`)) return;
+                } else {
+                    reason = prompt(`មូលហេតុបដិសេធ ${order.id}៖`);
+                    if (reason === null) return;
+                }
+                button.disabled = true;
+                try {
+                    const result = await orderApi({ action: "decideOrder", id: order.id, approve, reason });
+                    showToast(approve ? `✅ បានចេញវិក្កយបត្រ ${result.invoiceId}` : "បានបដិសេធ");
+                    if (approve && !result.telegram) alert("⚠️ វិក្កយបត្របានរក្សាទុក ប៉ុន្តែ Telegram មិនចេញ");
+                    autoSync();
+                } catch (err) {
+                    alert("⚠️ " + err.message);
+                    loadOrders();
+                }
             }
 
             /* ---------- ពិនិត្យតម្លៃ (គ្រប់គ្នា) ---------- */
@@ -6970,6 +7160,15 @@
                 if (user) {
                     loadCatalog();
                     autoSync();
+                    loadOrders();
+                    /* ចូលពីប៊ូតុង Telegram */
+                    if (new URLSearchParams(location.search).get("orders")) {
+                        history.replaceState(null, "", location.pathname);
+                        showTab("tab-buy", document.getElementById("nav-buy"));
+                    }
+                } else {
+                    orders = [];
+                    renderOrderList();
                 }
                 openApproval(user);
             }
