@@ -4464,6 +4464,7 @@
             }
 
             function generateInvNo() {
+                formIsNew = true;
                 const db = getDB();
                 const year = (document.getElementById("inv-date").value || localToday()).slice(0, 4);
                 let maxNum = 0;
@@ -4525,14 +4526,17 @@
                 const titles = { "tab-invoice": "វិក្កយបត្រថ្មី", "tab-orders": "បញ្ជីវិក្កយបត្រ", "tab-crm": "របាយការណ៍", "tab-settings": "ការកំណត់", "tab-prices": "ប្រអប់ទំនិញ" };
                 document.getElementById("app-title").innerText = titles[tabId] || "CRC";
                 window.scrollTo({ top: 0, behavior: "smooth" });
-                if (tabId === "tab-orders") renderOrders();
+                if (tabId === "tab-orders") {
+                    renderOrders();
+                    autoSync();
+                }
                 if (tabId === "tab-prices") {
                     renderPrices();
                     loadCatalog();
                 }
                 if (tabId === "tab-crm") {
                     renderCRM();
-                    if (currentUser() && !isAdmin()) refreshOwnReport();
+                    autoSync();
                 }
                 if (tabId === "tab-settings" && isAdmin()) manageUsers({ action: "listUsers" });
             }
@@ -5764,6 +5768,7 @@
             async function saveInv() {
                 const data = collectInvoiceData(true);
                 if (!data) return;
+                formIsNew = false;
 
                 const saveButtons = document.querySelectorAll('button[onclick="saveInv()"]');
                 if (saveButtons[0].disabled) return;
@@ -5947,6 +5952,7 @@
                 const o = getDB().find((x) => x.id === id);
                 if (!o) return;
                 document.getElementById("inv-no").innerText = o.id;
+                formIsNew = false;
                 document.getElementById("inv-date").value = o.date;
                 document.getElementById("inv-factory").value = o.factory || "";
                 document.getElementById("salesperson-name").value = o.seller || "";
@@ -6150,7 +6156,13 @@
                 return isAdmin() ? db : db.filter((o) => isMine(o.seller));
             }
 
-            async function refreshOwnReport() {
+            /* ទាញវិក្កយបត្រពី Google Sheet ដោយស្វ័យប្រវត្តិ ដើម្បីឲ្យគ្រប់ឧបករណ៍ឃើញដូចគ្នា */
+            let formIsNew = true;
+            let syncing = false;
+
+            async function autoSync() {
+                if (syncing || !currentUser()) return;
+                syncing = true;
                 try {
                     const result = await api({ action: "list" });
                     if (!result.ok || !Array.isArray(result.invoices)) return;
@@ -6167,11 +6179,20 @@
                         map.set(item.id, item);
                     });
                     saveDB(Array.from(map.values()));
+                    renderOrders();
                     renderCRM();
+                    /* ប្តូរលេខតែលើវិក្កយបត្រថ្មីដែលមិនទាន់រក្សាទុក */
+                    if (formIsNew) generateInvNo();
                 } catch (err) {
-                    console.warn("own report:", err);
+                    console.warn("sync:", err);
+                } finally {
+                    syncing = false;
                 }
             }
+
+            document.addEventListener("visibilitychange", () => {
+                if (!document.hidden) autoSync();
+            });
 
             function renderCRM() {
                 const db = reportOrders(getDB());
@@ -6946,7 +6967,10 @@
                 if (!document.getElementById("tab-crm").classList.contains("hidden")) renderCRM();
                 hideCostsFromStaff();
                 if (byId("q-province").options.length) renderBulk();
-                if (user) loadCatalog();
+                if (user) {
+                    loadCatalog();
+                    autoSync();
+                }
                 openApproval(user);
             }
 
